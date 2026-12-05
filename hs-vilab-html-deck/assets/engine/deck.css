@@ -207,6 +207,8 @@ sup{vertical-align:.4em}
 .table tr.is-focus td,.table tr.is-focus th{background:var(--color-surface-brand)}
 .table tr.is-focus th{color:var(--color-text-heading);font-weight:var(--weight-bold)}
 .table .best{font-weight:var(--weight-bold);color:var(--color-text-heading)}
+/* bold inside a cell ("**22.1** / **16.7** / 9.5") looks like a bold cell (d1 run: black next to navy) */
+.table td strong{font-weight:var(--weight-bold);color:var(--color-text-heading)}
 .table .dir{color:var(--color-text-muted);font-weight:var(--weight-medium)}
 
 /* ---------- charts (inline SVG drawn by the build) ---------- */
@@ -475,6 +477,8 @@ sup{vertical-align:.4em}
 .slide[data-theme="dark"] .card-num{color:var(--color-link)}
 
 /* ---------- callout: the one emphasis on a slide ---------- */
+/* a callout after a ruled group needs air, or it reads as a fourth column (d1 run, slide 3) */
+.groups + .callout{margin-top:24px}
 .callout{font-size:var(--t-40);line-height:1.35;font-weight:var(--weight-bold);color:var(--color-text-heading);text-wrap:balance;max-width:28em}
 
 /* ---------- display equations with a symbol key ---------- */

@@ -1,0 +1,83 @@
+<svg class="diagram" viewBox="0 50 1480 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="od1-title od1-desc">
+<title id="od1-title">응답 생성과 one-step 채점 (Fig. 2를 바탕으로 다시 그림)</title>
+<desc id="od1-desc">위 줄: 프롬프트 q 뒤에 전부 마스크인 completion을 두고, 반복 unmasking으로 한 스텝에 두 칸씩 채워 응답 o를 만든다(f_θ 여러 번). 아래 줄: 같은 o를 채점할 때는 completion을 다시 전부 가리고 프롬프트 일부를 가린 q′를 넣어 f_θ를 한 번 불러 모든 위치의 log-probability를 동시에 읽는다. 내부 업데이트마다 프롬프트의 가린 위치가 달라지고 추정값도 달라진다. 토큰 수와 막대 높이는 설명용이다.</desc>
+<!-- finished picture = beat 4; overview_d1.anim.js starts it from beat 0 (row A all mask, row B absent). Elements the script moves carry data-anim. -->
+<foreignObject x="20" y="114" width="190" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">생성</div></foreignObject>
+<foreignObject x="230" y="60" width="394" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">프롬프트 $q$</div></foreignObject>
+<foreignObject x="660" y="60" width="794" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">completion → 응답 $o$</div></foreignObject>
+<rect x="230" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="280" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="330" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="380" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="430" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="480" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="530" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="580" y="112" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="660" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="710" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="760" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="810" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="860" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="910" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="960" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1010" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1060" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1110" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1160" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1210" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1260" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1310" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1360" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<rect x="1410" y="112" width="44" height="44" rx="6" fill="var(--hs-sky-blue-30)"/>
+<path d="M1057 104V164" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<g data-anim="s1" opacity="0" visibility="hidden"><rect x="710" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="810" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s2" opacity="0" visibility="hidden"><rect x="910" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="660" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s3" opacity="0" visibility="hidden"><rect x="760" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="1010" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s4" opacity="0" visibility="hidden"><rect x="960" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="860" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s5" opacity="0" visibility="hidden"><rect x="1110" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="1210" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s6" opacity="0" visibility="hidden"><rect x="1310" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="1060" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s7" opacity="0" visibility="hidden"><rect x="1160" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="1410" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="s8" opacity="0" visibility="hidden"><rect x="1360" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="1260" y="112" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<foreignObject data-anim="lab-gen" x="660" y="168" width="794" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">블록 순서로 한 스텝에 두 칸 · $f_\theta$ 8회</div></foreignObject>
+<g data-anim="rowB">
+<foreignObject x="20" y="294" width="190" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">채점</div></foreignObject>
+<path d="M1307 212V278" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<path d="M1297 266L1307 282L1317 266" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<path d="M427 170V278" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<path d="M417 266L427 282L437 266" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<foreignObject x="873" y="222" width="420" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted">저장한 $o$를 다시 전부 가림</div></foreignObject>
+<foreignObject x="441" y="196" width="220" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">일부만 가림</div></foreignObject>
+<rect x="230" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="280" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="330" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="380" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="430" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="480" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="530" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="580" y="292" width="44" height="44" rx="6" fill="var(--hs-blue-10)" stroke="var(--hs-blue)" stroke-width="2"/>
+<rect x="660" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="710" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="760" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="810" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="860" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="910" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="960" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1010" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1060" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1110" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1160" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1210" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1260" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1310" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1360" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+<rect x="1410" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/>
+</g>
+<g data-anim="pm1" opacity="0" visibility="hidden"><rect x="330" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="480" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<g data-anim="pm2"><rect x="230" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/><rect x="530" y="292" width="44" height="44" rx="6" fill="var(--hs-grey-70)"/></g>
+<foreignObject data-anim="it1" opacity="0" visibility="hidden" x="230" y="348" width="394" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">업데이트 1의 $q'$</div></foreignObject>
+<foreignObject data-anim="it2" x="230" y="348" width="394" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">업데이트 2의 $q'$</div></foreignObject>
+<g data-anim="fbox"><rect x="656" y="362" width="802" height="56" rx="10" fill="var(--color-bg)" stroke="var(--color-text-heading)" stroke-width="3"/><foreignObject x="660" y="370" width="794" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-box">$f_\theta$ 1회: 모든 위치를 동시에</div></foreignObject><path d="M656 548H1458" stroke="var(--color-border-control)" stroke-width="3" fill="none"/></g>
+<foreignObject data-anim="lab-lp" x="20" y="490" width="600" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">위치별 $\log f_\theta(o^k\mid q'\oplus\texttt{mask}\cdots)$</div></foreignObject>
+<g data-anim="bars1" opacity="0" visibility="hidden"><rect x="666" y="486" width="32" height="62" fill="var(--hs-sky-blue)"/><rect x="716" y="460" width="32" height="88" fill="var(--hs-sky-blue)"/><rect x="766" y="508" width="32" height="40" fill="var(--hs-sky-blue)"/><rect x="816" y="473" width="32" height="75" fill="var(--hs-sky-blue)"/><rect x="866" y="452" width="32" height="96" fill="var(--hs-sky-blue)"/><rect x="916" y="494" width="32" height="54" fill="var(--hs-sky-blue)"/><rect x="966" y="478" width="32" height="70" fill="var(--hs-sky-blue)"/><rect x="1016" y="518" width="32" height="30" fill="var(--hs-sky-blue)"/><rect x="1066" y="464" width="32" height="84" fill="var(--hs-sky-blue)"/><rect x="1116" y="482" width="32" height="66" fill="var(--hs-sky-blue)"/><rect x="1166" y="456" width="32" height="92" fill="var(--hs-sky-blue)"/><rect x="1216" y="500" width="32" height="48" fill="var(--hs-sky-blue)"/><rect x="1266" y="490" width="32" height="58" fill="var(--hs-sky-blue)"/><rect x="1316" y="468" width="32" height="80" fill="var(--hs-sky-blue)"/><rect x="1366" y="512" width="32" height="36" fill="var(--hs-sky-blue)"/><rect x="1416" y="476" width="32" height="72" fill="var(--hs-sky-blue)"/></g>
+<g data-anim="bars2"><rect x="666" y="478" width="32" height="70" fill="var(--hs-sky-blue)"/><rect x="716" y="468" width="32" height="80" fill="var(--hs-sky-blue)"/><rect x="766" y="496" width="32" height="52" fill="var(--hs-sky-blue)"/><rect x="816" y="482" width="32" height="66" fill="var(--hs-sky-blue)"/><rect x="866" y="458" width="32" height="90" fill="var(--hs-sky-blue)"/><rect x="916" y="488" width="32" height="60" fill="var(--hs-sky-blue)"/><rect x="966" y="490" width="32" height="58" fill="var(--hs-sky-blue)"/><rect x="1016" y="506" width="32" height="42" fill="var(--hs-sky-blue)"/><rect x="1066" y="470" width="32" height="78" fill="var(--hs-sky-blue)"/><rect x="1116" y="476" width="32" height="72" fill="var(--hs-sky-blue)"/><rect x="1166" y="462" width="32" height="86" fill="var(--hs-sky-blue)"/><rect x="1216" y="508" width="32" height="40" fill="var(--hs-sky-blue)"/><rect x="1266" y="484" width="32" height="64" fill="var(--hs-sky-blue)"/><rect x="1316" y="474" width="32" height="74" fill="var(--hs-sky-blue)"/><rect x="1366" y="502" width="32" height="46" fill="var(--hs-sky-blue)"/><rect x="1416" y="486" width="32" height="62" fill="var(--hs-sky-blue)"/></g>
+</svg>

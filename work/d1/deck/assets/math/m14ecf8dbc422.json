@@ -1,0 +1,1 @@
+{"tex": "\\mathcal{L}_{\\mathrm{GRPO}}(\\theta)=\\mathbb{E}_{\\substack{q\\sim\\mathcal{D}\\\\ o_{1:G}\\sim\\pi_\\theta(\\cdot\\mid q)}}\\Big[\\Big(\\frac{1}{G}\\sum_{i=1}^{G}\\frac{1}{|o_i|}\\sum_{k=1}^{|o_i|}\\min\\big(\\rho_i^k A_i^k,\\ \\mathrm{clip}(\\rho_i^k,1-\\varepsilon,1+\\varepsilon)A_i^k\\big)\\Big)\\phantom{\\Big]}", "w": 36.518594, "h": 1.968584, "d": 1.307367}

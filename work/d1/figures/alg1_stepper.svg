@@ -1,0 +1,41 @@
+<svg class="diagram" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a1-title a1-desc">
+  <title id="a1-title">Algorithm 1의 외부 반복과 내부 업데이트 (줄 3–10을 다시 그림)</title>
+  <desc id="a1-desc">외부 반복마다 질문 q를 뽑고 old policy로 응답 G개를 생성해 보상과 advantage를 계산한다. q, 응답, old policy, advantage는 고정한다. 내부 업데이트를 μ번 하는데, 매번 프롬프트를 새로 가린 q′를 뽑고, 세 정책의 확률을 one-step으로 추정하고, Eq. 4로 θ를 갱신한다. μ번이 끝나면 old policy를 현재 정책으로 바꾸고 다음 외부 반복으로 간다.</desc>
+  <defs>
+    <marker id="a1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="var(--color-text-heading)"/>
+    </marker>
+  </defs>
+
+  <!-- step 1: rollout (lines 3-6) -->
+  <g data-from-step="0">
+    <rect x="70" y="16" width="860" height="176" rx="14" fill="var(--hs-grey-06)" stroke="var(--color-border-control)" stroke-width="3"/>
+    <foreignObject x="96" y="28" width="520" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">외부 반복 · 줄 3–6</div></foreignObject>
+    <foreignObject x="96" y="80" width="250" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">$q\sim\mathcal D$</div></foreignObject>
+    <path d="M220 100H286" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+    <foreignObject x="300" y="80" width="330" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">$o_{1:G}\sim\pi_{\theta_{\rm old}}(\cdot\mid q)$</div></foreignObject>
+    <path d="M580 100H646" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+    <foreignObject x="660" y="80" width="200" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">$r_i,\ A_i^k$</div></foreignObject>
+    <foreignObject x="300" y="134" width="600" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">반복 unmasking으로 생성: 비싼 단계</div></foreignObject>
+  </g>
+
+  <!-- step 2: what stays fixed -->
+  <g data-from-step="1">
+    <path d="M500 196V232" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+    <rect x="170" y="240" width="660" height="70" rx="14" fill="var(--color-bg)" stroke="var(--color-text-heading)" stroke-width="3" stroke-dasharray="12 8"/>
+    <foreignObject x="190" y="255" width="620" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">고정: $q,\ o_{1:G},\ \pi_{\theta_{\rm old}},\ A_i^k$</div></foreignObject>
+  </g>
+
+  <!-- step 3: inner loop, mu times (lines 7-10) -->
+  <g data-from-step="2">
+    <path d="M500 314V350" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+    <rect x="70" y="358" width="760" height="262" rx="14" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3"/>
+    <foreignObject x="96" y="370" width="520" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">내부 업데이트 · 줄 7–10</div></foreignObject>
+    <foreignObject x="96" y="424" width="720" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">① 프롬프트를 새로 가린 $q'$ ($p_{\rm mask}$)</div></foreignObject>
+    <foreignObject x="96" y="484" width="720" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">② $\pi_\theta,\ \pi_{\theta_{\rm old}},\ \pi_{\rm ref}$를 one-step으로 채점</div></foreignObject>
+    <foreignObject x="96" y="544" width="720" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">③ Eq. 4 계산 → $\theta$ 갱신</div></foreignObject>
+    <path d="M830 564H900V444H836" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+    <foreignObject x="900" y="484" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">$\mu$회</div></foreignObject>
+    <path d="M70 600H30V104H64" stroke="var(--color-text-heading)" stroke-width="3" fill="none" marker-end="url(#a1-arrow)"/>
+  </g>
+</svg>

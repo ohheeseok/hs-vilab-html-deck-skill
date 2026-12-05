@@ -1,0 +1,1 @@
+{"tex": "L(\\theta)=-\\frac{1}{t\\,|r_0|}\\sum_{i=1}^{|r_0|}\\mathbf{1}[r_t^i=\\texttt{mask}]\\,\\log f_\\theta(r_0^i\\mid p_0\\oplus r_t)", "w": 23.374152000000002, "h": 1.968584, "d": 1.307367}

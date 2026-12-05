@@ -169,6 +169,23 @@ MEASURE = r"""
       }
     }
   }
+  // columns of a split: content stays inside its own column. A table whose min-content is wider
+  // than its column runs across the gap to the next column's first word ("Sudoku코딩", d1 run,
+  // slide 17) — the lines only touched, so collide missed it, and the stage edge was not crossed.
+  for (const col of slide.querySelectorAll('.split > *')) {
+    if (!visible(col)) continue;
+    const cr = col.getBoundingClientRect();
+    if (!cr.width) continue;
+    for (const d of col.querySelectorAll('*')) {
+      if (!visible(d) || d.closest('svg') && !(d instanceof SVGSVGElement)) continue;
+      const r = d.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (r.right > cr.right + 2 || r.left < cr.left - 2) {
+        out.spill.push({el: path(d), column: path(col), px: Math.round(Math.max(r.right - cr.right, cr.left - r.left) / k)});
+        break;
+      }
+    }
+  }
   // collide: two visible pieces of text (line boxes) — or text and an image — that overlap anywhere
   // on the slide. The band check only sees a slide's direct children; this catches a caption that
   // a shrinking flex item lets run over its neighbour inside one column.

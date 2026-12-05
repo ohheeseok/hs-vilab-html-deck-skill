@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.9.0 — 2026-12-01
+
+**A sixth paper: an RL method for masked diffusion LLMs.** d1 ("d1: Scaling Reasoning in Diffusion
+Large Language Models via Reinforcement Learning", arXiv 2504.12216; `work/d1`, 22 slides, 1200 s):
+a 20-minute lab seminar whose thread is the log-probability estimator — why GRPO's token ratios and
+sequence KL cannot be read off a masked dLLM, the mean-field and one-step estimates with random
+prompt masking, diffu-GRPO (Eq. 4, Algorithm 1), and the μ and p_mask ablations (Fig. 5–6) as its
+evidence; SFT and the results follow. codex drafted, revised and did the Korean edit; agy critiqued,
+verified (outline and `deck.json`), researched and reviewed the captures twice; Claude conducted,
+drew the overview animation (generation vs one-step scoring) and the Algorithm 1 stepper, and
+checked the research against its sources — the GSM8K test file settled that the appendix marks a
+wrong answer (d1's 5 on the bakery problem, gold 10) as correct and a right one as wrong.
+
+What the run changed in the skill:
+
+- **A stepper numbered from 1 is refused.** Steps count from 0; the Algorithm 1 SVG used
+  `data-from-step` 1–3, so its last step — the inner loop, the point of the slide — never appeared,
+  and no gate noticed (the visual reviewer did, P0). `build_deck.py` now refuses a
+  `data-from-step` outside `0..steps−1`.
+- **Content stays inside its split column.** Two tables side by side touched ("Sudoku코딩") without
+  crossing the stage edge or overlapping a line box; `qa_render.py`'s spill check now also reports
+  any element that leaves its own `.split` column.
+- **"68.7 / 76.7 / 78.2" is a number cell.** A cell holding one row's 128 / 256 / 512 columns aligned
+  left; the number-column test now takes numbers joined by " / ". A cell bold only in parts
+  (`**22.1** / **16.7** / 9.5`) is no longer taken for a bold cell (its slashes turned navy), and
+  bold inside a cell takes the best-value colour.
+- **A callout after ruled groups** gets 24 px more air; it read as a fourth column.
+- The five earlier decks rebuilt with the new engine and gates: no mechanical defects, no new
+  spill warnings.
+
 ## 0.8.0 — 2026-11-27
 
 **A fifth paper, the first one built on theory.** FK steering ("A General Framework for

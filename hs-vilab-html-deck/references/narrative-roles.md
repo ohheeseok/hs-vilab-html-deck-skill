@@ -107,4 +107,15 @@ what a compressed phrase stands for), codex returned 112 rows, and most on-scree
 every actor and object spelled out. Applied as written they would have overflowed three slides.
 The conductor keeps the edit's direction and its length budget: a slide line stays a slide line.
 
+d1 run: told the length budget in the prompt (a slide line stays as long or shorter; notes too),
+codex returned 90 rows and all but one were the same length or shorter. Rejected rows were the ones
+that dropped a particle or an actor to get there ("오차는 재지 않았다" — who did not measure what).
+
+**Research and the appendix** — d1 run: the researcher could not settle a GSM8K answer from search
+snippets (5 and 10 both quoted); the dataset's own file on GitHub did (test split, `#### 10`), and that
+turned a qualitative appendix example into a discussion point: the paper marks d1's wrong answer
+green and diffu-GRPO's right one red. When a slide leans on an example's correctness, check the
+answer at the dataset, not in the paper's colours. The verifier also misread bar colours once
+(Fig. 4, GSM8K 512): the conductor reads the zoomed figure before adopting a reading.
+
 **Visual reviewer** — see `qa-checklist.md` § visual.

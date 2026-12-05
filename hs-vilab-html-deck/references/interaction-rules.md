@@ -44,7 +44,7 @@ A stepper that only re-told the next slide's figure — the critic caught that i
 ## stepper
 
 The next key spends the steps first, then leaves the slide; previous walks back. URL `#/n/k`.
-Elements in the SVG carry `data-from-step="k"`; the side list shows step `k` from step `k` on.
+Elements in the SVG carry `data-from-step="k"`, with `k` from 0 (the slide opens on step 0); the side list shows step `k` from step `k` on. The build refuses a `k` beyond the last step (d1 run: an SVG numbered 1–3 for three steps never showed its third).
 Use for an algorithm or a training procedure whose order is the point. `print: "expand"` gives every
 step a PDF page (6a–6e); `"default"` prints the last step. A step may also take things away (REPA run:
 the last step greys out the training path to show what inference keeps) — then print `expand`, or

@@ -162,6 +162,14 @@ def check(deck: dict, work: Path, gate: Gate) -> None:
                 if b["type"] == "stepper":
                     gate(2 <= len(b.get("steps", [])) <= 6, f"{where}: a stepper has 2–6 steps")
                     gate(bool(b.get("provenance")), f"{where}: stepper has no provenance")
+                    # steps count from 0 (the slide opens on step 0): an SVG numbered 1..n never draws
+                    # its last step (d1 run, Algorithm 1: the inner loop never appeared)
+                    svgp = work / b.get("svg", "")
+                    if svgp.is_file():
+                        nsteps = len(b.get("steps", []))
+                        froms = {int(v) for v in re.findall(r'data-from-step="(\d+)"', svgp.read_text(encoding="utf-8"))}
+                        gate(all(v < nsteps for v in froms),
+                             f"{where}: data-from-step {sorted(froms)} in {b['svg']} — steps are 0..{nsteps - 1}")
                     continue
                 ids = [s["id"] for s in b.get("states", [])]
                 gate(len(ids) >= 2, f"{where}: toggle needs at least two states")
@@ -415,7 +423,10 @@ def r_figure(b, ctx):
 
 # a number cell: "0.41", "+0.3", "약 0.28", "600K", "9.8B", a range "256–512" or "48–64", a bound "≤ 512"
 # (Integral run: the step, resolution and GPU columns of Table 7 and a Params column aligned left)
-NUMERIC = re.compile(r"^\**\s*(?:[≤≥<>]\s*)?[−+\-]?(?:약\s*)?[\d.,]+(?:\s*[–\-]\s*[\d.,]+)?[ %×MKkB]*(?:초|배|ms|s)?\s*\**$")
+# one number, or several joined by " / " — a cell holding the 128 / 256 / 512 columns of one row
+# (d1 run: "68.7 / 76.7 / 78.2" cells aligned left, beside a right-aligned table on the same slide)
+NUM_ONE = r"\**\s*(?:[≤≥<>]\s*)?[−+\-]?(?:약\s*)?[\d.,]+(?:\s*[–\-]\s*[\d.,]+)?[ %×MKkB]*(?:초|배|ms|s)?\s*\**"
+NUMERIC = re.compile(r"^" + NUM_ONE + r"(?:\s*/\s*" + NUM_ONE + r")*$")
 PLACEHOLDER = {"—", "–", "-", "N/A", "n/a"}
 
 
@@ -442,7 +453,9 @@ def r_table(b, ctx):
         for r in g["rows"]:
             cells = []
             for j, c in enumerate(r["cells"]):
-                best = c.startswith("**") and c.endswith("**")
+                # the whole cell bold; "**22.1** / **16.7** / 9.5" is bold inside the cell (d1 run: the
+                # outer ** were taken as the whole cell and the slashes turned bold too)
+                best = c.startswith("**") and c.endswith("**") and "**" not in c[2:-2]
                 txt = md(c[2:-2] if best else c)
                 names = (["best"] if best else []) + (["l"] if left[j] and j else [])
                 cls = f' class="{" ".join(names)}"' if names else ""

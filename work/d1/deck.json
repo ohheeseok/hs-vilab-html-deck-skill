@@ -1,0 +1,1562 @@
+{
+ "meta": {
+  "slug": "d1",
+  "title": "d1: Scaling Reasoning in Diffusion Large Language Models via Reinforcement Learning",
+  "lang": "ko",
+  "titleLang": "ko",
+  "occasion": "연구실 논문 세미나, 발표 후 토론",
+  "target_minutes": 20,
+  "target_slides": 22,
+  "statementTheme": "dark",
+  "paper": {
+   "title": "d1: Scaling Reasoning in Diffusion Large Language Models via Reinforcement Learning",
+   "authors": "Siyan Zhao*, Devaansh Gupta*, Qinqing Zheng†, Aditya Grover†",
+   "authorNote": "* 공동 1저자 · † 공동 지도",
+   "affiliations": "UCLA, Meta AI",
+   "venue": "arXiv 2504.12216v2 (2025년 6월)",
+   "url": "https://arxiv.org/abs/2504.12216"
+  },
+  "presenter": {
+   "name": "오희석",
+   "affiliation": [
+    "한성대학교",
+    "Visual Intelligence Lab"
+   ]
+  },
+  "event": "VILAB 논문 세미나",
+  "team": {
+   "author": "codex",
+   "critic": "agy",
+   "verifier": "agy",
+   "researcher": "agy, 결과는 Claude가 원문(arXiv API, GSM8K 원본 파일)에서 확인",
+   "conductor": "Claude"
+  },
+  "sections": [
+   {
+    "id": "summary",
+    "label": "요약"
+   },
+   {
+    "id": "background",
+    "label": "배경"
+   },
+   {
+    "id": "method",
+    "label": "방법"
+   },
+   {
+    "id": "results",
+    "label": "결과"
+   },
+   {
+    "id": "analysis",
+    "label": "분석"
+   },
+   {
+    "id": "closing",
+    "label": "정리와 토론"
+   }
+  ],
+  "figures": [
+   {
+    "ref": "Fig. 1",
+    "use": 15
+   },
+   {
+    "ref": "Fig. 2",
+    "use": 8
+   },
+   {
+    "ref": "Fig. 3",
+    "use": 18
+   },
+   {
+    "ref": "Fig. 4",
+    "use": 19
+   },
+   {
+    "ref": "Fig. 5",
+    "use": 12
+   },
+   {
+    "ref": "Fig. 6",
+    "use": 13
+   },
+   {
+    "ref": "Table 1",
+    "use": 16
+   },
+   {
+    "ref": "Table 2",
+    "use": 17
+   },
+   {
+    "ref": "Table 3",
+    "use": 17
+   },
+   {
+    "ref": "Algorithm 1",
+    "use": 11
+   },
+   {
+    "ref": "Fig. 7",
+    "cut": "과제별 학습 보상 곡선(App. D.1.1). 학습 곡선을 설명할 시간은 추정기 ablation인 Fig. 5–6에 쓴다."
+   },
+   {
+    "ref": "Algorithm 2",
+    "use": 14
+   }
+  ]
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "layout": "cover",
+   "title": "d1: Scaling Reasoning in Diffusion Large Language Models via Reinforcement Learning",
+   "subtitle": "응답 확률을 한 번에 추정해 masked diffusion LLM에 GRPO를 쓰는 diffu-GRPO",
+   "cite": [
+    "p. 1"
+   ],
+   "time": 15,
+   "notes": [
+    "오늘은 d1 논문을 소개합니다. masked diffusion 언어 모델에 강화학습을 적용한 논문이고, 오늘은 그중에서도 응답의 확률을 어떻게 추정하느냐를 중심으로 보겠습니다."
+   ]
+  },
+  {
+   "id": "tldr",
+   "layout": "statement",
+   "section": "summary",
+   "title": "d1 요약",
+   "message": "d1은 반복 생성이 필요한 masked dLLM에서 응답의 log-probability를 한 번의 forward로 근사해 GRPO를 적용한다.",
+   "cite": [
+    "Abstract",
+    "Sec. 1",
+    "Sec. 3"
+   ],
+   "time": 30,
+   "body": [
+    {
+     "type": "lead",
+     "text": "masked dLLM은 응답 확률을 바로 계산할 수 없다. d1은 추론 데이터로 SFT한 뒤 확률을 forward 한 번으로 근사해 GRPO를 적용한다."
+    },
+    {
+     "type": "cards",
+     "numbered": true,
+     "items": [
+      {
+       "title": "확률 추정",
+       "text": "시퀀스 확률은 토큰 확률의 곱(mean-field), 토큰 확률은 프롬프트를 일부 가려 $f_\\theta$ 한 번으로 근사"
+      },
+      {
+       "title": "diffu-GRPO",
+       "text": "내부 업데이트마다 프롬프트를 다르게 가려, 한 번 생성한 응답 묶음을 여러 번 학습에 쓴다"
+      },
+      {
+       "title": "d1 학습",
+       "text": "s1K로 SFT한 뒤 diffu-GRPO. LLaDA-8B-Instruct에서 수학·계획·코딩 과제 각 2개로 평가"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "요약": "verbatim: Abstract, Sec. 1, Sec. 3.1–3.3"
+   },
+   "notes": [
+    "한 문장으로 요약하면, masked diffusion LLM은 응답의 확률을 바로 계산할 수 없어서 d1은 그 확률을 forward 한 번으로 근사해 GRPO를 적용합니다.",
+    "기여는 세 가지입니다. 응답 확률 추정법, 그 추정을 쓰는 diffu-GRPO, SFT 뒤 diffu-GRPO를 적용하는 d1입니다."
+   ]
+  },
+  {
+   "id": "landscape",
+   "section": "background",
+   "title": "dLLM과 추론 강화의 연구 흐름",
+   "message": "d1은 masked diffusion 언어 모델의 추론을 SFT와 RL로 강화한다.",
+   "cite": [
+    "Sec. 5",
+    "App. B"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "groups",
+     "columns": 3,
+     "divider": true,
+     "groups": [
+      {
+       "heading": "Diffusion 언어 모델",
+       "items": [
+        "연속 잠재공간의 diffusion에서 masked diffusion으로",
+        "DiffuLLaMA, LLaDA, Dream",
+        "Block Diffusion: 블록 단위, 가변 길이"
+       ]
+      },
+      {
+       "heading": "추론 강화",
+       "items": [
+        "SFT: 추론 과정이 담긴 데이터(s1, LIMO)",
+        "RL: PPO, GRPO",
+        "DeepSeek-R1-Zero: SFT 없이 RL"
+       ]
+      },
+      {
+       "heading": "Discrete diffusion의 RL",
+       "items": [
+        "concrete score matching 기반 policy gradient [51]",
+        "작은 모델, masked 목적함수가 아님"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "반복 unmasking으로 만든 응답의 log-probability를 온라인 RL에서 어떻게 구할까?"
+    }
+   ],
+   "provenance": {
+    "갈래": "verbatim: Sec. 5(p. 9), App. B(p. 15)",
+    "질문": "interpretation: 발표의 질문"
+   },
+   "notes": [
+    "연구 흐름은 세 갈래입니다. 언어 모델 쪽에서는 masked diffusion이 자리를 잡았고, LLaDA와 Dream이 같은 크기의 autoregressive 모델과 비슷한 성능을 냈습니다.",
+    "추론 강화 쪽에서는 추론 과정이 담긴 데이터로 SFT를 하거나, GRPO 같은 강화학습을 씁니다. 이산 diffusion에 RL을 쓴 선행 연구도 있지만 작은 모델이었고 masked 목적함수를 다루지 않았습니다.",
+    "여러 번의 unmasking으로 만든 응답의 확률을 RL 중에 어떻게 구할까요?"
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "dllm",
+   "section": "background",
+   "title": "Masked dLLM의 학습과 생성",
+   "message": "LLaDA는 가려진 위치의 원래 토큰을 맞히도록 학습하고, 생성할 때는 이 예측을 여러 단계에 걸쳐 반복한다.",
+   "cite": [
+    "Sec. 2.1",
+    "Eq. 1",
+    "App. C"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      9,
+      11
+     ],
+     "left": [
+      {
+       "type": "diagram",
+       "svg": "figures/masking.svg",
+       "caption": "설명용 토큰 8개. 아래로 forward, 위로 reverse"
+      }
+     ],
+     "right": [
+      {
+       "type": "equation",
+       "lines": [
+        "-\\mathbb{E}_{\\substack{t\\sim U[0,1),\\ x_0\\sim p_{\\mathrm{data}}\\\\ x_t\\sim q_{t|0}(x_t\\mid x_0)}}\\Big[\\frac{1}{t}\\sum_{k=1}^{|x_t|}\\mathbf{1}[x_t^k=\\texttt{mask}]\\,\\log f_\\theta(x_0^k\\mid x_t)\\Big]"
+       ],
+       "tags": [
+        "1"
+       ],
+       "symbols": [
+        [
+         "$x_0,\\ x_t$",
+         "원본 시퀀스, 시각 $t$에서 일부 가린 시퀀스. $t=1$이면 전부 가림"
+        ],
+        [
+         "$f_\\theta$",
+         "양방향 unmasking 예측기. 가려진 위치의 원래 토큰을 예측"
+        ],
+        [
+         "$\\mathbf{1}[\\cdot],\\ 1/t$",
+         "가려진 위치에서만 loss를 계산하고 $1/t$로 가중"
+        ],
+        [
+         "$q_{t|0}$",
+         "forward 분포. LLaDA는 $\\alpha_t=1-t$: 토큰이 남을 확률이 $1-t$"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "학습식": "verbatim: Eq. 1(p. 3), Sec. 2.1",
+    "도식": "illustrative"
+   },
+   "notes": [
+    "masked diffusion 언어 모델부터 보겠습니다. forward 과정은 문장의 토큰을 확률 t로 마스크 토큰으로 바꿉니다. t가 1이면 전부 가려집니다.",
+    "가려진 위치의 원래 토큰을 맞히도록 학습합니다. 식 1의 지시함수는 가린 위치만 고릅니다. 로그 확률에 1/t를 곱하니 설명용 수치로 t가 0.25면 4배, 0.75면 약 1.33배입니다. 식 전체가 데이터의 음의 로그우도에 대한 상계입니다. q_t|0는 forward 분포이고, 다음 장의 q는 프롬프트입니다.",
+    "생성할 때는 전부 가리고 여러 번 예측해 채웁니다. BERT는 한 번에 채웁니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "grpo-adv",
+   "section": "background",
+   "title": "GRPO의 그룹 advantage",
+   "message": "GRPO는 같은 프롬프트에서 나온 응답의 평균 보상을 기준선으로 삼아, 보상 차이로 advantage를 구한다.",
+   "cite": [
+    "Sec. 2.2",
+    "Eq. 2"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      9,
+      11
+     ],
+     "left": [
+      {
+       "type": "process",
+       "direction": "vertical",
+       "steps": [
+        {
+         "title": "응답 $G$개",
+         "text": "프롬프트 $q$로 old policy에서 응답 $o_1,\\dots,o_G$를 뽑는다"
+        },
+        {
+         "title": "보상",
+         "text": "응답마다 보상 $r_i$를 매긴다(형식·정답)"
+        },
+        {
+         "title": "기준선",
+         "text": "PPO의 value 함수 $V(q)$ 대신 그룹 평균 보상"
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "equation",
+       "lines": [
+        "A_i^k(\\pi)=r_i(\\pi)-\\mathrm{mean}\\big(\\{r_j(\\pi)\\}_{j=1}^{G}\\big),\\quad 1\\le k\\le |o_i|"
+       ],
+       "tags": [
+        "2"
+       ],
+       "symbols": [
+        [
+         "$A_i^k$",
+         "응답 $i$의 모든 토큰 $k$에 같은 advantage"
+        ],
+        [
+         "표준편차",
+         "GRPO는 그룹 표준편차로도 나누지만, d1은 이 정규화가 정책 경사를 편향시킨다고 보고 뺀다(Liu et al. [24])"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "Eq. 2": "verbatim: Eq. 2(p. 3), Sec. 2.2",
+    "PPO 대비": "verbatim: Sec. 2.2"
+   },
+   "notes": [
+    "GRPO는 critic 없이 advantage를 구합니다. 프롬프트 하나에 응답 G개를 뽑아 보상을 매깁니다.",
+    "기준선은 학습된 value 함수가 아니라 그룹의 평균 보상입니다. 설명용 수치로 G가 4이고 보상이 0, 1, 1, 2면 평균이 1이므로 advantage는 −1, 0, 0, +1입니다. 이 값을 그 응답의 모든 토큰에 똑같이 줍니다.",
+    "원래 GRPO는 표준편차로도 나눕니다. d1은 편향이 생긴다고 보고 Liu et al.을 따라 이 정규화를 뺍니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "grpo-obj",
+   "section": "background",
+   "title": "GRPO의 목적함수",
+   "message": "GRPO는 토큰별 current/old 확률비에 clipping을 적용하고, 시퀀스 reverse KL로 reference와의 차이에 벌점을 준다.",
+   "cite": [
+    "Sec. 2.2",
+    "Eq. 3",
+    "Algorithm 1"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\mathcal{L}_{\\mathrm{GRPO}}(\\theta)=\\mathbb{E}_{\\substack{q\\sim\\mathcal{D}\\\\ o_{1:G}\\sim\\pi_\\theta(\\cdot\\mid q)}}\\Big[\\Big(\\frac{1}{G}\\sum_{i=1}^{G}\\frac{1}{|o_i|}\\sum_{k=1}^{|o_i|}\\min\\big(\\rho_i^k A_i^k,\\ \\mathrm{clip}(\\rho_i^k,1-\\varepsilon,1+\\varepsilon)A_i^k\\big)\\Big)\\phantom{\\Big]}",
+      "-\\ \\beta\\,D_{\\mathrm{KL}}\\big[\\pi_\\theta(\\cdot\\mid q)\\,\\|\\,\\pi_{\\mathrm{ref}}(\\cdot\\mid q)\\big]\\Big]",
+      "\\rho_i^k=\\frac{\\pi_\\theta(o_i^k\\mid q,o_i^{<k})}{\\pi_{\\theta_{\\mathrm{old}}}(o_i^k\\mid q,o_i^{<k})}"
+     ],
+     "tags": [
+      "3",
+      "",
+      ""
+     ]
+    },
+    {
+     "type": "groups",
+     "columns": 2,
+     "divider": true,
+     "groups": [
+      {
+       "heading": "토큰마다: 확률비와 clipping",
+       "items": [
+        "$\\rho_i^k$를 $[1-\\varepsilon,1+\\varepsilon]$ 범위로 잘라 정책 업데이트 폭을 줄인다",
+        "응답 안에서 $1/|o_i|$로 평균한 뒤 그룹 평균"
+       ]
+      },
+      {
+       "heading": "시퀀스마다: reverse KL",
+       "items": [
+        "reference $\\pi_{\\mathrm{ref}}$(보통 초기 모델)와의 KL에 $\\beta$를 곱해 뺌",
+        "응답은 old policy에서 뽑는다(Sec. 2.2, Alg. 1 줄 5). Eq. 3의 기대값 아래에는 $\\pi_\\theta$로 적혔다"
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "Eq. 3": "verbatim: Eq. 3(p. 3)",
+    "rollout": "verbatim: Sec. 2.2, Algorithm 1 줄 5"
+   },
+   "notes": [
+    "목적함수입니다. 토큰마다 현재 정책과 old 정책의 확률비 로우를 계산하고, advantage를 곱합니다. 확률비가 1 ± 엡실론을 벗어나면 잘라서 한 번의 업데이트가 너무 커지지 않게 합니다.",
+    "설명용 수치로 로우가 1.5, 엡실론이 0.2, advantage가 +1이면 잘리지 않은 항은 1.5, 잘린 항은 1.2이고 작은 쪽인 1.2를 씁니다.",
+    "목적함수에서 reference 정책과의 시퀀스 reverse KL을 벌점으로 뺍니다. GRPO에는 토큰별 확률과 시퀀스 확률이 모두 필요합니다."
+   ]
+  },
+  {
+   "id": "gap",
+   "section": "background",
+   "title": "AR과 dLLM의 응답 확률",
+   "message": "AR은 주어진 응답을 정책당 forward 한 번으로 채점하지만, masked dLLM은 생성 자체가 여러 번의 unmasking이라 같은 값을 바로 읽을 수 없다.",
+   "cite": [
+    "Sec. 3",
+    "p. 4 각주 3"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "\\log\\pi_{\\mathrm{AR}}(o\\mid q)=\\sum_{k=1}^{|o|}\\log\\pi_{\\mathrm{AR}}(o^k\\mid q,o^{<k})"
+       ],
+       "symbols": [
+        [
+         "AR",
+         "causal forward 한 번에 위치별 조건부 확률. 로그 합은 시퀀스 log-probability. KL은 로그비 합의 평균"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "Masked dLLM",
+         "items": [
+          "토큰을 앞에서부터 만들지 않아 AR처럼 확률을 분해할 수 없다",
+          "$M$단계 생성 정책 $\\pi_\\theta$는 $f_\\theta$를 $M$번 합성한 것",
+          "$f_\\theta$ 한 번의 출력은 생성 정책의 토큰 확률이 아니다"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "AR": "verbatim: Sec. 3(pp. 3–4)",
+    "dLLM": "verbatim: Sec. 3, 각주 3(p. 4)",
+    "마지막 항목": "derived: 각주 3에서"
+   },
+   "notes": [
+    "autoregressive 모델은 응답을 주면 forward 한 번으로 위치별 조건부 확률을 냅니다. 로그의 합이 시퀀스 로그 확률이고, KL은 토큰별 로그비를 더해 응답 간 평균을 냅니다.",
+    "masked dLLM에는 이 분해가 없습니다. 논문 각주 3에선 M단계 생성 정책을 f세타의 M번 합성으로 설명합니다. f세타 한 번의 출력은 생성 정책의 확률과 다릅니다. d1은 그 확률을 근사합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "overview",
+   "section": "method",
+   "title": "반복 생성과 one-step 채점",
+   "message": "응답은 반복 unmasking으로 한 번 생성한다. 내부 업데이트마다 프롬프트를 새로 가려 forward 한 번으로 토큰 확률을 추정한다.",
+   "cite": [
+    "Fig. 2",
+    "Sec. 3.1",
+    "Sec. 3.2",
+    "App. D"
+   ],
+   "time": 60,
+   "body": [
+    {
+     "type": "animation",
+     "name": "overview-d1",
+     "svg": "figures/overview_d1.svg",
+     "script": "figures/overview_d1.anim.js",
+     "side": "below",
+     "print": "expand",
+     "signature": true,
+     "reveals": "생성에는 $f_\\theta$를 여러 번, 채점에는 정책과 마스크 패턴마다 한 번 호출한다. 같은 $q$와 $o$를 쓰면 입력은 가린 프롬프트 $q'$만 바뀐다.",
+     "beats": [
+      {
+       "title": "생성 시작",
+       "text": "프롬프트 $q$ 뒤 응답 칸은 전부 가림"
+      },
+      {
+       "title": "반복 unmasking",
+       "text": "블록 순서로 한 스텝에 두 칸씩 채워 응답 $o$"
+      },
+      {
+       "title": "채점 입력",
+       "text": "응답 $o$는 전부 가림. $q'$는 일부 가린 프롬프트"
+      },
+      {
+       "title": "$f_\\theta$ 한 번",
+       "text": "위치별 log-probability 동시 추정"
+      },
+      {
+       "title": "다음 업데이트",
+       "text": "$q$·$o$ 고정, $q'$마다 추정값이 다름"
+      }
+     ],
+     "caption": "**Fig. 2**를 다시 그림. 생성은 App. D의 추론 설정(32토큰 블록, 스텝당 2토큰)을 16칸으로 줄였다. RL rollout에도 같은 설정을 쓰는지는 논문에 없다. 칸 수와 막대는 설명용",
+     "provenance": {
+      "생성": "verbatim: Fig. 2 왼쪽, App. D Inference(p. 17)",
+      "채점": "verbatim: Fig. 2 가운데·오른쪽, Sec. 3.1–3.2",
+      "칸 수·막대": "illustrative"
+     }
+    }
+   ],
+   "provenance": {
+    "그림": "derived: Fig. 2, App. D"
+   },
+   "notes": [
+    "생성을 시작할 때는 프롬프트 q 뒤의 응답 칸을 전부 가립니다.",
+    "[1] 반복 unmasking입니다. 부록 D의 설정대로 왼쪽 블록부터 한 스텝에 확신이 가장 큰 두 칸씩 채웁니다. 16칸이면 f세타를 8번 부릅니다. 부록 D의 추론 설정은 스텝당 2토큰이라 256토큰이면 128번입니다. RL rollout에 같은 설정을 쓰는지는 논문에 없습니다.",
+    "[2] 채점할 때는 응답 o를 다시 전부 가리고, 프롬프트 토큰도 각각 확률 p_mask로 가려 q프라임을 만듭니다.",
+    "[3] 이 입력으로 f세타를 한 번 부르면 모든 위치의 log-probability가 동시에 나옵니다. 막대 하나가 위치 하나입니다.",
+    "[4] 다음 내부 업데이트에서도 q와 o는 그대로 씁니다. 가린 프롬프트 q프라임만 바뀌어 추정값이 달라집니다."
+   ]
+  },
+  {
+   "id": "estimator",
+   "section": "method",
+   "title": "시퀀스와 토큰의 확률 추정",
+   "message": "d1은 시퀀스 확률을 토큰 확률의 곱으로 근사한다. 토큰 확률은 응답을 전부 가려 f_θ 한 번으로 추정한다.",
+   "cite": [
+    "Sec. 3.1",
+    "Fig. 2",
+    "App. D"
+   ],
+   "time": 80,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      12,
+      8
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "\\log\\pi_\\theta(o\\mid q)\\approx\\sum_{k=1}^{|o|}\\log\\pi_\\theta(o^k\\mid q)",
+        "\\log\\pi_\\theta(o^k\\mid q)\\approx\\log f_\\theta(o^k\\mid q'\\oplus\\texttt{mask}\\cdots)"
+       ],
+       "tags": [
+        "mean-field",
+        "one-step"
+       ],
+       "symbols": [
+        [
+         "$q'$",
+         "프롬프트 토큰을 각각 확률 $p_{\\mathrm{mask}}$로 가린 것"
+        ],
+        [
+         "$\\texttt{mask}\\cdots$",
+         "미리 정한 길이까지 전부 마스크"
+        ],
+        [
+         "출력",
+         "응답을 전부 가려 $o^k$를 채점하므로 다른 응답 토큰 $o^{\\neq k}$는 쓰지 않는다"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "$f_\\theta$ 호출 수",
+         "items": [
+          "생성 256토큰: 128회(App. D 설정)",
+          "LLaDA Monte Carlo 추정은 샘플 128개, 계산 그래프·메모리 부담",
+          "one-step 채점: 정책마다, 마스크 하나에 1회"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "두 근사": "verbatim: Sec. 3.1(p. 4)",
+    "조건화": "derived: one-step 식의 입력",
+    "호출 수": "derived: App. D(N/2 스텝); verbatim: Sec. 3.1(MC 128)"
+   },
+   "notes": [
+    "첫 식은 mean-field 근사입니다. 응답 전체의 로그 확률을 위치별 로그 확률의 합으로 근사합니다.",
+    "둘째 식으로 위치별 확률을 구합니다. 가린 프롬프트 q프라임에 마스크를 붙여 f세타를 한 번 부르고, 위치 k에서 실제 생성된 토큰의 확률을 읽습니다.",
+    "채점할 때 응답을 모두 가려 다른 응답 토큰은 쓰지 않습니다. 실제 생성에선 앞 블록을 채운 뒤 다음 블록을 채웁니다.",
+    "256토큰을 생성하려면 f세타를 128번 부르고, LLaDA의 Monte Carlo 추정은 샘플 128개가 필요합니다. one-step 채점은 정책마다 한 번이면 됩니다. 설명용 수치로 프롬프트 8토큰에 p_mask가 0.15면 평균 1.2개가 가려집니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "objective",
+   "section": "method",
+   "title": "diffu-GRPO 목적함수",
+   "message": "diffu-GRPO는 같은 q′로 추정한 확률을 토큰별 current/old 확률비와 시퀀스 current/reference KL에 쓴다.",
+   "cite": [
+    "Sec. 3.2",
+    "Eq. 4",
+    "Algorithm 1"
+   ],
+   "time": 75,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\mathcal{L}_{\\mathrm{diffu\\text{-}GRPO}}(\\theta)=\\mathbb{E}_{\\substack{q,\\,q'\\\\ o_{1:G}\\sim\\pi_{\\theta_{\\mathrm{old}}}}}\\Big[\\frac{1}{G}\\sum_{i=1}^{G}\\frac{1}{|o_i|}\\sum_{k=1}^{|o_i|}\\min\\Big(\\frac{\\phi^{\\pi_\\theta}(o_i^k\\mid q')}{\\phi^{\\pi_{\\theta_{\\mathrm{old}}}}(o_i^k\\mid q')}A_i^k,\\ \\mathrm{clip}(\\cdot)\\,A_i^k\\Big)",
+      "-\\ \\beta\\,D_{\\mathrm{KL}}\\big[\\phi^{\\pi_\\theta}(\\cdot\\mid q')\\,\\|\\,\\phi^{\\pi_{\\mathrm{ref}}}(\\cdot\\mid q')\\big]\\Big]"
+     ],
+     "tags": [
+      "4",
+      ""
+     ]
+    },
+    {
+     "type": "caption",
+     "text": "**Eq. 4** $\\mathrm{clip}(\\cdot)$은 앞의 확률비를 $[1-\\varepsilon,1+\\varepsilon]$로 자른 것. 기대값 아래는 $q\\sim\\mathcal{D}$, $q'\\sim\\mathrm{masking}(q)$, $o_{1:G}\\sim\\pi_{\\theta_{\\mathrm{old}}}(\\cdot\\mid q)$를 줄여 적었다"
+    },
+    {
+     "type": "groups",
+     "columns": 2,
+     "divider": true,
+     "groups": [
+      {
+       "heading": "Eq. 3에서 바뀐 것",
+       "items": [
+        "$\\pi(o_i^k\\mid q,o_i^{<k})$ 자리에 one-step 추정 $\\phi^{\\pi}(o_i^k\\mid q')$",
+        "시퀀스 KL에는 mean-field 확률을 쓴다"
+       ]
+      },
+      {
+       "heading": "그대로인 것",
+       "items": [
+        "응답은 원래 $q$로 old policy에서 생성",
+        "advantage $A_i^k$는 Eq. 2, clipping $\\varepsilon$, KL 가중 $\\beta$"
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "Eq. 4": "verbatim: Eq. 4(p. 5), clip의 인자는 앞 항과 같아 줄임",
+    "대응": "verbatim: Sec. 3.2"
+   },
+   "notes": [
+    "diffu-GRPO는 식 3의 토큰 확률을 파이 위첨자가 붙은 one-step 추정값으로 바꿉니다. 확률비의 분자와 분모는 같은 가린 프롬프트 q프라임으로 추정합니다.",
+    "시퀀스 KL에는 mean-field로 구한 시퀀스 확률을 씁니다. 화면의 clip 괄호는 앞의 확률비를 1 ± 엡실론 범위로 자른 것이라 줄였습니다.",
+    "old policy는 원래 프롬프트 q로 응답을 생성합니다. 가린 프롬프트는 채점에만 씁니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "algorithm",
+   "section": "method",
+   "title": "diffu-GRPO의 내부 업데이트",
+   "message": "응답 묶음을 한 번 생성해 내부 업데이트 μ번에 쓰고, 매번 프롬프트를 새로 가린다.",
+   "cite": [
+    "Algorithm 1",
+    "Sec. 3.2"
+   ],
+   "time": 80,
+   "body": [
+    {
+     "type": "stepper",
+     "svg": "figures/alg1_stepper.svg",
+     "cols": [
+      3,
+      2
+     ],
+     "print": "expand",
+     "reveals": "외부 반복마다 응답을 생성한다. 내부 업데이트 동안 프롬프트와 응답 등을 고정하고 마스크만 바꾼다.",
+     "steps": [
+      {
+       "title": "외부 반복",
+       "text": "$\\pi_{\\theta_{\\mathrm{old}}}\\leftarrow\\pi_\\theta$ 뒤 $q$를 뽑고 old policy로 응답 $G$개 생성, 보상과 advantage 계산"
+      },
+      {
+       "title": "고정",
+       "text": "$q$, 응답, $\\pi_{\\theta_{\\mathrm{old}}}$, $A_i^k$는 내부 업데이트 동안 그대로"
+      },
+      {
+       "title": "내부 업데이트 $\\mu$회",
+       "text": "매번 $q'$로 세 정책을 채점해 $\\theta$ 갱신. $\\mu$가 크면 배치에 과적합, 작으면 수렴이 느림(Sec. 3.2)"
+      }
+     ],
+     "caption": "**Algorithm 1** 줄 3–10을 다시 그림. 줄 8의 프롬프트 $p$는 $q$로 표기",
+     "provenance": {
+      "절차": "verbatim: Algorithm 1(p. 5)",
+      "딜레마": "verbatim: Sec. 3.2(p. 5)"
+     }
+    }
+   ],
+   "provenance": {
+    "절차": "verbatim: Algorithm 1, Sec. 3.2"
+   },
+   "notes": [
+    "[1] 알고리즘 1입니다. 외부 반복마다 프롬프트를 뽑고 old policy로 응답 G개를 생성해 보상과 advantage를 계산합니다. 반복 unmasking으로 응답을 생성할 때 계산이 많이 듭니다.",
+    "[2] 내부 업데이트엔 프롬프트, 응답, old policy, advantage를 고정합니다.",
+    "[3] 내부 업데이트를 뮤 번 합니다. 매번 새로 가린 프롬프트 q프라임으로 세 정책을 one-step으로 채점해 식 4로 현재 정책을 갱신합니다. 논문은 뮤가 크면 배치에 과적합하고 작으면 수렴이 느리다고 설명합니다. 저자들은 같은 프롬프트와 응답을 다시 쓸 때 마스크를 바꾸면 정규화와 데이터 증강 효과가 있다고 봅니다.",
+    "설명용으로 계산해 보면 gradient update 240번에 필요한 외부 반복, 즉 응답 묶음 생성은 뮤가 2일 때 120번, 12일 때 20번입니다. 실측값은 아닙니다."
+   ]
+  },
+  {
+   "id": "mu",
+   "section": "method",
+   "title": "Random prompt masking과 μ",
+   "message": "GSM8K의 세 μ에서 random prompt masking은 fixed masking보다 보상이 높았다. random은 μ가 12나 24면 μ = 2보다 적게 생성해 높은 보상을 얻었다.",
+   "cite": [
+    "Fig. 5",
+    "Sec. 4.4",
+    "Sec. 3.2"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "toggle",
+     "cols": [
+      11,
+      9
+     ],
+     "start": "m2",
+     "print": "expand",
+     "reveals": "각 $\\mu$에서 fixed와 random의 보상을 같은 축에 그렸다. fixed의 보상은 $\\mu$가 클수록 낮다.",
+     "states": [
+      {
+       "id": "m2",
+       "label": "$\\mu=2$",
+       "src": "assets/fig/fig5_mu2.png",
+       "alt": "Fig. 5 첫 패널, μ = 2. 가로축은 생성한 응답 수 0–12,500, 세로축은 GSM8K correctness reward. 점선 fixed와 실선 random이 0.5 근처에서 함께 올라 12,500에서 random 약 1.3, fixed 약 1.2.",
+       "title": "$\\mu=2$",
+       "text": "두 곡선이 비슷하게 오르고 끝에서 random이 조금 높다",
+       "provenance": "verbatim: Fig. 5(p. 9); 읽기는 곡선 근거"
+      },
+      {
+       "id": "m12",
+       "label": "$\\mu=12$",
+       "src": "assets/fig/fig5_mu12.png",
+       "alt": "Fig. 5 둘째 패널, μ = 12. random은 2,000개 근처에서 1.2를 넘고 1.4–1.5까지 오른다. fixed는 10,000개 근처에서 1.1까지 내려갔다가 회복한다.",
+       "title": "$\\mu=12$",
+       "text": "random은 일찍 1.2를 넘고 fixed는 10,000개 근처에서 하락한다",
+       "provenance": "verbatim: Fig. 5(p. 9); 읽기는 곡선 근거"
+      },
+      {
+       "id": "m24",
+       "label": "$\\mu=24$",
+       "src": "assets/fig/fig5_mu24.png",
+       "alt": "Fig. 5 셋째 패널, μ = 24. random은 2,000개 근처에서 1.35에 닿은 뒤 1.1–1.3을 오가다 12,500개 근처에서 다시 1.4 가까이 오른다. fixed는 0.7–0.95에 머문다.",
+       "title": "$\\mu=24$",
+       "text": "fixed는 0.7–0.95에 머문다. random은 일찍 1.35에 이른 뒤 내려갔다가 끝에서 다시 오른다",
+       "provenance": "verbatim: Fig. 5(p. 9); 읽기는 곡선 근거"
+      }
+     ],
+     "mediaCaption": "**Fig. 5** 가로축은 생성한 응답 수, 세로축은 GSM8K correctness reward. 원본 패널을 잘라 첫 패널의 세로축을 붙였다",
+     "side": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig5_wall.png",
+       "alt": "Fig. 5 오른쪽 패널. random masking에서 μ = 2, 12, 24를 wall-clock 시간(0–22시간)으로 비교. μ = 12와 24는 5시간 안에 1.2–1.35에 닿고, μ = 2는 10시간 넘어 1.2에 닿는다. 약 7–8시간 이후로는 끝까지 μ = 24가 μ = 12보다 낮다.",
+       "caption": "**Fig. 5** 오른쪽: random, 가로축 wall-clock 시간. 7–8시간 뒤로는 $\\mu=24$가 $\\mu=12$보다 낮다",
+       "height": 490
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 5(p. 9), Sec. 4.4",
+    "읽기": "곡선 근거(그래프 판독)",
+    "fixed 정의": "논문에 fixed mask 구성과 이때의 p_mask가 없다"
+   },
+   "notes": [
+    "그림 5입니다. 가로축은 생성한 응답 수, 세로축은 GSM8K 정답 보상입니다. 점선이 fixed masking, 실선이 random masking입니다. 논문은 fixed가 어떤 마스크인지 정확히 적지 않았습니다.",
+    "[1] 뮤가 2이면 두 곡선이 비슷합니다.",
+    "[2] 뮤 12에선 random이 일찍 1.2를 넘고, fixed는 중간에 떨어집니다.",
+    "[3] 뮤가 24이면 fixed는 0.7에서 0.95 사이에 머뭅니다. 같은 응답을 많이 다시 쓸수록 마스크를 바꾸는 효과가 커진다는 것이 저자들의 해석입니다.",
+    "오른쪽은 random의 뮤 세 값을 실제 시간으로 비교합니다. 뮤 12와 24는 5시간 안에 높은 보상에 이릅니다. 다만 7시간에서 8시간쯤부터는 끝까지 뮤 24가 뮤 12보다 낮습니다."
+   ]
+  },
+  {
+   "id": "pmask",
+   "section": "method",
+   "title": "마스킹 확률 ablation",
+   "message": "μ = 12의 GSM8K ablation에서 낮은 마스킹 확률(0.1, 0.3)은 마스킹 없을 때보다 최종 보상이 조금 높고 높은 확률(0.5, 0.7)은 후반 보상이 불안정했다.",
+   "cite": [
+    "Fig. 6",
+    "Sec. 4.4",
+    "App. D.1"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig6.png",
+       "alt": "Fig. 6. GSM8K correctness reward 대 RL step 0–4,000, 마스킹 확률 0.0, 0.1, 0.3, 0.5, 0.7. 0.1과 0.3은 끝에서 1.45–1.5, 0.0은 1.43으로 변동이 작다. 0.5는 2,800 step 뒤 1.15까지 내려간다. 0.7은 2,200 step 근처에서 0.75로 한 번 내려가고 3,200 step 뒤 0.8까지 떨어진다.",
+       "caption": "**Fig. 6** GSM8K, $\\mu=12$. 범례의 p는 $p_{\\mathrm{mask}}$"
+      }
+     ],
+     "right": [
+      {
+       "type": "bullets",
+       "items": [
+        "0.1·0.3: 끝의 보상이 0.0보다 조금 높다",
+        "0.0의 변동이 가장 작다(Sec. 4.4). 캡션은 0.1·0.3이 더 안정적이라 쓴다",
+        "0.5·0.7: 후반 불안정, 0.7은 3,000 step 뒤 급락",
+        "RL에 쓴 $p_{\\mathrm{mask}}=0.15$는 이 그림에 없다(App. D.1)"
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 6(p. 9)",
+    "읽기": "verbatim: Sec. 4.4(pp. 8–9) + 곡선 근거",
+    "0.15": "verbatim: App. D.1(p. 17)"
+   },
+   "notes": [
+    "마스킹 확률을 바꾼 ablation입니다. 뮤 12로 고정했습니다.",
+    "0.1과 0.3의 최종 보상은 마스킹을 안 할 때보다 조금 높습니다. 본문은 마스킹 없을 때 변동이 가장 작다는데, 캡션은 0.1과 0.3이 더 안정적이라고 합니다.",
+    "0.5와 0.7은 후반 보상이 불안정하고, 0.7은 3,000 step 뒤 크게 떨어집니다. RL에 쓴 0.15는 이 그림에 없습니다."
+   ]
+  },
+  {
+   "id": "setup",
+   "section": "method",
+   "title": "s1K SFT와 실험 설정",
+   "message": "d1은 s1K로 SFT한 LLaDA에 diffu-GRPO를 적용한다. 기본·SFT 모델은 최종 체크포인트로 평가하고, RL 모델은 체크포인트 중 최고값을 보고한다.",
+   "cite": [
+    "Sec. 3.3",
+    "Sec. 4.1",
+    "Algorithm 2",
+    "App. D.1",
+    "App. D.2"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "L(\\theta)=-\\frac{1}{t\\,|r_0|}\\sum_{i=1}^{|r_0|}\\mathbf{1}[r_t^i=\\texttt{mask}]\\,\\log f_\\theta(r_0^i\\mid p_0\\oplus r_t)"
+       ],
+       "symbols": [
+        [
+         "$p_0,\\ r_0$",
+         "프롬프트와 응답(response). 보상 $r_i$와 다른 기호"
+        ],
+        [
+         "$r_t$",
+         "응답만 가린 것. 프롬프트는 그대로"
+        ],
+        [
+         "s1K",
+         "추론 문항 1,000개, 20 epochs, 4096토큰까지 잘라 PAD에도 loss 계산"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "RL(수학·계획)",
+         "items": [
+          "LLaDA-8B-Instruct 또는 SFT 모델에서 시작",
+          "생성 길이 256, $p_{\\mathrm{mask}}=0.15$, LoRA $r=128$, 4-bit, A100 8장",
+          "RL에 쓴 $\\mu$, $G$, $\\beta$는 논문에 없다"
+         ]
+        },
+        {
+         "heading": "평가",
+         "items": [
+          "0-shot, greedy, 길이 128·256·512",
+          "LLaDA·SFT: 최종 체크포인트",
+          "RL: 600 step부터 100 step마다 평가해 최고값"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "SFT": "verbatim: Algorithm 2(p. 19), Sec. 3.3, Sec. 4.1, App. D.2",
+    "RL 설정": "verbatim: App. D.1(p. 17)",
+    "없는 값": "verbatim: App. D.1에 없음(코드베이스로 미룸)",
+    "평가": "verbatim: Sec. 4.1(p. 6)"
+   },
+   "notes": [
+    "d1은 s1K 추론 문항 1,000개로 SFT합니다. 응답만 가리고 원래 토큰을 맞히게 합니다. r은 보상이 아닌 응답입니다. 배치가 작아도 종료를 배우도록 4096토큰까지 PAD를 채우고 PAD에도 loss를 계산합니다.",
+    "RL은 생성 길이 256, 마스킹 확률 0.15에서 LoRA와 4비트를 써 A100 8장으로 학습합니다. RL의 뮤, 그룹 크기, KL 가중치는 논문에 없습니다.",
+    "기본 모델과 SFT 모델은 최종 체크포인트로 평가합니다. RL 모델은 600 step부터 100 step마다 평가해 가장 좋은 값을 보고합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "headline",
+   "section": "results",
+   "tone": "wash",
+   "title": "수학·계획 과제의 최고 정확도",
+   "message": "모델마다 가장 좋은 생성 길이에서 비교하면 d1이 네 과제 모두 LLaDA보다 높고, 본문의 향상 폭은 같은 길이끼리 비교한 값이다.",
+   "cite": [
+    "Fig. 1",
+    "Table 1",
+    "Sec. 4.2"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "figure",
+     "src": "assets/fig/fig1.png",
+     "alt": "Fig. 1. 네 패널에 LLaDA(주황)와 d1-LLaDA(파랑)의 정확도. GSM8K 78.2 대 82.1, MATH500 36.2 대 40.2, Countdown 20.7 대 42.2, Sudoku 11.7 대 22.1. GSM8K와 MATH500 패널의 세로축은 50과 20에서 시작한다.",
+     "caption": "**Fig. 1** 모델마다 가장 좋은 생성 길이의 정확도(%). GSM8K·MATH500의 세로축은 0에서 시작하지 않는다",
+     "height": 360
+    },
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "deltas",
+       "items": [
+        {
+         "value": "+3.9",
+         "label": "GSM8K 512",
+         "small": "78.2 → 82.1 (%p)"
+        },
+        {
+         "value": "+4.0",
+         "label": "MATH500 512",
+         "small": "36.2 → 40.2 (%p)"
+        }
+       ],
+       "provenance": "derived: Table 1의 같은 길이 셀 차이(%p) = Sec. 4.2 본문 수치"
+      }
+     ],
+     "right": [
+      {
+       "type": "deltas",
+       "items": [
+        {
+         "value": "+26.2",
+         "label": "Countdown 512",
+         "small": "16.0 → 42.2 (%p)"
+        },
+        {
+         "value": "+10.0",
+         "label": "Sudoku 256",
+         "small": "6.7 → 16.7 (%p)"
+        }
+       ],
+       "provenance": "derived: Table 1의 같은 길이 셀 차이(%p) = Sec. 4.2 본문 수치"
+      }
+     ]
+    },
+    {
+     "type": "caption",
+     "text": "**Table 1** 같은 길이끼리의 차이(%p). 0-shot, greedy, 과제별 d1은 체크포인트 중 최고값"
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 1(p. 1)",
+    "향상 폭": "derived: Table 1(p. 6), Sec. 4.2(p. 7)"
+   },
+   "notes": [
+    "대표 결과입니다. 그림 1은 모델마다 가장 좋은 생성 길이를 골라 비교합니다. Countdown은 LLaDA가 128토큰, d1이 512토큰입니다. GSM8K와 MATH500의 세로축은 0에서 시작하지 않으니 막대 길이 차이가 커 보입니다.",
+    "아래 숫자는 본문이 쓴 향상 폭입니다. 표 1에서 같은 길이끼리 뺀 값입니다. 수학은 4%p 안팎, 계획 과제는 10%p에서 26%p입니다. 저자들은 수학에서 기본 모델이 이미 포화됐기 때문이라고 추측합니다."
+   ]
+  },
+  {
+   "id": "table1",
+   "section": "results",
+   "tone": "wash",
+   "title": "과제별 모델의 길이별 정확도",
+   "message": "diffu-GRPO를 적용한 두 모델은 12개 조건 모두 RL 전보다 정확도가 높았다. d1은 12개 중 11개 조건에서 RL만 한 모델을 앞섰다.",
+   "cite": [
+    "Table 1",
+    "Sec. 4.2"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "모델"
+      },
+      {
+       "label": "GSM8K",
+       "dir": "↑"
+      },
+      {
+       "label": "MATH500",
+       "dir": "↑"
+      },
+      {
+       "label": "Countdown",
+       "dir": "↑"
+      },
+      {
+       "label": "Sudoku",
+       "dir": "↑"
+      }
+     ],
+     "groups": [
+      {
+       "rows": [
+        {
+         "cells": [
+          "LLaDA-8B-Instruct",
+          "68.7 / 76.7 / 78.2",
+          "26.0 / 32.4 / 36.2",
+          "20.7 / 19.5 / 16.0",
+          "11.7 / 6.7 / 5.5"
+         ]
+        },
+        {
+         "cells": [
+          "+ SFT",
+          "66.5 / 78.8 / 81.1",
+          "26.2 / 32.6 / 34.8",
+          "20.3 / 14.5 / 23.8",
+          "16.5 / 8.5 / 4.6"
+         ]
+        },
+        {
+         "cells": [
+          "+ diffu-GRPO",
+          "72.6 / 79.8 / 81.9",
+          "33.2 / 37.2 / 39.2",
+          "33.2 / 31.3 / 37.1",
+          "18.4 / 12.9 / **11.0**"
+         ]
+        },
+        {
+         "cells": [
+          "d1-LLaDA",
+          "**73.2** / **81.1** / **82.1**",
+          "**33.8** / **38.6** / **40.2**",
+          "**34.8** / **32.0** / **42.2**",
+          "**22.1** / **16.7** / 9.5"
+         ],
+         "focus": true
+        }
+       ]
+      }
+     ],
+     "provenance": "verbatim: Table 1(p. 6), 각 칸은 길이 128 / 256 / 512"
+    },
+    {
+     "type": "caption",
+     "text": "**Table 1** 정확도(%), 칸마다 생성 길이 128 / 256 / 512. 0-shot, greedy, 과제별 RL. RL 행은 체크포인트 중 최고값"
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "diffu-GRPO > LLaDA 12/12 · d1 > SFT 12/12 · SFT > LLaDA 7/12",
+      "d1이 RL만 한 모델보다 낮은 유일한 칸: Sudoku 512 (9.5 대 11.0)"
+     ]
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 1(p. 6)",
+    "개수": "derived: 표에서 셈, Sec. 4.2와 일치"
+   },
+   "notes": [
+    "표 1 전체입니다. 칸마다 생성 길이 128, 256, 512의 정확도입니다.",
+    "diffu-GRPO를 적용하면 기본 모델과 SFT 모델 모두 12개 조건에서 RL 전보다 정확도가 높습니다. SFT만 한 모델은 12개 중 7개에서만 기본 모델보다 높습니다.",
+    "d1은 RL만 한 모델을 11개 조건에서 앞섭니다. 예외는 Sudoku 512토큰입니다."
+   ]
+  },
+  {
+   "id": "scope",
+   "section": "results",
+   "tone": "wash",
+   "title": "통합 학습과 코딩 평가",
+   "message": "네 과제를 한 모델로 학습하거나 코딩으로 넓히면, 과제와 길이에 따라 정확도가 떨어지는 조건이 생긴다.",
+   "cite": [
+    "Table 2",
+    "Table 3",
+    "Table 1",
+    "Sec. 4.2"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "통합 모델 · 길이"
+      },
+      {
+       "label": "GSM8K"
+      },
+      {
+       "label": "MATH500"
+      },
+      {
+       "label": "Countdown"
+      },
+      {
+       "label": "Sudoku"
+      }
+     ],
+     "groups": [
+      {
+       "rows": [
+        {
+         "cells": [
+          "diffu-GRPO · 128",
+          "−0.2",
+          "−3.0",
+          "−5.5",
+          "+4.5"
+         ]
+        },
+        {
+         "cells": [
+          "diffu-GRPO · 256",
+          "−1.6",
+          "−0.6",
+          "−11.8",
+          "+2.8"
+         ]
+        },
+        {
+         "cells": [
+          "d1 · 128",
+          "+1.9",
+          "−4.0",
+          "−4.7",
+          "−0.2"
+         ]
+        },
+        {
+         "cells": [
+          "d1 · 256",
+          "0.0",
+          "−3.2",
+          "+0.8",
+          "−1.3"
+         ]
+        }
+       ]
+      }
+     ],
+     "provenance": "derived: Table 2 − Table 1, 같은 모델 유형·과제·길이(%p)"
+    },
+    {
+     "type": "caption",
+     "text": "**Table 2** − **Table 1**(%p): 네 과제를 함께 학습한 모델과 과제별 모델의 차이. 16칸 중 11칸 하락, 가장 큰 하락은 Countdown 256. 512 길이는 없다"
+    },
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "코딩 모델"
+      },
+      {
+       "label": "HumanEval"
+      },
+      {
+       "label": "MBPP"
+      }
+     ],
+     "groups": [
+      {
+       "rows": [
+        {
+         "cells": [
+          "LLaDA",
+          "27.4 / 35.3 / 37.8",
+          "36.2 / 41.2 / 40.4"
+         ]
+        },
+        {
+         "cells": [
+          "LLaDA + diffu-GRPO",
+          "29.3 / 39.0 / 34.8",
+          "42.0 / 45.5 / 41.6"
+         ]
+        },
+        {
+         "cells": [
+          "LLaDA + SFT (s1K)",
+          "21.3 / 32.3 / 32.9",
+          "40.1 / 39.7 / 41.2"
+         ]
+        },
+        {
+         "cells": [
+          "SFT + diffu-GRPO",
+          "31.1 / 32.9 / 37.8",
+          "40.5 / 44.7 / 42.8"
+         ]
+        }
+       ]
+      }
+     ],
+     "provenance": "verbatim: Table 3(p. 7), 각 칸은 길이 128 / 256 / 512"
+    },
+    {
+     "type": "caption",
+     "text": "**Table 3** 정확도(%), 칸마다 128 / 256 / 512. LLaDA + diffu-GRPO의 HumanEval 512는 37.8 → 34.8. SFT 뒤 HumanEval은 모두 하락"
+    }
+   ],
+   "provenance": {
+    "통합": "verbatim: Table 2, Sec. 4.2 \"without sacrificing accuracy\"; derived: Δ와 하락 칸 수",
+    "코딩": "verbatim: Table 3, Sec. 4.2"
+   },
+   "notes": [
+    "위 표는 네 과제를 한 모델로 학습한 결과에서 과제별 모델의 정확도를 뺀 값입니다. 16칸 중 11칸에서 정확도가 낮고, Countdown 256토큰의 −11.8%p가 가장 큰 하락입니다. 본문은 정확도를 잃지 않았다고 쓰지만 표는 다릅니다.",
+    "아래 표는 KodCode-Light-RL-10K로 RL한 코딩 결과입니다. 기본 모델에 diffu-GRPO를 붙이면 대부분 오르지만 HumanEval 512토큰은 37.8에서 34.8로 내려갑니다.",
+    "s1K로 SFT하면 HumanEval 정확도가 세 길이 모두 낮아집니다. 저자들은 s1K에 코드가 없어서라고 봅니다. RL을 더해도 512토큰은 기본 모델과 같은 37.8입니다."
+   ]
+  },
+  {
+   "id": "compare",
+   "section": "results",
+   "tone": "wash",
+   "title": "다른 dLLM·AR 모델과 비교",
+   "message": "Fig. 3에서 과제별 d1은 GSM8K 1위, MATH500 2위이며, 이 비교에는 0-shot과 few-shot 평가가 섞여 있다.",
+   "cite": [
+    "Fig. 3",
+    "Table 1"
+   ],
+   "time": 40,
+   "body": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "모델"
+      },
+      {
+       "label": "GSM8K",
+       "dir": "↑"
+      },
+      {
+       "label": "MATH500",
+       "dir": "↑"
+      },
+      {
+       "label": "평가"
+      }
+     ],
+     "groups": [
+      {
+       "rows": [
+        {
+         "cells": [
+          "d1-LLaDA 8B",
+          "**82.1**",
+          "40.2",
+          "0-shot (논문)"
+         ],
+         "focus": true
+        },
+        {
+         "cells": [
+          "Qwen2.5 7B",
+          "78.9",
+          "**41.1**",
+          "8 / 4-shot (Dream)"
+         ]
+        },
+        {
+         "cells": [
+          "LLaDA 8B",
+          "78.2",
+          "36.2",
+          "0-shot (논문)"
+         ]
+        },
+        {
+         "cells": [
+          "Dream 7B",
+          "77.2",
+          "39.6",
+          "8 / 4-shot (Dream)"
+         ]
+        },
+        {
+         "cells": [
+          "LLaMA3 8B",
+          "55.3",
+          "18.0",
+          "8 / 4-shot (Dream)"
+         ]
+        },
+        {
+         "cells": [
+          "Mistral 7B",
+          "52.1",
+          "13.1",
+          "8 / 4-shot (Dream)"
+         ]
+        },
+        {
+         "cells": [
+          "Deepseek 7B",
+          "17.4",
+          "6.0",
+          "8 / 4-shot (Dream)"
+         ]
+        }
+       ]
+      }
+     ],
+     "provenance": "verbatim: Fig. 3(p. 8)의 막대 값과 캡션"
+    },
+    {
+     "type": "caption",
+     "text": "**Fig. 3**의 막대 값. 정확도(%). LLaDA와 d1은 논문의 0-shot 평가(Table 1의 512토큰). 나머지는 Dream [48]에서 가져온 GSM8K 8-shot, MATH 4-shot 수치로, 생성 길이와 체크포인트는 논문에 없다"
+    }
+   ],
+   "provenance": {
+    "막대": "verbatim: Fig. 3과 캡션(p. 8)"
+   },
+   "notes": [
+    "비슷한 크기의 다른 모델과 비교한 그림 3입니다. d1은 GSM8K에서 가장 높고, MATH500에서는 Qwen2.5 다음입니다.",
+    "다만 LLaDA와 d1은 저자들이 0-shot으로 잰 값이고, 나머지는 Dream 논문에서 가져온 8-shot과 4-shot 수치입니다. d1은 과제별로 RL한 모델이기도 합니다. 같은 조건의 비교는 아닙니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "length",
+   "section": "analysis",
+   "title": "생성 길이와 유효 토큰",
+   "message": "생성 길이를 늘리면 유효 토큰은 늘지만, 정확도는 수학에서 오르고 Sudoku에서 떨어진다.",
+   "cite": [
+    "Fig. 4",
+    "Table 1",
+    "Sec. 4.3",
+    "App. A"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig4_grid.png",
+       "alt": "Fig. 4를 2×2로 다시 배열. 네 과제의 생성 길이 128, 256, 512별 유효 토큰 수(막대 네 개: LLaDA, +SFT, +diffu-GRPO, d1). 길이가 늘면 모두 늘어난다. MATH500·Countdown·Sudoku는 모델끼리 비슷하다. GSM8K 512에서는 d1 약 320, SFT 약 290, LLaDA 약 257, diffu-GRPO 약 229.",
+       "caption": "**Fig. 4** 네 패널을 2×2로 배열. 유효 토큰은 PAD·EOS를 뺀 평균 토큰 수",
+       "height": 720
+      }
+     ],
+     "right": [
+      {
+       "type": "deltas",
+       "items": [
+        {
+         "value": "−12.6",
+         "label": "d1 Sudoku, 128 → 512",
+         "small": "22.1 → 9.5 (%p)"
+        }
+       ],
+       "provenance": "derived: Table 1(p. 6)"
+      },
+      {
+       "type": "bullets",
+       "items": [
+        "GSM8K·MATH500: 네 모델 모두 길이가 늘면 정확도 상승",
+        "GSM8K 512: diffu-GRPO의 유효 토큰이 기본 모델보다 적다(약 229 대 257, 그래프 판독)",
+        "저자들은 RL 뒤 CoT가 뚜렷이 길어지지 않았다고 썼다(Sec. 4.3)",
+        "한계: 생성 길이를 미리 정해야 해 짧거나 긴 추론을 찾기 어렵다(App. A)"
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 4(p. 8)",
+    "정확도": "derived: Table 1",
+    "서술": "verbatim: Sec. 4.3(p. 8), App. A(p. 15)",
+    "GSM8K 512": "곡선 근거(그래프 판독)"
+   },
+   "notes": [
+    "생성 길이를 128, 256, 512로 바꾼 결과입니다. 그림 4는 패딩과 종료 토큰을 뺀 유효 토큰 수입니다. 네 과제 모두 길이에 따라 늘어납니다.",
+    "정확도는 과제마다 다릅니다. 수학 두 과제는 길이가 늘면 오르고, Sudoku는 네 모델 모두 떨어집니다. d1은 22.1에서 9.5까지 내려갑니다.",
+    "GSM8K 512에서 diffu-GRPO 모델의 유효 토큰은 오히려 기본 모델보다 적습니다. 저자들은 RL 뒤 추론이 뚜렷이 길어지지 않았다고 쓰고, 더 늘리려면 RL에서 더 긴 생성 길이가 필요하다고 봅니다. 부록 A도 생성 길이를 미리 정해야 하는 제약을 한계로 듭니다."
+   ]
+  },
+  {
+   "id": "cases",
+   "section": "analysis",
+   "title": "GSM8K 검산 사례",
+   "message": "부록의 응답에는 검산과 답 바꾸기가 보이지만, bakery 사례는 논문의 정답 표시와 GSM8K 정답이 어긋난다.",
+   "cite": [
+    "App. E",
+    "Sec. 4.3"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "cards",
+     "columns": 3,
+     "items": [
+      {
+       "title": "76-star flag · 답 8",
+       "text": "SFT(512)가 $8\\times5=40$으로 거꾸로 확인한다: “This matches the number of stars in the remaining rows”"
+      },
+      {
+       "title": "Bakery · GSM8K 답 10",
+       "text": "SFT는 5를 구한 뒤 “However, this seems incorrect”로 10으로 바꾼다. 상자 색: 기본 5 빨강, SFT 10 초록, diffu-GRPO 10 빨강, d1 5 초록"
+      },
+      {
+       "title": "Puppies · 답 35",
+       "text": "d1 절(E.4)의 예시. “Let’s recheck the steps.” 뒤 같은 계산으로 35. 상자에 모델명·길이가 없다"
+      }
+     ]
+    },
+    {
+     "type": "caption",
+     "text": "**App. E** 76-star flag·Bakery는 길이 512(Puppies 상자는 미기재). 초록 = 논문이 정답으로 표시, 빨강 = 오답. 세 문제 모두 GSM8K test split이며 정답은 원본 파일 기준"
+    }
+   ],
+   "provenance": {
+    "사례": "verbatim: App. E(pp. 19–27)",
+    "상자 색": "verbatim: pp. 21, 23, 24, 27 렌더링으로 확인",
+    "정답": "external: GSM8K test.jsonl(github.com/openai/grade-school-math), bakery는 #### 10"
+   },
+   "notes": [
+    "논문은 SFT를 거친 모델에서 검산과 자기 수정이 나타난다고 말합니다. 부록 E의 예입니다.",
+    "76개 별 문제에서 SFT 모델은 답 8을 구한 뒤 8 곱하기 5가 40인지 거꾸로 확인합니다.",
+    "bakery 문제에서 SFT 모델은 5를 구했다가 이상하다며 10으로 바꿉니다. GSM8K 원본의 정답은 10입니다. 그런데 논문의 상자 색을 보면, 같은 10이 SFT에서는 초록, diffu-GRPO에서는 빨강입니다. d1의 5는 초록으로 표시돼 있지만 GSM8K 기준으로는 오답입니다.",
+    "puppies 예는 다시 확인한다며 같은 계산을 반복해 35를 구합니다. 검산처럼 보이는 문장이 정답률을 올리는지는 이 예들로 판단하기 어렵습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "discussion",
+   "layout": "statement",
+   "section": "closing",
+   "title": "정리와 토론",
+   "message": "d1은 한 번의 forward로 응답 확률을 근사해 masked dLLM에 GRPO를 적용했다. 추정 오차와 평가 절차가 결과 해석에 어떤 영향을 주는지 토론할 수 있다.",
+   "cite": [
+    "Sec. 3.1",
+    "Sec. 4.1",
+    "Fig. 5",
+    "Fig. 6",
+    "App. D.1",
+    "App. E"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "groups",
+     "columns": 2,
+     "divider": true,
+     "size": "sm",
+     "groups": [
+      {
+       "heading": "정리",
+       "items": [
+        "시퀀스 확률은 토큰 확률의 곱, 토큰 확률들은 $f_\\theta$ 한 번으로 동시에 근사한다",
+        "프롬프트를 매번 새로 가려 한 번 뽑은 응답을 $\\mu$번 학습에 쓴다",
+        "수학·계획 과제의 과제별 RL은 12개 조건 모두 시작점보다 높다(Table 1)"
+       ]
+      },
+      {
+       "heading": "토론",
+       "numbered": true,
+       "items": [
+        "기본·SFT는 최종 체크포인트, RL은 600 step 이후 최고값. 같은 규칙이면 차이는?",
+        "RL에 쓴 $p_{\\mathrm{mask}}=0.15$는 Fig. 6에 없고, RL의 $\\mu$는 논문에 없다",
+        "bakery의 10과 5는 초록과 빨강에 모두 나온다. 검산이 정답률을 올린다는 근거는?",
+        {
+         "text": "one-step 추정은 응답 토큰끼리의 의존을 버린다. 그 오차를 잰 실험은 없다",
+         "note": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "정리": "verbatim: Sec. 3.1–3.2, Table 1",
+    "토론 1": "verbatim: Sec. 4.1(p. 6) + 질문 interpretation",
+    "토론 2": "verbatim: App. D.1(p. 17), Fig. 6",
+    "토론 3": "verbatim: App. E 상자 색; external: GSM8K 정답",
+    "토론 4": "derived: one-step 식; external: 후속 연구 초록(GDPO arXiv 2510.08554, wd1 2507.08838, AGRPO 2510.04019)"
+   },
+   "notes": [
+    "d1은 응답 확률을 토큰 확률의 곱으로 근사하고, 토큰 확률은 forward 한 번으로 추정해 masked dLLM에 GRPO를 적용했습니다. 내부 업데이트마다 프롬프트를 새로 가리고 한 번 생성한 응답을 다시 써서 생성 비용을 줄입니다.",
+    "토론할 점은 네 가지입니다. 첫째, RL 모델만 여러 체크포인트 중 최고값을 보고했습니다. 그 값을 고를 별도 데이터가 있었는지는 논문에 없습니다.",
+    "둘째, 실제 학습의 마스킹 확률 0.15는 ablation에 없고, 실제 학습의 뮤는 적혀 있지 않습니다. 셋째, bakery 예의 정답 표시가 서로 맞지 않습니다.",
+    "넷째는 제 해석입니다. one-step 추정은 응답 토큰끼리의 의존을 버리는데, 그 오차를 잰 실험은 없습니다. 이후 연구들이 바로 이 지점을 다룹니다. GDPO는 이 추정이 크게 편향됐다고 보고 ELBO 기반 추정을 제안했고, wd1과 AGRPO도 다른 방식으로 이 근사를 바꿨습니다."
+   ]
+  },
+  {
+   "id": "ending",
+   "layout": "ending",
+   "title": "감사합니다",
+   "subtitle": "Q&A",
+   "links": [
+    "d1 · arXiv:2504.12216 · dllm-reasoning.github.io",
+    "코드 · github.com/dllm-reasoning/d1 (Apache-2.0)"
+   ],
+   "cite": [
+    "p. 1"
+   ],
+   "time": 10,
+   "provenance": {
+    "링크": "verbatim: p. 1, App. D.1; external: 저장소 LICENSE"
+   },
+   "notes": [
+    "들어 주셔서 감사합니다. 추정기의 오차와 평가 절차에 대해 의견을 듣고 싶습니다."
+   ]
+  }
+ ]
+}

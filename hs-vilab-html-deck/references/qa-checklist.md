@@ -23,6 +23,8 @@ A clean build is not a correct render. Three gates, in this order.
   minutes for a 20-minute talk, and the `time` sum (which was right) said nothing
 - `node("key")` keys in an animation script are string literals: the gate reads them from the
   source, so `lib.node("head-" + k)` is refused even when the SVG draws `head-p1` (FK run)
+- a stepper SVG's `data-from-step` values are within `0..steps−1` — steps count from 0, and an SVG
+  numbered 1..n never draws its last step (d1 run: Algorithm 1's inner loop never appeared)
 - every referenced file (figure, diagram, state image) exists
 - every character on the stage (deck.json text outside math, diagram SVG labels) is in the bundled
   fonts — needs fontTools; without it QA's `faces` check still catches it (RAE run: ✓/✗ in a table)
@@ -35,7 +37,7 @@ animation beat — in Chromium over `file://` with every non-file request blocke
 | key | fails when |
 |---|---|
 | `overflow` | anything leaves the 1920×1080 stage, or body content runs into the side margins (RAE run: a four-column table 94px into the right margin, on the stage). Inside an `<svg>` only the svg box counts — its viewport clips the children |
-| `spill` | content leaves its band (a direct child of the slide) or two bands overlap — catches a figure pushing past its column, a caption touching the footer, buttons wrapping out. Also any block whose content runs into the next block: a split shrinks to make room for a caption below it while its figures do not (REPA run, slides 17, 18 — the lines only touched, so `collide` missed it). A figure with a `height` no longer shrinks; if it does not fit, this reports it |
+| `spill` | content leaves its band (a direct child of the slide) or two bands overlap — catches a figure pushing past its column, a caption touching the footer, buttons wrapping out. Also any block whose content runs into the next block: a split shrinks to make room for a caption below it while its figures do not (REPA run, slides 17, 18 — the lines only touched, so `collide` missed it). A figure with a `height` no longer shrinks; if it does not fit, this reports it. And anything that leaves its own `.split` column (d1 run: two tables side by side touched, "Sudoku코딩") |
 | `collide` | two visible text lines (from different blocks), or text and an image, overlap anywhere — catches what `spill` cannot see inside one column (in the full run: a figure caption run over by the toggle caption because a flex item shrank) |
 | `small` | any rendered text below 24 stage px |
 | `clipped` | text cut by an `overflow:hidden` ancestor, or a diagram label that runs past its `<foreignObject>` box (REPA run: `y* patch toke`) |

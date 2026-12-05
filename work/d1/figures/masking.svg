@@ -1,0 +1,53 @@
+<svg class="diagram" viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mk-title mk-desc">
+<title id="mk-title">masked dLLM의 forward 마스킹과 reverse unmasking (설명용)</title>
+<desc id="mk-desc">위에서 아래로: 원본 x_0, t = 0.5에서 절반쯤 가려진 x_t, t = 1에서 전부 가려진 x_1. 아래로 가는 화살표는 forward 과정(토큰마다 확률 t로 마스크), 위로 가는 화살표는 reverse 과정(f_θ가 가려진 위치를 예측해 채움). 토큰은 설명용이다.</desc>
+<defs><marker id="mk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<foreignObject x="0" y="48" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">$x_0$</div></foreignObject>
+<rect x="120" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="120" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">답</div></foreignObject>
+<rect x="202" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="202" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">은</div></foreignObject>
+<rect x="284" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="284" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">8</div></foreignObject>
+<rect x="366" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="366" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">줄</div></foreignObject>
+<rect x="448" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="448" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">의</div></foreignObject>
+<rect x="530" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="530" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">별</div></foreignObject>
+<rect x="612" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="612" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">이</div></foreignObject>
+<rect x="694" y="40" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="694" y="48" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">다</div></foreignObject>
+<foreignObject x="776" y="48" width="140" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">$t=0$</div></foreignObject>
+<foreignObject x="0" y="198" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">$x_t$</div></foreignObject>
+<rect x="120" y="190" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="120" y="198" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">답</div></foreignObject>
+<rect x="202" y="190" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="284" y="190" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="284" y="198" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">8</div></foreignObject>
+<rect x="366" y="190" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="448" y="190" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="530" y="190" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="530" y="198" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">별</div></foreignObject>
+<rect x="612" y="190" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="694" y="190" width="70" height="56" rx="8" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="694" y="198" width="70" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">다</div></foreignObject>
+<foreignObject x="776" y="198" width="140" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">$t=0.5$</div></foreignObject>
+<foreignObject x="0" y="348" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">$x_1$</div></foreignObject>
+<rect x="120" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="202" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="284" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="366" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="448" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="530" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="612" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<rect x="694" y="340" width="70" height="56" rx="8" fill="var(--hs-grey-70)"/>
+<foreignObject x="776" y="348" width="140" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">$t=1$</div></foreignObject>
+<path d="M210 106V180" stroke="var(--color-border-control)" stroke-width="3" fill="none" marker-end="url(#mk-a)"/>
+<path d="M640 180V106" stroke="var(--color-accent)" stroke-width="3" fill="none" marker-end="url(#mk-a)"/>
+<path d="M210 256V330" stroke="var(--color-border-control)" stroke-width="3" fill="none" marker-end="url(#mk-a)"/>
+<path d="M640 330V256" stroke="var(--color-accent)" stroke-width="3" fill="none" marker-end="url(#mk-a)"/>
+<foreignObject x="226" y="122" width="330" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">forward: 확률 $t$로 가림</div></foreignObject>
+<foreignObject x="656" y="122" width="260" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">reverse: $f_\theta$가 채움</div></foreignObject>
+</svg>

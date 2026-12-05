@@ -1,0 +1,1 @@
+{"tex": "\\log\\pi_\\theta(o^k\\mid q)\\approx\\log f_\\theta(o^k\\mid q'\\oplus\\texttt{mask}\\cdots)", "w": 19.350450000000002, "h": 0.9936, "d": 0.20800000000000002}
