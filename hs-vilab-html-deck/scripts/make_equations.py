@@ -1,7 +1,9 @@
 """LaTeX -> inline-ready SVG for hs-vilab-html-deck.
 
-Math is set in Arev Sans (package arev): a sans math face whose weight matches
-Geomini 500 / GmarketSans Medium on the stage; Computer Modern looked hairline beside it.
+Math is set in Computer Modern (LaTeX's default math fonts, no font package): the face the
+papers themselves print (CMMI, CMR, CMSY, CMEX), so an equation on a slide looks like the
+equation in the PDF. Until 0.9.1 it was Arev Sans, chosen to match the weight of the stage's
+sans text; readers found it harder to read than the paper's own math (Flow-GRPO run).
 
 One render path for all math in a deck: display equations, inline `$...$` in slide
 text, and math inside hand-drawn diagrams all come from TeX through dvisvgm, so a
@@ -39,7 +41,6 @@ from pathlib import Path
 
 TEMPLATE = r"""\documentclass[10pt,border=0pt]{standalone}
 \usepackage{amsmath,amssymb,bm}
-\usepackage{arev}
 \begin{document}
 \sbox0{$%(style)s %(tex)s$}%%
 \typeout{HDW:\the\ht0:\the\dp0:\the\wd0}%%
@@ -51,7 +52,7 @@ BLACK = re.compile(r"""(fill|stroke)\s*=\s*(['"])(#000|#000000|black)\2""", re.I
 ID_ATTR = re.compile(r"""\bid\s*=\s*(['"])([^'"]+)\1""")
 HREF = re.compile(r"""((?:xlink:)?href\s*=\s*(['"]))#([^'"]+)\2""")
 URL_REF = re.compile(r"""url\(#([^)]+)\)""")
-VERSION = "3"  # bump to invalidate caches when the output format changes
+VERSION = "4"  # bump to invalidate caches when the output format changes
 
 
 @dataclass

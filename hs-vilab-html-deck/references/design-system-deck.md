@@ -14,7 +14,8 @@ not to work around.
   SVG text included. Body weight 500 (Geomini 500 + Gmarket Sans Medium), headings 700. Light
   weights disappear on a projector.
 - Latin in Geomini, Hangul in Gmarket Sans; QA checks the face Chromium actually drew for every
-  glyph. Math is TeX (Arev Sans) rendered to SVG at build time.
+  glyph. Math is TeX in Computer Modern — the face the papers print — rendered to SVG at build time, in
+  near-black `--color-math` on light slides.
 
 ## Colour and surfaces
 

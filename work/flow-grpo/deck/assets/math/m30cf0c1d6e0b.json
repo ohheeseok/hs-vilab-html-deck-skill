@@ -1,0 +1,1 @@
+{"tex": "\\mathrm{d}x_t=\\Big[v_t(x_t)-\\frac{\\sigma_t^2}{2}\\nabla\\log p_t(x_t)\\Big]\\mathrm{d}t+\\sigma_t\\,\\mathrm{d}w", "w": 18.355608, "h": 1.49051, "d": 0.685951}

@@ -52,7 +52,7 @@ false`, for your own work).
 | `figure` | a paper figure | `src`, `alt`, `caption`, `height` | crop the REGION (axes, legend) at 400 dpi with `extract_figures.py`; caption written by the slide. With `height` the figure keeps that size (it does not shrink). Two figures side by side at one `height`: give the split columns in the ratio of their aspects, or one is held by its width |
 | `figureNumbered` | a complex figure needing pointers | `src`, `marks[{x, y}]` (0–1), `items` | one item per mark |
 | `diagram` | a figure we redraw as SVG | `svg` (path under the work dir), `caption` | token colours, `role="img"` + `<title>`; math in `<foreignObject>` via `$…$` |
-| `equation` | an equation carries the slide | `lines` (TeX), `tags`, `symbols[[sym, meaning]]` | TeX → dvisvgm → inline SVG, Arev Sans |
+| `equation` | an equation carries the slide | `lines` (TeX), `tags`, `symbols[[sym, meaning]]` | TeX → dvisvgm → inline SVG, Computer Modern (the papers' own math face), near-black |
 | `process` | an ordered procedure, 3–5 steps | `steps[{title, text}]`, `direction: "vertical"` | numbered, joined by arrows |
 | `split` | two columns | `cols: [a, b]`, `left`, `right` | the default layout tool; vary the ratio |
 | `panel` | a bounded region | `body`, `heading`, `size: "sm"` | ≤ 2 per slide, none on dark slides, ≥ 40% of slides panel-free (gates) |

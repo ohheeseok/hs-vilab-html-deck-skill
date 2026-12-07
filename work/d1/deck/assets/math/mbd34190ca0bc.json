@@ -1,1 +1,0 @@
-{"tex": "\\log\\pi_\\theta(o\\mid q)\\approx\\sum_{k=1}^{|o|}\\log\\pi_\\theta(o^k\\mid q)", "w": 15.367497, "h": 1.968584, "d": 1.2990080000000002}

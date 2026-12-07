@@ -1,0 +1,1 @@
+{"tex": "\\log r_t^i=\\frac{\\|y-\\bar x_{\\mathrm{old}}\\|^2-\\|y-\\bar x_\\theta\\|^2}{2\\sigma_t^2|\\Delta t|}", "w": 14.171864, "h": 1.49051, "d": 0.935951}

@@ -1,0 +1,1 @@
+{"tex": "D_{\\mathrm{KL}}(\\pi_\\theta\\|\\pi_{\\mathrm{ref}})=\\frac{\\|\\bar x_{t+\\Delta t,\\theta}-\\bar x_{t+\\Delta t,\\mathrm{ref}}\\|^2}{2\\sigma_t^2\\Delta t}=\\frac{\\Delta t}{2}\\Big(\\frac{\\sigma_t(1-t)}{2t}+\\frac{1}{\\sigma_t}\\Big)^2\\|v_\\theta-v_{\\mathrm{ref}}\\|^2", "w": 32.898572, "h": 1.49051, "d": 0.932056}

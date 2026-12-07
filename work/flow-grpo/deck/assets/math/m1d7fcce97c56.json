@@ -1,0 +1,1 @@
+{"tex": "x_{t+\\Delta t}=x_t+\\Big[v_\\theta(x_t,t)+\\frac{\\sigma_t^2}{2t}\\big(x_t+(1-t)v_\\theta(x_t,t)\\big)\\Big]\\Delta t+\\sigma_t\\sqrt{\\Delta t}\\,\\epsilon", "w": 28.190546, "h": 1.49051, "d": 0.685951}

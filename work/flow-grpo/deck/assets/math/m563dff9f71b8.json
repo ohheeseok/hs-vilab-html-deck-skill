@@ -1,0 +1,1 @@
+{"tex": "\\mathcal{J}(\\theta)=\\mathbb{E}_{c\\sim\\mathcal{C},\\ \\{x^i\\}_{i=1}^{G}\\sim\\pi_{\\theta_{\\mathrm{old}}}}\\,f(r,\\hat A,\\theta,\\epsilon,\\beta)", "w": 17.432662999999998, "h": 0.9472210000000001, "d": 0.5194460000000001}

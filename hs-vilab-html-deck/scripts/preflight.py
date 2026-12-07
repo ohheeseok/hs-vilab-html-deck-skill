@@ -56,8 +56,8 @@ def main() -> int:
         path = shutil.which(cmd)
         line("ok" if path else "FAIL", cmd, path or "install MiKTeX or TeX Live (math has no other render path)")
     if shutil.which("latex"):
-        r = subprocess.run(["kpsewhich", "arev.sty"], capture_output=True, text=True)
-        line("ok" if r.stdout.strip() else "FAIL", "arev.sty (math font)", r.stdout.strip() or "tlmgr install arev / MiKTeX: arev")
+        r = subprocess.run(["kpsewhich", "amsmath.sty"], capture_output=True, text=True)
+        line("ok" if r.stdout.strip() else "FAIL", "amsmath.sty (math)", r.stdout.strip() or "tlmgr install amsmath / MiKTeX: amsmath")
     fonts = SKILL / "assets" / "fonts"
     need = ["Geomini-Variable.woff2", "GmarketSans-Light.woff2", "GmarketSans-Medium.woff2", "GmarketSans-Bold.woff2"]
     miss = [f for f in need if not (fonts / f).exists()]

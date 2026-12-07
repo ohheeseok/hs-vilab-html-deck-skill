@@ -274,7 +274,12 @@ sup{vertical-align:.4em}
 .panel .readout-text{line-height:1.45}
 .readout .panel .equation{margin-top:8px}
 
-.equation{color:var(--color-text-heading);font-size:var(--t-key);line-height:1}
+/* math is near-black on light slides, like the paper (Flow-GRPO run: navy and grey math read
+   worse); on dark slides it keeps the colour of the text around it */
+.slide{--color-math:#1A1A1A}
+.equation{color:var(--color-math);font-size:var(--t-40);line-height:1}
+.slide-body .im,.slide-body .dm{color:var(--color-math)}
+.slide[data-theme="dark"] .equation,.slide[data-theme="dark"] .slide-body .im,.slide[data-theme="dark"] .slide-body .dm{color:inherit}
 .equation svg{display:block}
 .symbols{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:24px;row-gap:10px;font-size:var(--t-caption);line-height:1.45}
 .symbols dt{color:var(--color-text-heading);font-weight:var(--weight-bold);white-space:nowrap}

@@ -1,0 +1,1 @@
+{"tex": "r_t^i(\\theta)=\\frac{p_\\theta(x_{t-1}^i\\mid x_t^i,c)}{p_{\\theta_{\\mathrm{old}}}(x_{t-1}^i\\mid x_t^i,c)}", "w": 10.920032, "h": 1.547623, "d": 1.047623}

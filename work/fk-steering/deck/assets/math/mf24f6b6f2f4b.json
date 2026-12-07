@@ -1,0 +1,1 @@
+{"tex": "p_{\\mathrm{FK},t}(x_{T:t}\\mid c)=\\frac{1}{Z_t}\\,p_\\theta(x_{T:t}\\mid c)\\prod_{s=T}^{t}G_s(x_{T:s},c)", "w": 20.076990000000002, "h": 1.78056, "d": 1.295006}

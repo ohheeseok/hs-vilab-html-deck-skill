@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.9.1 — 2026-12-07
+
+**A seventh paper: Flow-GRPO** ("Flow-GRPO: Training Flow Matching Models via Online RL", NeurIPS 2025,
+arXiv 2505.05470; `work/flow-grpo`, 22 slides, 1200 s). The thread is how a flow model gets a policy
+probability per step: GRPO's ratio and KL (Eq. 4–5), why the ODE sampler has neither, the
+Fokker–Planck construction of a marginal-preserving SDE and its reverse-time, velocity-only form
+(App. A, Eq. 7–8, 27), Euler–Maruyama's Gaussian step and the closed-form ratio and KL; Denoising
+Reduction, the KL toggle (reward hacking per task) and the noise and group-size ablations follow.
+The engine was unchanged: the 0.9.0 gates and checks held on a new paper, and no new kind of defect
+reached the visual reviewer. Notes from the run:
+
+- One toggle, one canvas: parts of a re-cut figure are scaled to the canvas width, not centred
+  small (SKILL.md, figures). The round-1 triage had excused the margin by the parts' aspect; round 2
+  showed the aspect explains height only.
+- The research step again settled facts at the source: the code licence from the repository's
+  LICENSE file, three follow-up papers from arXiv abstracts; numbers seen only in summaries (Dream,
+  GPT-ImgEval, DiffusionNFT's "0.24") stayed off the slides.
+- The Korean editor kept the length budget (79 rows, at most +8 characters).
+
+**Math looks like the paper's.** Equations were set in Arev Sans (chosen in 0.4 to match the weight
+of the sans stage text) and coloured navy in display, the text colour inline; the presenter found
+them harder to read than the paper's own. Math is now set in Computer Modern — LaTeX's default, the
+face the papers print (Flow-GRPO: CMMI, CMR, CMSY, CMEX) — and drawn near-black (`--color-math`,
+#1A1A1A) on light slides, display and inline alike; on dark slides it keeps the text colour.
+Computer Modern's x-height is 0.77 of Arev's; `MATH_SCALE` 1.30 matched it to the text but read too
+large, so it is 1.15 (a little under the text's x-height, as in a paper) and display equations are
+set at 40 px instead of 48 (`.equation`). The math cache version moved to 4, preflight checks amsmath instead of
+arev, and the seven decks were rebuilt and re-checked at both viewports.
+
 ## 0.9.0 — 2026-12-01
 
 **A sixth paper: an RL method for masked diffusion LLMs.** d1 ("d1: Scaling Reasoning in Diffusion

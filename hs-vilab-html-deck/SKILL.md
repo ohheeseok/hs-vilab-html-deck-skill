@@ -89,7 +89,7 @@ python $S/scripts/preflight.py --strict
 python $S/scripts/delegate.py which
 ```
 
-Python 3.10+, PyMuPDF, Pillow, Playwright + Chromium, LaTeX + dvisvgm + arev (math has one render
+Python 3.10+, PyMuPDF, Pillow, Playwright + Chromium, LaTeX + dvisvgm (math in Computer Modern; one render
 path, no fallback), bundled fonts; codex and agy are optional — a missing one means that role
 falls back (`delegate.py` says so) and the delivery names it.
 
@@ -154,7 +154,9 @@ labels stay at or above the floor; QA reports a label that runs past its `<forei
 never grows past its own pixel width: a figure shown wider than about 1000 stage px (a chart across
 the slide, one class of a sample grid as image tabs) is cut at 800 dpi, or it sits small in a white
 mat. When you re-assemble part of a figure, keep the paper's row and column labels, give the
-parts of one toggle the same aspect, and say so in the caption.
+parts of one toggle the same aspect, and say so in the caption. Same aspect means the same canvas
+with each part scaled to its width, not a small part centred in white (Flow-GRPO run: a one-row
+Fig. 6 crop sat in 190 px of side margin beside a 2×2 crop and the toggle jumped).
 
 An animation is two files beside it: `figures/<name>.svg` draws the finished picture (the last
 beat — what prints and what stays without script) and `figures/<name>.anim.js` moves its

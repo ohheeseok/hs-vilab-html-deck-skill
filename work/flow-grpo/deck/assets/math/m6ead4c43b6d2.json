@@ -1,0 +1,1 @@
+{"tex": "f=\\frac{1}{G}\\sum_{i=1}^{G}\\frac{1}{T}\\sum_{t=0}^{T-1}\\Big(\\min\\big(r_t^i\\hat A_t^i,\\ \\mathrm{clip}(r_t^i,1-\\epsilon,1+\\epsilon)\\hat A_t^i\\big)-\\beta D_{\\mathrm{KL}}(\\pi_\\theta\\|\\pi_{\\mathrm{ref}})\\Big)", "w": 31.546920999999998, "h": 1.8283390000000002, "d": 1.279865}

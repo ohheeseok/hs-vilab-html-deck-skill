@@ -1,0 +1,59 @@
+<svg class="diagram" viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ofl-title ofl-desc">
+<title id="ofl-title">ODE 경로, SDE 경로, 한 스텝의 가우시안, 그룹 advantage (Fig. 2와 Sec. 4를 바탕으로 한 개념도)</title>
+<desc id="ofl-desc">왼쪽: 노이즈(t = 1)에서 이미지(t = 0)까지 10스텝. ODE는 같은 시작점에서 다시 돌려도 같은 경로 하나를 지난다. SDE는 같은 시작점에서 스텝마다 가우시안 노이즈가 더해져 경로 네 개로 갈라진다. 한 스텝을 확대하면 다음 상태는 평균과 폭이 정해진 가우시안이고, 뽑힌 점의 밀도를 계산할 수 있다. 오른쪽: "A photo of four cups"에 대해 각자 다른 초기 노이즈로 만든 이미지 네 장, 컵 수 3, 4, 4, 2, GenEval 개수 보상 0.75, 1, 1, 0.5, 그룹 안에서 평균을 빼고 표준편차로 나눈 advantage −0.30, +0.90, +0.90, −1.51. 경로 모양과 컵 수는 설명용이다.</desc>
+<!-- finished picture = beat 3; overview_flow.anim.js starts it from beat 0 (the ODE path only). -->
+<path d="M150 500H1070" stroke="var(--color-border-control)" stroke-width="3" fill="none"/>
+<path d="M150 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M242 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M334 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M426 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M518 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M610 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M702 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M794 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M886 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M978 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<path d="M1070 492V508" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="60" y="512" width="180" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">$t=1$ 노이즈</div></foreignObject>
+<foreignObject x="980" y="512" width="180" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">$t=0$ 이미지</div></foreignObject>
+<foreignObject x="426" y="512" width="368" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">디노이징 10스텝 →</div></foreignObject>
+<path data-anim="ode" d="M150.0 300.0 L242.0 289.0 L334.0 278.4 L426.0 268.2 L518.0 258.9 L610.0 250.5 L702.0 243.4 L794.0 237.6 L886.0 233.4 L978.0 230.9 L1070.0 230.0" stroke="var(--hs-grey-70)" stroke-width="5" fill="none"/>
+<path data-anim="ode2" d="M150.0 300.0 L242.0 289.0 L334.0 278.4 L426.0 268.2 L518.0 258.9 L610.0 250.5 L702.0 243.4 L794.0 237.6 L886.0 233.4 L978.0 230.9 L1070.0 230.0" stroke="var(--color-text-heading)" stroke-width="4" stroke-dasharray="14 10" fill="none" opacity="0" visibility="hidden"/>
+<foreignObject data-anim="lab-rerun" opacity="0" visibility="hidden" x="426" y="204" width="360" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">다시 돌려도 같은 경로</div></foreignObject>
+<foreignObject data-anim="lab-ode" x="1088" y="210" width="200" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">ODE</div></foreignObject>
+<path data-anim="sde1" d="M150.0 300.0 L242.0 255.0 L334.0 220.4 L426.0 198.2 L518.0 170.9 L610.0 150.5 L702.0 135.4 L794.0 125.6 L886.0 117.4 L978.0 112.9 L1070.0 110.0" stroke="var(--color-accent)" stroke-width="4" fill="none"/>
+<path data-anim="sde2" d="M150.0 300.0 L242.0 279.0 L334.0 272.4 L426.0 244.2 L518.0 222.9 L610.0 210.5 L702.0 195.4 L794.0 185.6 L886.0 178.4 L978.0 173.9 L1070.0 172.0" stroke="var(--color-accent)" stroke-width="4" fill="none"/>
+<path data-anim="sde3" d="M150.0 300.0 L242.0 311.0 L334.0 308.4 L426.0 320.2 L518.0 318.9 L610.0 324.5 L702.0 325.4 L794.0 325.6 L886.0 325.4 L978.0 324.9 L1070.0 325.0" stroke="var(--color-accent)" stroke-width="4" fill="none"/>
+<path data-anim="sde4" d="M150.0 300.0 L242.0 319.0 L334.0 342.4 L426.0 352.2 L518.0 368.9 L610.0 378.5 L702.0 385.4 L794.0 387.6 L886.0 389.4 L978.0 390.9 L1070.0 392.0" stroke="var(--color-accent)" stroke-width="4" fill="none"/>
+<foreignObject data-anim="lab-sde" x="1088" y="372" width="200" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">SDE</div></foreignObject>
+<circle cx="150" cy="300" r="11" fill="var(--color-text-heading)"/>
+<foreignObject x="30" y="204" width="240" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">같은 시작점</div></foreignObject>
+<g data-anim="gauss">
+<path d="M518 130.85503233952687V330.8550323395269" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<path d="M519.0 140.9 L519.6 145.4 L520.4 149.9 L521.5 154.4 L523.1 158.9 L525.2 163.4 L527.9 167.9 L531.4 172.4 L535.8 176.9 L541.1 181.4 L547.2 185.9 L554.2 190.4 L561.8 194.9 L569.9 199.4 L578.0 203.9 L585.9 208.4 L593.2 212.9 L599.3 217.4 L604.0 221.9 L607.0 226.4 L608.0 230.9 L607.0 235.4 L604.0 239.9 L599.3 244.4 L593.2 248.9 L585.9 253.4 L578.0 257.9 L569.9 262.4 L561.8 266.9 L554.2 271.4 L547.2 275.9 L541.1 280.4 L535.8 284.9 L531.4 289.4 L527.9 293.9 L525.2 298.4 L523.1 302.9 L521.5 307.4 L520.4 311.9 L519.6 316.4 L519.0 320.9" stroke="var(--color-warm)" stroke-width="4" fill="none"/>
+<path d="M518 230.85503233952687H608" stroke="var(--color-warm)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<circle cx="518.0" cy="222.9" r="10" fill="var(--color-warm)" stroke="var(--color-text-heading)" stroke-width="3"/>
+<path d="M568 198L638 60" stroke="var(--color-warm)" stroke-width="3" fill="none"/>
+<foreignObject x="646" y="2" width="360" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">다음 상태의 분포: 가우시안</div></foreignObject>
+<foreignObject x="646" y="40" width="360" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">뽑힌 점의 밀도 → 확률비</div></foreignObject>
+</g>
+<g data-anim="grp">
+<rect x="1190" y="40" width="400" height="470" rx="14" fill="var(--hs-grey-06)" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="1210" y="50" width="360" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">“A photo of four cups”</div></foreignObject>
+<foreignObject x="1210" y="94" width="360" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">$G=4$, 각자 다른 초기 노이즈</div></foreignObject>
+<foreignObject x="1380" y="140" width="90" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">보상</div></foreignObject>
+<foreignObject x="1480" y="140" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">$\hat A$</div></foreignObject>
+<rect x="1216" y="202" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1254" y="202" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1292" y="202" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="1380" y="196" width="90" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">0.75</div></foreignObject>
+<foreignObject x="1480" y="196" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">−0.30</div></foreignObject>
+<rect x="1216" y="276" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1254" y="276" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1292" y="276" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1330" y="276" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="1380" y="270" width="90" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">1.00</div></foreignObject>
+<foreignObject x="1480" y="270" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">+0.90</div></foreignObject>
+<rect x="1216" y="350" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1254" y="350" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1292" y="350" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1330" y="350" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="1380" y="344" width="90" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">1.00</div></foreignObject>
+<foreignObject x="1480" y="344" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">+0.90</div></foreignObject>
+<rect x="1216" y="424" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/><rect x="1254" y="424" width="28" height="30" rx="5" fill="var(--hs-sky-blue-30)" stroke="var(--color-accent)" stroke-width="2"/>
+<foreignObject x="1380" y="418" width="90" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">0.50</div></foreignObject>
+<foreignObject x="1480" y="418" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">−1.51</div></foreignObject>
+</g>
+</svg>

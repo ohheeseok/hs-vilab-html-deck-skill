@@ -1,0 +1,1 @@
+{"tex": "\\max_\\theta\\ \\mathbb{E}_{\\pi_\\theta}\\Big[\\sum_{t=0}^{T}\\big(R(s_t,a_t)-\\beta\\,D_{\\mathrm{KL}}(\\pi_\\theta(\\cdot\\mid s_t)\\,\\|\\,\\pi_{\\mathrm{ref}}(\\cdot\\mid s_t))\\big)\\Big]", "w": 24.9173, "h": 1.8283390000000002, "d": 1.267783}

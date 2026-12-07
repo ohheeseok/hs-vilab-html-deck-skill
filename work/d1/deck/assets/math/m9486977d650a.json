@@ -1,0 +1,1 @@
+{"tex": "-\\ \\beta\\,D_{\\mathrm{KL}}\\big[\\pi_\\theta(\\cdot\\mid q)\\,\\|\\,\\pi_{\\mathrm{ref}}(\\cdot\\mid q)\\big]\\Big],\\qquad \\rho_i^k=\\frac{\\pi_\\theta(o_i^k\\mid q,o_i^{<k})}{\\pi_{\\theta_{\\mathrm{old}}}(o_i^k\\mid q,o_i^{<k})}", "w": 25.48666, "h": 1.560033, "d": 1.05226}

@@ -1,0 +1,1614 @@
+{
+ "meta": {
+  "slug": "flow-grpo",
+  "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+  "lang": "ko",
+  "titleLang": "ko",
+  "occasion": "연구실 논문 세미나, 발표 후 토론",
+  "target_minutes": 20,
+  "target_slides": 22,
+  "statementTheme": "dark",
+  "paper": {
+   "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+   "authors": "Jie Liu*, Gongye Liu*, Jiajun Liang, Yangguang Li, Jiaheng Liu, Xintao Wang, Pengfei Wan, Di Zhang, Wanli Ouyang†",
+   "authorNote": "* 공동 1저자 · † 교신저자",
+   "affiliations": "CUHK MMLab, Tsinghua University, Kuaishou Kling Team, Nanjing University, Shanghai AI Laboratory",
+   "venue": "NeurIPS 2025 · arXiv 2505.05470v5",
+   "url": "https://arxiv.org/abs/2505.05470"
+  },
+  "presenter": {
+   "name": "오희석",
+   "affiliation": [
+    "한성대학교",
+    "Visual Intelligence Lab"
+   ]
+  },
+  "event": "VILAB 논문 세미나",
+  "team": {
+   "author": "codex",
+   "critic": "agy",
+   "verifier": "agy",
+   "researcher": "agy, 결과는 Claude가 원문(arXiv API, GitHub 원본 파일)에서 확인",
+   "conductor": "Claude"
+  },
+  "sections": [
+   {
+    "id": "summary",
+    "label": "요약"
+   },
+   {
+    "id": "background",
+    "label": "배경"
+   },
+   {
+    "id": "method",
+    "label": "방법"
+   },
+   {
+    "id": "results",
+    "label": "결과"
+   },
+   {
+    "id": "analysis",
+    "label": "분석"
+   },
+   {
+    "id": "closing",
+    "label": "정리와 토론"
+   }
+  ],
+  "figures": [
+   {
+    "ref": "Fig. 1",
+    "cut": "(a)는 GenEval 학습 곡선, (b)–(c)는 KL을 쓴 GenEval 모델의 DrawBench 막대로 논문 Table 2와 같은 값이다. 덱에서는 과제 점수와 DeQA를 Table 1·2 발췌와 Fig. 3·6으로 보인다"
+   },
+   {
+    "ref": "Fig. 2",
+    "use": 8
+   },
+   {
+    "ref": "Fig. 3",
+    "use": 14
+   },
+   {
+    "ref": "Fig. 4",
+    "use": 16
+   },
+   {
+    "ref": "Fig. 5",
+    "use": 20
+   },
+   {
+    "ref": "Fig. 6",
+    "use": 19
+   },
+   {
+    "ref": "Fig. 7",
+    "use": 18
+   },
+   {
+    "ref": "Table 1",
+    "use": 14
+   },
+   {
+    "ref": "Table 2",
+    "use": 15
+   },
+   {
+    "ref": "Table 3",
+    "use": 17
+   },
+   {
+    "ref": "Table 4",
+    "use": 17
+   },
+   {
+    "ref": "Fig. 8",
+    "use": 16
+   },
+   {
+    "ref": "Fig. 19",
+    "use": 18
+   },
+   {
+    "ref": "Table 7",
+    "use": 15
+   },
+   {
+    "ref": "Fig. 9",
+    "cut": "OCR·PickScore의 Denoising Reduction 곡선. 18번 대본에서 판독값만 인용"
+   },
+   {
+    "ref": "Fig. 10",
+    "cut": "초기 노이즈 ablation. 20번에 한 줄로 결과만"
+   },
+   {
+    "ref": "Fig. 11",
+    "cut": "FLUX.1-Dev 학습 곡선. 같은 결과를 Table 7로 15번에"
+   },
+   {
+    "ref": "Fig. 12",
+    "cut": "KL 유무 학습 곡선. 19번 캡션의 '보상이 늦게 오른다'로만"
+   },
+   {
+    "ref": "Fig. 13",
+    "cut": "GenEval 정성 예시. Fig. 3·6으로 대신"
+   },
+   {
+    "ref": "Fig. 14",
+    "cut": "OCR 정성 예시. Fig. 6의 조종석으로 대신"
+   },
+   {
+    "ref": "Fig. 15",
+    "cut": "PickScore 정성 예시. Fig. 6의 링컨으로 대신"
+   },
+   {
+    "ref": "Fig. 16",
+    "cut": "GenEval 학습 경과 이미지. 시간 대비 효과가 작다"
+   },
+   {
+    "ref": "Fig. 17",
+    "cut": "OCR 학습 경과 이미지. 같은 이유"
+   },
+   {
+    "ref": "Fig. 18",
+    "cut": "PickScore 학습 경과 이미지. 같은 이유"
+   },
+   {
+    "ref": "Table 5",
+    "cut": "ORW와의 학습 중 보상. 정렬 비교는 Fig. 4·8로"
+   },
+   {
+    "ref": "Table 6",
+    "cut": "ORW 대비 CLIP·다양성 점수. KL 유무 비교가 아니어서 21번 대본의 근거로만"
+   }
+  ]
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "layout": "cover",
+   "title": "Flow-GRPO: Training Flow Matching Models via Online RL",
+   "subtitle": "결정론적 flow를 SDE로 바꿔 스텝마다 정책 확률을 얻는 online GRPO",
+   "cite": [
+    "p. 1"
+   ],
+   "time": 10,
+   "notes": [
+    "오늘은 NeurIPS 2025에 실린 Flow-GRPO를 소개합니다. flow matching 이미지 모델에 강화학습을 적용한 논문입니다."
+   ]
+  },
+  {
+   "id": "tldr",
+   "layout": "statement",
+   "section": "summary",
+   "title": "Flow-GRPO 요약",
+   "message": "Flow-GRPO는 결정론적 flow를 스텝별 전이 확률을 계산할 수 있는 SDE로 바꿔 online GRPO를 적용한다.",
+   "cite": [
+    "Abstract",
+    "Sec. 1",
+    "Sec. 4"
+   ],
+   "time": 30,
+   "body": [
+    {
+     "type": "lead",
+     "text": "flow matching 모델의 ODE는 다음 상태가 하나로 정해진다. Flow-GRPO는 marginal이 같은 SDE의 스텝별 가우시안 전이로 GRPO를 적용한다."
+    },
+    {
+     "type": "cards",
+     "numbered": true,
+     "items": [
+      {
+       "title": "ODE → SDE",
+       "text": "SDE는 각 시각의 marginal을 보존한다. 스텝별 정책이 가우시안이라 확률비·KL을 바로 계산한다."
+      },
+      {
+       "title": "Denoising Reduction",
+       "text": "학습 rollout은 10스텝, 평가는 원래대로 40스텝"
+      },
+      {
+       "title": "세 과제",
+       "text": "SD3.5-M을 GenEval, 글자 렌더링, PickScore로 따로 학습. KL로 품질과 다양성 유지"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "요약": "verbatim: Abstract, Sec. 1 기여, Sec. 4"
+   },
+   "notes": [
+    "한 문장으로 요약하면, flow matching 모델의 결정론적 샘플러를 확률적인 SDE로 바꿔서 GRPO를 쓸 수 있게 한 논문입니다.",
+    "ODE를 marginal이 같은 SDE로 바꿉니다. Denoising Reduction은 학습 때만 스텝을 줄입니다. 세 과제에서 성능이 올랐고 KL은 품질과 다양성을 지켰습니다."
+   ]
+  },
+  {
+   "id": "landscape",
+   "section": "background",
+   "title": "T2I 정렬과 LLM의 RL",
+   "message": "Flow-GRPO는 flow 모델의 샘플러를 바꿔 LLM의 그룹 기반 정책 업데이트를 이미지 생성에 적용한다.",
+   "cite": [
+    "Sec. 2",
+    "App. C.1"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "groups",
+     "columns": 3,
+     "divider": true,
+     "groups": [
+      {
+       "heading": "T2I 정렬",
+       "items": [
+        "보상으로 직접 fine-tuning: ReFL",
+        "RWR, DPO 계열: Flow-RWR, ORW, Flow-DPO",
+        "PPO 계열 policy gradient: DDPO"
+       ]
+      },
+      {
+       "heading": "LLM의 RL",
+       "items": [
+        "PPO: value network가 필요",
+        "GRPO: 그룹 안 보상으로 advantage",
+        "DeepSeek-R1"
+       ]
+      },
+      {
+       "heading": "동시 연구",
+       "items": [
+        "F5R-TTS: velocity의 평균과 분산을 예측하도록 재학습한 뒤 GRPO",
+        "SDE 확률성을 추론 시간 스케일링에 사용 [57]"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "flow 모델에서 스텝별 정책 확률과 탐색을 어떻게 얻는가?"
+    }
+   ],
+   "provenance": {
+    "갈래": "verbatim: Sec. 2(p. 3), App. C.1(pp. 19–21)",
+    "질문": "interpretation: 발표의 질문"
+   },
+   "notes": [
+    "이미지 생성 모델을 보상에 맞추는 방법은 여러 갈래입니다. 보상의 gradient를 직접 흘리는 ReFL, 보상으로 가중한 회귀, DPO 계열, 그리고 DDPO 같은 policy gradient가 있습니다.",
+    "LLM 쪽에서는 value network 없이 그룹 안 보상으로 advantage를 만드는 GRPO가 널리 쓰입니다. 지난 세미나의 d1이 masked diffusion LLM에 GRPO를 쓴 논문이었고, 오늘은 연속 flow 모델입니다.",
+    "결정론적으로 샘플링하는 flow 모델에서 스텝별 정책 확률을 어떻게 계산하고 탐색은 어떻게 합니까?"
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "rf-mdp",
+   "section": "background",
+   "title": "Rectified flow와 디노이징 MDP",
+   "message": "Rectified flow는 데이터와 노이즈를 잇는 직선의 velocity를 학습하고, MDP에서는 다음 잠재 상태를 행동으로 본다.",
+   "cite": [
+    "Sec. 3",
+    "Eq. 1",
+    "Eq. 2"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "x_t=(1-t)\\,x_0+t\\,x_1,\\qquad t\\in[0,1]",
+        "\\mathcal{L}(\\theta)=\\mathbb{E}_{t,\\,x_0,\\,x_1}\\big[\\|v-v_\\theta(x_t,t)\\|^2\\big],\\quad v=x_1-x_0"
+       ],
+       "tags": [
+        "1",
+        "2"
+       ],
+       "symbols": [
+        [
+         "$x_0,\\ x_1$",
+         "노이즈($t=1$)에서 데이터($t=0$)로 생성"
+        ],
+        [
+         "$v_\\theta$",
+         "모델이 예측하는 velocity"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "디노이징 MDP",
+         "items": [
+          "상태 $s_t=(c,t,x_t)$, 행동 $a_t=x_{t-1}$",
+          "정책 $\\pi_\\theta(a_t\\mid s_t)=p_\\theta(x_{t-1}\\mid x_t,c)$",
+          "보상은 마지막 이미지에서만 $R(x_0,c)$"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: Eq. 1–2(p. 3)",
+    "MDP": "verbatim: Sec. 3 Denoising as an MDP(p. 3)"
+   },
+   "notes": [
+    "rectified flow는 데이터 x_0와 노이즈 x_1을 직선으로 잇습니다. 모델은 그 직선의 velocity인 x_1 빼기 x_0를 맞히도록 학습합니다. 생성은 t가 1인 노이즈에서 0인 이미지로 갑니다.",
+    "강화학습에서는 디노이징을 MDP로 봅니다. 상태는 프롬프트, 시각, 현재 잠재 변수입니다. 행동은 다음 잠재 변수이고, 정책은 현재 상태에서 그 행동을 뽑는 분포입니다. 보상은 최종 이미지에 한 번 줍니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "grpo-adv",
+   "section": "background",
+   "title": "GRPO의 그룹 advantage",
+   "message": "GRPO는 같은 프롬프트에서 만든 이미지들의 보상을 그룹 안에서 표준화해 각 궤적의 advantage를 구한다.",
+   "cite": [
+    "Sec. 4",
+    "Eq. 3",
+    "Eq. 4"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\max_\\theta\\ \\mathbb{E}_{\\pi_\\theta}\\Big[\\sum_{t=0}^{T}\\big(R(s_t,a_t)-\\beta\\,D_{\\mathrm{KL}}(\\pi_\\theta(\\cdot\\mid s_t)\\,\\|\\,\\pi_{\\mathrm{ref}}(\\cdot\\mid s_t))\\big)\\Big]"
+     ],
+     "tags": [
+      "3"
+     ]
+    },
+    {
+     "type": "split",
+     "cols": [
+      13,
+      7
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "\\hat A_t^i=\\frac{R(x_0^i,c)-\\mathrm{mean}(\\{R(x_0^i,c)\\}_{i=1}^{G})}{\\mathrm{std}(\\{R(x_0^i,c)\\}_{i=1}^{G})}"
+       ],
+       "tags": [
+        "4"
+       ],
+       "symbols": [
+        [
+         "$G$",
+         "프롬프트 하나에 만드는 이미지 수"
+        ],
+        [
+         "$\\beta,\\ \\pi_{\\mathrm{ref}}$",
+         "KL 계수, 기준 정책(학습 전 모델)"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "process",
+       "direction": "vertical",
+       "steps": [
+        {
+         "title": "프롬프트 하나",
+         "text": "$c$를 뽑는다"
+        },
+        {
+         "title": "이미지 $G$개",
+         "text": "궤적마다 이미지 생성"
+        },
+        {
+         "title": "보상",
+         "text": "마지막 이미지마다 한 번"
+        },
+        {
+         "title": "그룹 정규화",
+         "text": "평균을 빼고 표준편차로 나눈다"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: Eq. 3–4(p. 4)"
+   },
+   "notes": [
+    "식 3에서는 보상을 높이되 기준 정책과의 KL을 비용으로 뺍니다.",
+    "GRPO는 프롬프트 하나에 이미지를 G개 만듭니다. 각 보상에서 그룹 평균을 빼고 그룹 표준편차로 나눠 advantage를 구합니다. value network 없이 이 값을 그 궤적의 모든 스텝에 씁니다.",
+    "설명용 수치로 G가 4이고 보상이 0, 0.5, 0.5, 1이면 평균은 0.5, 표준편차는 약 0.35라서 advantage는 약 −1.41, 0, 0, +1.41입니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "grpo-obj",
+   "section": "background",
+   "title": "GRPO 목적함수와 확률비",
+   "message": "각 스텝에서 현재 정책과 수집 정책의 확률비로 업데이트를 계산하고, 기준 정책과의 KL을 비용으로 뺀다.",
+   "cite": [
+    "Sec. 4",
+    "Eq. 5",
+    "Fig. 2"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\mathcal{J}(\\theta)=\\mathbb{E}_{c\\sim\\mathcal{C},\\ \\{x^i\\}_{i=1}^{G}\\sim\\pi_{\\theta_{\\mathrm{old}}}}\\,f(r,\\hat A,\\theta,\\epsilon,\\beta)",
+      "f=\\frac{1}{G}\\sum_{i=1}^{G}\\frac{1}{T}\\sum_{t=0}^{T-1}\\Big(\\min\\big(r_t^i\\hat A_t^i,\\ \\mathrm{clip}(r_t^i,1-\\epsilon,1+\\epsilon)\\hat A_t^i\\big)-\\beta D_{\\mathrm{KL}}(\\pi_\\theta\\|\\pi_{\\mathrm{ref}})\\Big)",
+      "r_t^i(\\theta)=\\frac{p_\\theta(x_{t-1}^i\\mid x_t^i,c)}{p_{\\theta_{\\mathrm{old}}}(x_{t-1}^i\\mid x_t^i,c)}"
+     ],
+     "tags": [
+      "5",
+      "",
+      ""
+     ]
+    },
+    {
+     "type": "cards",
+     "columns": 3,
+     "items": [
+      {
+       "title": "$\\pi_\\theta$",
+       "text": "업데이트할 현재 정책"
+      },
+      {
+       "title": "$\\pi_{\\theta_{\\mathrm{old}}}$",
+       "text": "수집 정책(rollout). 확률비 분모"
+      },
+      {
+       "title": "$\\pi_{\\mathrm{ref}}$",
+       "text": "기준 정책. 학습 전 모델"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: Eq. 5(p. 4), 합 범위 인쇄본대로",
+    "세 정책": "derived: Eq. 5"
+   },
+   "notes": [
+    "식 5는 스텝마다 현재 정책과 수집 정책의 확률비 r을 씁니다. r과 1 ± 엡실론 범위로 자른 r에 각각 advantage를 곱해 작은 쪽을 쓰고, 한 번에 너무 크게 바뀌지 않게 합니다.",
+    "설명용 수치로 r이 1.5, 엡실론이 0.2, advantage가 +1이면 잘리지 않은 항은 1.5, 잘린 항은 1.2라서 작은 쪽 1.2를 씁니다.",
+    "r을 구하려면 한 스텝의 전이 확률 p세타가 필요합니다. KL의 상대는 그림 2에 수집 정책 π_old, 식 5에 기준 정책 π_ref로 적혀 있습니다."
+   ]
+  },
+  {
+   "id": "ode-limit",
+   "section": "background",
+   "title": "ODE 샘플링의 한계",
+   "message": "초기 노이즈가 정해지면 ODE의 다음 상태도 정해져, 스텝별 정책 확률 계산과 탐색이 어렵다.",
+   "cite": [
+    "Sec. 4",
+    "Eq. 6"
+   ],
+   "time": 35,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      8,
+      12
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "\\mathrm{d}x_t=v_t\\,\\mathrm{d}t"
+       ],
+       "tags": [
+        "6"
+       ],
+       "symbols": [
+        [
+         "$v_t$",
+         "학습된 velocity. 같은 상태면 다음 상태도 같다"
+        ]
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "cards",
+       "columns": 1,
+       "items": [
+        {
+         "title": "확률 계산",
+         "text": "$p(x_{t-1}\\mid x_t,c)$를 구하려면 divergence 추정이 필요해 비싸다"
+        },
+        {
+         "title": "탐색",
+         "text": "무작위성은 초기 seed에만 있어, 같은 상태에서는 늘 같은 행동을 뽑는다"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "두 문제": "verbatim: Sec. 4 From ODE to SDE(p. 5)"
+   },
+   "notes": [
+    "그런데 flow 모델은 보통 ODE로 샘플링합니다. 같은 상태에서는 늘 같은 다음 상태로 갑니다.",
+    "논문은 두 가지 문제를 듭니다. 전이 확률을 구하려면 divergence 추정이 필요해 비싸고, 초기 seed 말고는 무작위성이 없어 탐색이 안 됩니다. 제 보충으로, 이산 스텝에서는 다음 상태가 한 점으로 정해져 식 5 같은 밀도비가 정의되지 않습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "overview",
+   "section": "method",
+   "title": "Flow-GRPO 샘플링 개요",
+   "message": "SDE로 같은 상태에서 여러 다음 상태를 뽑고, 그 전이 밀도를 GRPO의 정책 확률로 쓴다.",
+   "cite": [
+    "Fig. 2",
+    "Sec. 4",
+    "Eq. 4",
+    "App. C.3"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "animation",
+     "name": "overview-flow",
+     "svg": "figures/overview_flow.svg",
+     "script": "figures/overview_flow.anim.js",
+     "side": "below",
+     "print": "expand",
+     "signature": true,
+     "reveals": "ODE와 달리 SDE 경로는 스텝마다 갈라진다. 한 스텝에서 뽑힌 점의 가우시안 밀도로 정책을 업데이트한다.",
+     "beats": [
+      {
+       "title": "ODE",
+       "text": "시작점이 같으면 경로 하나"
+      },
+      {
+       "title": "SDE",
+       "text": "같은 시작점에서 스텝마다 경로가 갈라진다"
+      },
+      {
+       "title": "한 스텝",
+       "text": "가우시안에서 다음 상태를 뽑고 그 밀도를 계산"
+      },
+      {
+       "title": "그룹",
+       "text": "보상 $G$개를 $\\hat A$로 정규화"
+      }
+     ],
+     "caption": "**Fig. 2**와 Sec. 4를 바탕으로 한 개념도. 경로 모양과 컵 수는 설명용, 보상은 GenEval 개수 보상 $1-|N-4|/4$",
+     "provenance": {
+      "ODE·SDE": "verbatim: Sec. 4 Eq. 6–9",
+      "그룹": "verbatim: Fig. 2, Eq. 4, App. C.3, Sec. 5.1 개수 보상",
+      "모양·컵 수": "illustrative"
+     }
+    }
+   ],
+   "provenance": {
+    "그림": "derived: Fig. 2, Sec. 4"
+   },
+   "notes": [
+    "지금 화면은 ODE입니다. 같은 시작점에서 다시 돌려도 점선처럼 같은 경로를 지납니다.",
+    "[1] SDE로 바꾸면 같은 시작점에서도 스텝마다 노이즈가 더해져 경로가 갈라집니다. 이것이 탐색입니다.",
+    "[2] 한 스텝에서 다음 상태는 가우시안에서 뽑습니다. 그 점의 밀도를 구해 확률비를 계산합니다.",
+    "[3] 실제 학습에서는 프롬프트 하나에 다른 초기 노이즈로 이미지를 G개 만듭니다. 컵 네 개를 그리라면 컵 수로 보상을 매기고, 그룹 안에서 정규화해 advantage를 구합니다. 컵 수는 설명용 예입니다."
+   ]
+  },
+  {
+   "id": "fokker-planck",
+   "section": "method",
+   "title": "Fokker–Planck와 marginal 조건",
+   "message": "SDE의 drift가 노이즈에 의한 확산을 상쇄하면 밀도 변화식이 ODE와 같다.",
+   "cite": [
+    "App. A",
+    "Eq. 12",
+    "Eq. 13",
+    "Eq. 16"
+   ],
+   "time": 75,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      12,
+      8
+     ],
+     "left": [
+      {
+       "type": "equation",
+       "lines": [
+        "\\partial_t p_t=-\\nabla\\cdot(f_{\\mathrm{SDE}}\\,p_t)+\\tfrac{1}{2}\\nabla^2(\\sigma_t^2\\,p_t)",
+        "\\partial_t p_t=-\\nabla\\cdot(v_t\\,p_t)",
+        "f_{\\mathrm{SDE}}=v_t+\\tfrac{\\sigma_t^2}{2}\\nabla\\log p_t"
+       ],
+       "tags": [
+        "12",
+        "13",
+        "16"
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "읽는 법",
+         "items": [
+          "(12) SDE $\\mathrm{d}x=f_{\\mathrm{SDE}}\\mathrm{d}t+\\sigma_t\\mathrm{d}w$의 밀도",
+          "(13) ODE의 밀도 변화",
+          "두 우변을 맞춰 (16). velocity에 $(\\sigma_t^2/2)\\nabla\\log p_t$를 더한다",
+          "$\\nabla\\log p_t$는 score, 밀도가 커지는 방향"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: App. A Eq. 12–16(p. 17)"
+   },
+   "notes": [
+    "부록 A에서는 SDE와 ODE의 밀도 변화식을 맞춥니다. 식 12는 SDE의 Fokker–Planck 방정식이고, 식 13은 ODE의 밀도 변화식입니다.",
+    "SDE의 노이즈는 밀도를 퍼뜨립니다. Laplacian을 score로 쓰는 항등식을 대입하면 식 16처럼 velocity에 score 항을 더한 drift가 확산을 상쇄합니다.",
+    "score는 로그 밀도의 기울기, 즉 밀도가 커지는 방향입니다. SDE와 ODE가 같은 초기 분포에서 시작하면 연속 시간에서 각 시각의 분포, 즉 marginal이 같습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "reverse-sde",
+   "section": "method",
+   "title": "역시간 SDE와 score",
+   "message": "역시간 SDE에 필요한 score를 rectified flow의 velocity로 바꿔 쓰면, 기존 모델로 샘플링 drift를 계산할 수 있다.",
+   "cite": [
+    "Sec. 4",
+    "Eq. 7",
+    "Eq. 8",
+    "App. A",
+    "Eq. 27"
+   ],
+   "time": 85,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\mathrm{d}x_t=\\Big[v_t(x_t)-\\frac{\\sigma_t^2}{2}\\nabla\\log p_t(x_t)\\Big]\\mathrm{d}t+\\sigma_t\\,\\mathrm{d}w",
+      "\\nabla\\log p_t(x)=-\\frac{x}{t}-\\frac{1-t}{t}\\,v_t(x)",
+      "\\mathrm{d}x_t=\\Big[v_t(x_t)+\\frac{\\sigma_t^2}{2t}\\big(x_t+(1-t)\\,v_t(x_t)\\big)\\Big]\\mathrm{d}t+\\sigma_t\\,\\mathrm{d}w"
+     ],
+     "tags": [
+      "7",
+      "27",
+      "8"
+     ]
+    },
+    {
+     "type": "process",
+     "steps": [
+      {
+       "title": "시간을 뒤집는다",
+       "text": "Anderson의 역시간 관계로 score 항이 $+$에서 $-$로 바뀐다(Eq. 19–21)"
+      },
+      {
+       "title": "score를 velocity로",
+       "text": "가우시안 노이즈에서 score와 $v_t$는 $\\mathbb{E}[x_1\\mid x_t]$의 선형식(Eq. 23–27)"
+      },
+      {
+       "title": "대입",
+       "text": "Eq. 27을 Eq. 7에 넣어 Eq. 8의 drift를 $v_\\theta$로 계산"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: Eq. 7–8(p. 5), App. A Eq. 19–27(pp. 17–18)"
+   },
+   "notes": [
+    "식 16은 정방향 drift입니다. 생성은 노이즈에서 이미지로 가므로 역시간 관계를 씁니다. score 항의 부호가 바뀌어 식 7이 됩니다.",
+    "score는 직접 알 수 없습니다. 노이즈 x_1이 가우시안이고 보간이 직선이면, score와 velocity는 현재 상태에서의 평균 노이즈에 대한 선형식입니다. 이 평균을 소거하면 식 27처럼 score를 velocity로 씁니다.",
+    "식 27을 식 7에 대입하면 식 8입니다. 식 7은 score를 빼고 score 식 앞에는 마이너스가 있어 식 8은 플러스가 됩니다. 이제 학습된 velocity만으로 SDE를 샘플링합니다."
+   ]
+  },
+  {
+   "id": "euler",
+   "section": "method",
+   "title": "Euler–Maruyama와 가우시안 정책",
+   "message": "Euler–Maruyama로 이산화하면 현재 상태에서 다음 상태를 뽑는 정책이 등방 가우시안이 된다.",
+   "cite": [
+    "Eq. 9",
+    "Sec. 4",
+    "App. B.3"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "x_{t+\\Delta t}=x_t+\\Big[v_\\theta(x_t,t)+\\frac{\\sigma_t^2}{2t}\\big(x_t+(1-t)v_\\theta(x_t,t)\\big)\\Big]\\Delta t+\\sigma_t\\sqrt{\\Delta t}\\,\\epsilon"
+     ],
+     "tags": [
+      "9"
+     ]
+    },
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "기호",
+         "items": [
+          "$\\epsilon\\sim\\mathcal{N}(0,I)$: 매 스텝 새로 뽑는 노이즈",
+          "$\\sigma_t=a\\sqrt{t/(1-t)}$: 노이즈 크기. 학습은 $a=0.7$",
+          "평균·분산: 노이즈 항 $\\sigma_t\\sqrt{\\Delta t}\\,\\epsilon$ 앞까지가 평균, 분산은 $\\sigma_t^2|\\Delta t|$. 샘플링은 $t$를 줄이는 방향"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "diagram",
+       "svg": "figures/sigma.svg",
+       "caption": "식에서 계산한 $\\sigma_t$, $a=0.7$. 점은 $t=0.1,\\dots,0.9$"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "식": "verbatim: Eq. 9(p. 5), σ_t(p. 5), a = 0.7(App. B.3)",
+    "곡선": "derived: σ_t 식"
+   },
+   "notes": [
+    "식 8을 Euler–Maruyama로 이산화한 한 스텝이 식 9입니다. 노이즈 항 앞까지가 평균이고, 매 스텝 가우시안 노이즈를 새로 뽑습니다. 그래서 한 스텝의 정책은 등방 가우시안입니다.",
+    "노이즈 크기 σ_t는 t를 1 빼기 t로 나눈 값의 제곱근에 a를 곱한 값입니다. 곡선의 이미지 쪽인 t가 0 근처면 작고, 노이즈 쪽으로 갈수록 커져 t가 1이면 발산합니다.",
+    "설명용 수치로 a가 0.7, t가 0.5면 σ_t는 0.7입니다. 10스텝이면 스텝 길이는 0.1이라 표준편차는 0.7 곱하기 루트 0.1, 약 0.22입니다. 인쇄된 식은 Δt를 그대로 썼지만 샘플링은 t를 줄이는 방향이므로 분산에는 절댓값이 들어갑니다."
+   ]
+  },
+  {
+   "id": "ratio-kl",
+   "section": "method",
+   "title": "확률비와 KL의 닫힌 꼴",
+   "message": "세 정책의 가우시안 분산이 같아, 확률비는 뽑힌 점과 두 평균의 거리로, KL은 두 velocity 차이로 계산한다.",
+   "cite": [
+    "Eq. 5",
+    "Eq. 9",
+    "Sec. 4"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "equation",
+     "lines": [
+      "\\log r_t^i=\\frac{\\|y-\\bar x_{\\mathrm{old}}\\|^2-\\|y-\\bar x_\\theta\\|^2}{2\\sigma_t^2|\\Delta t|}",
+      "D_{\\mathrm{KL}}(\\pi_\\theta\\|\\pi_{\\mathrm{ref}})=\\frac{\\|\\bar x_{t+\\Delta t,\\theta}-\\bar x_{t+\\Delta t,\\mathrm{ref}}\\|^2}{2\\sigma_t^2\\Delta t}=\\frac{\\Delta t}{2}\\Big(\\frac{\\sigma_t(1-t)}{2t}+\\frac{1}{\\sigma_t}\\Big)^2\\|v_\\theta-v_{\\mathrm{ref}}\\|^2"
+     ],
+     "symbols": [
+      [
+       "$y$",
+       "rollout에서 실제로 뽑힌 다음 상태"
+      ],
+      [
+       "$\\bar x$",
+       "가우시안 평균(Eq. 9의 노이즈 항 제외)"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "두 평균을 빼면 $x_t$ 항이 상쇄돼, KL은 같은 입력에서 두 모델의 velocity 차이로 정해진다."
+    }
+   ],
+   "provenance": {
+    "확률비": "derived: Eq. 9의 가우시안 밀도를 Eq. 5에 대입",
+    "KL": "verbatim: p. 5 Eq. 9 아래 식(인쇄본 Δt 표기)"
+   },
+   "notes": [
+    "세 가우시안의 분산이 같아 정규화 상수는 약분됩니다. 확률비는 뽑힌 점 y에서 두 평균까지의 제곱거리 차이로 계산합니다.",
+    "KL도 닫힌 꼴입니다. 두 평균을 빼면 x_t에 곱해진 항이 상쇄됩니다. KL은 같은 입력에서 현재 정책과 기준 정책이 낸 velocity의 제곱 거리에 스텝별 계수를 곱한 값입니다.",
+    "인쇄된 식의 Δt는 역시간에서 양의 스텝 길이로 읽으면 됩니다. 밀도를 따로 추정하지 않고 두 식으로 스텝별 GRPO 업데이트를 계산합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "setup",
+   "section": "method",
+   "title": "과제별 보상과 학습 설정",
+   "message": "세 과제는 기본 모델(SD3.5-M)·rollout 설정이 같다. 보상·KL 계수는 과제별로 둔다.",
+   "cite": [
+    "Sec. 5.1",
+    "App. B.1",
+    "App. B.3",
+    "App. B.4"
+   ],
+   "time": 60,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      8,
+      12
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "공통 설정",
+         "items": [
+          "SD3.5-M, 해상도 512, LoRA $r=32,\\ \\alpha=64$",
+          "학습 SDE $T=10$, 평가 $T=40$",
+          "$G=24$, $a=0.7$, A800 24장",
+          "KL $\\beta$: GenEval·OCR 0.04, PickScore 0.01",
+          "품질 확인: DrawBench에서 Aesthetic, DeQA, ImageReward, UnifiedReward"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "cards",
+       "columns": 1,
+       "items": [
+        {
+         "title": "GenEval",
+         "text": "공식 템플릿으로 학습 프롬프트 생성(test와 겹치는 것은 제거). 개수 보상 $1-|N_{\\mathrm{gen}}-N_{\\mathrm{ref}}|/N_{\\mathrm{ref}}$, 위치·색은 부분 보상"
+        },
+        {
+         "title": "OCR",
+         "text": "“A sign that says …” 학습 20K·test 1K. 정확도와 보상은 $\\max(1-N_e/N_{\\mathrm{ref}},0)$, $N_e$는 편집 거리"
+        },
+        {
+         "title": "PickScore",
+         "text": "사람의 이미지 쌍 선호로 학습한 점수"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "설정": "verbatim: App. B.3–B.4(p. 19)",
+    "보상": "verbatim: Sec. 5.1(p. 6)",
+    "지표": "verbatim: Sec. 5.1, App. B.1"
+   },
+   "notes": [
+    "실험 설정입니다. SD3.5-M을 LoRA로 학습하고, 학습 rollout은 10스텝, 평가는 원래대로 40스텝입니다. 그룹 크기는 24, 노이즈 a는 0.7입니다.",
+    "세 과제에 모델을 하나씩 학습합니다. GenEval은 검출기로 물체 개수·색·위치를 채점하는 규칙 보상이고, 공식 템플릿으로 학습 프롬프트를 만듭니다. OCR은 간판 글자의 편집 거리로, PickScore는 사람 선호를 학습한 모델로 채점합니다.",
+    "보상이 올라도 품질이 떨어지는지 보려고, 별도의 DrawBench 프롬프트로 지표 넷을 계산합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "geneval",
+   "section": "results",
+   "tone": "wash",
+   "title": "GenEval 결과와 생성 예시",
+   "message": "GenEval 보상으로 학습한 SD3.5-M은 Overall이 0.63에서 0.95로 올랐고, Position의 상승 폭이 가장 컸다.",
+   "cite": [
+    "Table 1",
+    "Fig. 3",
+    "Sec. 5.2"
+   ],
+   "time": 60,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      12,
+      8
+     ],
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "모델"
+        },
+        {
+         "label": "Overall",
+         "dir": "↑"
+        },
+        {
+         "label": "Counting",
+         "dir": "↑"
+        },
+        {
+         "label": "Position",
+         "dir": "↑"
+        },
+        {
+         "label": "Attr.",
+         "dir": "↑"
+        }
+       ],
+       "groups": [
+        {
+         "label": "Diffusion",
+         "rows": [
+          {
+           "cells": [
+            "DALL-E 3",
+            "0.67",
+            "0.47",
+            "0.43",
+            "0.45"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Autoregressive",
+         "rows": [
+          {
+           "cells": [
+            "GPT-4o",
+            "0.84",
+            "0.85",
+            "0.75",
+            "0.61"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Flow matching",
+         "rows": [
+          {
+           "cells": [
+            "FLUX.1 Dev",
+            "0.66",
+            "0.74",
+            "0.22",
+            "0.45"
+           ]
+          },
+          {
+           "cells": [
+            "SANA-1.5 4.8B",
+            "0.81",
+            "0.86",
+            "0.59",
+            "0.65"
+           ]
+          },
+          {
+           "cells": [
+            "SD3.5-M",
+            "0.63",
+            "0.50",
+            "0.24",
+            "0.52"
+           ]
+          },
+          {
+           "cells": [
+            "+ Flow-GRPO",
+            "**0.95**",
+            "**0.95**",
+            "**0.99**",
+            "**0.86**"
+           ],
+           "focus": true
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 1(p. 7), 행 일부"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 1** GenEval test. 다른 모델 수치는 [7] 또는 원 논문에서 인용. Attr. = Attribute Binding"
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig3_two.png",
+       "alt": "Fig. 3의 두 열. 왼쪽 'A photo of four giraffes': FLUX.1 Dev는 기린 3마리, GPT-4o는 4마리, SD3.5-M은 3마리, Flow-GRPO는 4마리. 오른쪽 'A photo of a bench left of a bear': FLUX.1 Dev는 곰이 벤치에 앉아 있고, GPT-4o는 벤치가 곰 왼쪽, SD3.5-M은 벤치가 곰 앞, Flow-GRPO는 벤치가 곰 왼쪽.",
+       "caption": "**Fig. 3** 두 열. 기린 수와 벤치 위치(그림 판독)",
+       "height": 720
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 1(p. 7)",
+    "그림": "verbatim: Fig. 3(p. 7)",
+    "그림 읽기": "interpretation: 발표자가 그림에서 셈"
+   },
+   "notes": [
+    "GenEval Overall은 SD3.5-M의 0.63에서 0.95로 올라 표의 GPT-4o 수치인 0.84보다 높습니다. Position은 0.24에서 0.99로 가장 크게 올랐습니다.",
+    "다만 다른 모델 수치는 다른 논문에서 가져온 것이고, Flow-GRPO 모델은 GenEval 보상과 GenEval 템플릿 프롬프트로 학습한 과제 전용 모델입니다.",
+    "오른쪽 예시에서 기린 네 마리를 그리라고 하면 기본 모델은 세 마리, 학습 후에는 네 마리를 그립니다. 곰 왼쪽에 벤치를 두라고 하면 기본 모델은 벤치를 곰 앞에 두고, 학습 후에는 왼쪽에 둡니다."
+   ]
+  },
+  {
+   "id": "ocr-pick",
+   "section": "results",
+   "tone": "wash",
+   "title": "OCR·PickScore와 FLUX.1-Dev",
+   "message": "과제별 보상으로 학습한 뒤 OCR·PickScore가 올랐다. PickScore로 학습한 FLUX.1-Dev의 DrawBench PickScore도 올랐다.",
+   "cite": [
+    "Table 2",
+    "Table 7",
+    "App. C.4"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "SD3.5-M, test"
+        },
+        {
+         "label": "기본"
+        },
+        {
+         "label": "KL 없음"
+        },
+        {
+         "label": "KL 사용"
+        }
+       ],
+       "groups": [
+        {
+         "rows": [
+          {
+           "cells": [
+            "OCR 정확도",
+            "0.59",
+            "0.93",
+            "0.92"
+           ]
+          },
+          {
+           "cells": [
+            "PickScore",
+            "21.72",
+            "23.41",
+            "23.31"
+           ]
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 2(p. 8), 과제 열"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 2** 과제별로 따로 학습한 모델의 test 프롬프트 점수"
+      }
+     ],
+     "right": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "FLUX.1-Dev"
+        },
+        {
+         "label": "기본"
+        },
+        {
+         "label": "+ Flow-GRPO"
+        }
+       ],
+       "groups": [
+        {
+         "rows": [
+          {
+           "cells": [
+            "PickScore",
+            "22.62",
+            "23.97"
+           ]
+          },
+          {
+           "cells": [
+            "ImageReward",
+            "0.85",
+            "1.32"
+           ]
+          },
+          {
+           "cells": [
+            "DeQA",
+            "4.31",
+            "4.24"
+           ]
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 7(p. 22), 행 일부"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 7** DrawBench, PickScore 보상으로 학습. KL 설정은 논문에 따로 적혀 있지 않다"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 2, Table 7"
+   },
+   "notes": [
+    "글자 렌더링 정확도는 0.59에서 0.92로, PickScore는 21.72에서 23.31로 올랐습니다. KL을 써도 상승 폭은 거의 같습니다.",
+    "오른쪽은 다른 백본인 FLUX.1-Dev를 PickScore로 학습한 결과입니다. DrawBench에서 PickScore와 ImageReward가 오르고, DeQA는 조금 내려갑니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "baselines",
+   "section": "results",
+   "tone": "wash",
+   "title": "다른 정렬 방법과 비교",
+   "message": "논문이 비교한 학습 구간에서 Flow-GRPO는 GenEval의 SFT·DPO와 PickScore의 DDPO·ReFL보다 높은 점수에 이르렀다.",
+   "cite": [
+    "Fig. 4",
+    "Fig. 8",
+    "Sec. 5.2",
+    "App. C.1"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig4.png",
+       "alt": "Fig. 4. GenEval 점수 대 학습 프롬프트 수 0–30,000. Flow-GRPO는 0.65에서 0.94까지 꾸준히 오른다. Online DPO(β = 100)는 약 0.84까지 올랐다가 14,000–15,000 근처에서 0.5 아래로 떨어진다. Offline DPO(β = 100)와 Offline SFT는 0.75 근처에 머물고, Offline DPO(β = 1)와 Online SFT는 초반에 무너진다.",
+       "caption": "**Fig. 4** GenEval. 같은 그룹에서 SFT는 최고 보상 이미지, DPO는 최고·최저 쌍으로 학습",
+       "height": 490
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig8_rl.png",
+       "alt": "Fig. 8 아래 패널. PickScore 대 학습 스텝 0–1,400. Flow-GRPO는 21.7에서 23.6까지, ReFL은 22.9까지 오른다. DDPO는 22 근처까지 오르다 700–720스텝 뒤 급락해 800스텝 전에 21 아래로 떨어진다.",
+       "caption": "**Fig. 8** PickScore. DDPO는 같은 ODE→SDE 변환을 적용해 비교",
+       "height": 490
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 4(p. 8), Fig. 8(p. 20)",
+    "읽기": "곡선 판독"
+   },
+   "notes": [
+    "다른 정렬 방법과 비교입니다. 왼쪽 GenEval에서는 같은 그룹을 만든 뒤 업데이트 규칙만 바꿨습니다. SFT와 DPO는 중간에 정체하거나 무너지고, Flow-GRPO는 끝까지 오릅니다. 다만 비교군마다 학습 구간이 다르고, online DPO가 offline보다 높은 것은 β 100에서입니다.",
+    "PickScore에서 같은 SDE 변환을 쓴 DDPO는 700스텝을 조금 넘겨 급락했습니다. Flow-GRPO는 보상 gradient를 쓰는 ReFL보다 높습니다."
+   ]
+  },
+  {
+   "id": "generalize",
+   "section": "results",
+   "tone": "wash",
+   "title": "다른 벤치마크와 미학습 조건",
+   "message": "GenEval 학습 후 다른 구성 벤치마크와 미학습 조건에서도 점수가 올랐다. Texture와 12개는 향상이 작거나 없었다.",
+   "cite": [
+    "Table 3",
+    "Table 4",
+    "Sec. 5.3"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "평가"
+      },
+      {
+       "label": "지표"
+      },
+      {
+       "label": "SD3.5-M"
+      },
+      {
+       "label": "+ Flow-GRPO"
+      },
+      {
+       "label": "Δ"
+      }
+     ],
+     "groups": [
+      {
+       "label": "T2I-CompBench++ (Table 1과 같은 모델)",
+       "rows": [
+        {
+         "cells": [
+          "CompBench++",
+          "2D-Spatial",
+          "0.2850",
+          "0.5447",
+          "+0.2597"
+         ]
+        },
+        {
+         "cells": [
+          "CompBench++",
+          "Texture",
+          "0.7338",
+          "0.7236",
+          "−0.0102"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "미학습 조건 (따로 학습한 모델)",
+       "rows": [
+        {
+         "cells": [
+          "미학습 객체 20종",
+          "Overall",
+          "0.64  ",
+          "0.90  ",
+          "+0.26  "
+         ]
+        },
+        {
+         "cells": [
+          "5–6개 그리기",
+          "Counting",
+          "0.13  ",
+          "0.48  ",
+          "+0.35  "
+         ]
+        },
+        {
+         "cells": [
+          "12개 그리기",
+          "Counting",
+          "0.02  ",
+          "0.12  ",
+          "+0.10  "
+         ]
+        }
+       ]
+      }
+     ],
+     "provenance": "verbatim: Table 3–4(p. 10); derived: Δ"
+    },
+    {
+     "type": "caption",
+     "text": "**Table 3·4** 객체는 60종으로 학습해 새 20종으로 평가. 개수는 2–4개로 학습해 5–6개·12개로 평가"
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 3–4(p. 10)",
+    "Δ": "derived"
+   },
+   "notes": [
+    "GenEval로 학습한 모델은 T2I-CompBench++에서 2D 공간 관계 점수가 0.29에서 0.54로 올랐습니다. Texture는 조금 내려갔습니다.",
+    "아래는 따로 학습한 모델입니다. 학습에 없던 물체 20종에서도 0.64에서 0.90으로 오르고, 2–4개로만 학습해도 5–6개를 그리는 정확도가 0.13에서 0.48이 됩니다. 12개는 0.12에 그칩니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "reduction",
+   "section": "analysis",
+   "title": "Denoising Reduction",
+   "message": "10스텝 rollout 이미지는 품질이 낮지만, 같은 GenEval 점수까지 GPU 시간은 40스텝보다 4배 이상 줄었다.",
+   "cite": [
+    "Fig. 7",
+    "Fig. 9",
+    "Fig. 19",
+    "App. D",
+    "Sec. 5.3"
+   ],
+   "time": 60,
+   "body": [
+    {
+     "type": "toggle",
+     "cols": [
+      11,
+      9
+     ],
+     "start": "s10",
+     "print": "expand",
+     "reveals": "같은 프롬프트에서 ODE 40과 SDE 40은 샘플러만, SDE 40·10·5는 스텝 수만 바꾼 결과다.",
+     "states": [
+      {
+       "id": "o40",
+       "label": "ODE 40",
+       "src": "assets/fig/fig19_ode40.png",
+       "alt": "Fig. 19 ODE 40스텝의 아래 두 줄: 사탕 포장, 생일 케이크, 고도 표지판, 토끼, 튤립, 여성. 선명하다.",
+       "title": "ODE 40스텝",
+       "text": "평가에 쓰는 샘플러",
+       "provenance": "verbatim: Fig. 19(p. 29)"
+      },
+      {
+       "id": "s40",
+       "label": "SDE 40",
+       "src": "assets/fig/fig19_sde40.png",
+       "alt": "Fig. 19 SDE 40스텝. ODE와 구도는 다르지만 비슷하게 선명하다.",
+       "title": "SDE 40스텝",
+       "text": "ODE와 눈으로 구별되지 않는다는 저자 관찰",
+       "provenance": "verbatim: Fig. 19, App. D"
+      },
+      {
+       "id": "s10",
+       "label": "SDE 10",
+       "src": "assets/fig/fig19_sde10.png",
+       "alt": "Fig. 19 SDE 10스텝. 글자가 일그러지고 배경에 얼룩진 질감이 생긴다.",
+       "title": "SDE 10스텝 · 학습",
+       "text": "색이 번지고 세부가 흐리다",
+       "provenance": "verbatim: Fig. 19, App. D"
+      },
+      {
+       "id": "s5",
+       "label": "SDE 5",
+       "src": "assets/fig/fig19_sde5.png",
+       "alt": "Fig. 19 SDE 5스텝. 강한 노이즈 질감, 글자가 거의 읽히지 않는다.",
+       "title": "SDE 5스텝",
+       "text": "얼룩이 더 심하다",
+       "provenance": "verbatim: Fig. 19, App. D"
+      }
+     ],
+     "mediaCaption": "**Fig. 19** 3×3 격자 중 아래 두 줄. SD3.5-M의 학습 rollout 샘플",
+     "side": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig7a.png",
+       "alt": "Fig. 7(a). GenEval 점수 대 GPU 시간. Step = 10은 약 700–750시간에 0.89, 1,150–1,200시간 근처에 0.94. Step = 40은 약 3,900시간에 0.89에서 끝난다. Step = 5는 약 1,300시간에 0.88.",
+       "caption": "**Fig. 7(a)** KL 없이, GenEval. 40스텝 곡선은 0.89에서 끝난다"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 7(a)(p. 9), Fig. 19(p. 29)",
+    "4배": "verbatim: Sec. 5.3; 그림 판독",
+    "원리": "verbatim: App. D"
+   },
+   "notes": [
+    "학습 rollout의 스텝 수를 40에서 10으로 줄이는 Denoising Reduction입니다. 왼쪽 그림에서 숫자키로 샘플을 바꿔 보겠습니다.",
+    "[1] ODE 40스텝과 [2] SDE 40스텝은 비슷하게 선명합니다. [3] 학습에 쓰는 SDE 10스텝은 색이 번지고 글자가 일그러집니다. [4] 5스텝은 더 심합니다.",
+    "오른쪽 곡선에서 10스텝은 0.89까지 약 750 GPU 시간, 40스텝은 약 3,900시간이 걸렸습니다. 저자들은 품질이 낮아도 그룹 안에서 보상을 비교할 수 있다고 설명합니다. KL 없이 비교했고, 40스텝 곡선은 0.89에서 끝나 최종값이 같은지는 이 그림만으로 알 수 없습니다. OCR과 PickScore의 그림 9에서는 최종값이 비슷합니다."
+   ]
+  },
+  {
+   "id": "kl",
+   "section": "analysis",
+   "title": "KL과 reward hacking",
+   "message": "KL을 빼면 GenEval·OCR에서는 DrawBench 품질이 떨어지고, PickScore에서는 seed를 바꿔도 비슷한 이미지가 나온다.",
+   "cite": [
+    "Table 2",
+    "Fig. 6",
+    "Fig. 12",
+    "Sec. 5.3"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "toggle",
+     "cols": [
+      12,
+      8
+     ],
+     "start": "gen",
+     "print": "expand",
+     "reveals": "KL을 빼면 GenEval·OCR은 이미지 품질이 떨어지고, PickScore는 seed를 바꿔도 비슷한 이미지가 나온다.",
+     "states": [
+      {
+       "id": "gen",
+       "label": "GenEval",
+       "src": "assets/fig/fig6_geneval.png",
+       "alt": "Fig. 6 'A photo of four apples'. SD3.5-M은 사과 3개, KL을 쓴 모델은 사과 4개를 사진처럼, KL 없는 모델은 흰 바탕에 작은 사과 4개를 단순하게 그린다.",
+       "title": "GenEval 보상",
+       "text": "test Overall 0.63 → 0.95 / 0.95. DrawBench DeQA 4.07 → 2.77 / 4.01",
+       "provenance": "verbatim: Table 2, Fig. 6"
+      },
+      {
+       "id": "ocr",
+       "label": "OCR",
+       "src": "assets/fig/fig6_ocr.png",
+       "alt": "Fig. 6 우주선 조종석 프롬프트. KL을 쓴 모델은 화면 안에 작은 'FUEL LOW'를 쓰고 조종석을 유지하며, KL 없는 모델은 큰 'FUEL LOW' 글자만 남고 배경이 단순해진다.",
+       "title": "OCR 보상",
+       "text": "test 정확도 0.59 → 0.93 / 0.92. DrawBench DeQA 4.07 → 3.66 / 4.06",
+       "provenance": "verbatim: Table 2, Fig. 6"
+      },
+      {
+       "id": "pick",
+       "label": "PickScore",
+       "src": "assets/fig/fig6_pick.png",
+       "alt": "Fig. 6 'Abraham Lincoln gives an outdoor speech to large crowd'. 그림의 3행 중 2행. KL을 쓴 모델의 네 장은 구도가 서로 다르고, KL 없는 모델의 네 장은 같은 자세와 구도로 거의 같다.",
+       "title": "PickScore 보상",
+       "text": "test 21.72 → 23.41 / 23.31. DrawBench DeQA 4.07 → 4.16 / 4.22. 품질은 유지돼도 seed별 이미지가 비슷하다",
+       "provenance": "verbatim: Table 2, Fig. 6, Sec. 5.3"
+      }
+     ],
+     "mediaCaption": "**Fig. 6** 과제별 부분. 빨간 테두리가 KL을 쓴 모델",
+     "caption": "**Table 2** 기본 → KL 없음 / KL 사용. KL을 쓰면 보상이 늦게 오른다(Fig. 12)"
+    }
+   ],
+   "provenance": {
+    "수치": "verbatim: Table 2(p. 8)",
+    "그림": "verbatim: Fig. 6(p. 9)",
+    "지연": "verbatim: App. C.5, Fig. 12"
+   },
+   "notes": [
+    "보상만 높이면 보상 해킹이 생깁니다. 숫자키로 과제를 바꿔 보겠습니다.",
+    "[1] GenEval에서 KL을 빼면 정확도는 같은데 DrawBench의 DeQA가 4.07에서 2.77로 떨어집니다. 사과 네 개를 흰 바탕에 단순하게 그립니다. [2] OCR도 글자만 크게 남고 배경이 사라집니다.",
+    "[3] PickScore는 품질 지표가 유지돼도 seed를 바꿔 보면 거의 같은 링컨이 나옵니다. KL은 다양성 저하를 막지만 보상이 늦게 오릅니다. 저자들은 KL이 일찍 멈추는 것과 같지 않다고 주장하는데, 일찍 멈춘 모델을 직접 잰 결과는 없습니다."
+   ]
+  },
+  {
+   "id": "knobs",
+   "section": "analysis",
+   "title": "노이즈·그룹 크기와 한계",
+   "message": "노이즈 크기와 그룹 크기는 학습 안정성을 바꿨고, 기본 설정에서도 일부 프롬프트의 reward hacking과 비디오 확장 문제가 남는다.",
+   "cite": [
+    "Fig. 7",
+    "Fig. 5",
+    "App. C.3",
+    "Sec. 6"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig7b.png",
+       "alt": "Fig. 7(b). OCR 정확도 대 학습 스텝. a = 0.1은 1,600 스텝에서 0.82, a = 0.4는 약 0.94, a = 0.7과 1.0은 400 스텝 근처에 0.9를 넘는다.",
+       "caption": "**Fig. 7(b)** OCR, 노이즈 $a$. 0.1은 느리고 0.7과 1.0은 차이가 없다(더 키우면 학습 실패, 본문)",
+       "height": 500
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig5.png",
+       "alt": "Fig. 5. PickScore 대 학습 스텝. G = 24는 23.6까지 오르고, G = 6은 800스텝 근처, G = 12는 950–1,000스텝 근처에서 21 아래로 급락한다.",
+       "caption": "**Fig. 5** PickScore, 그룹 크기 $G$. 6·12에서 급락",
+       "height": 500
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "PickScore(SD3.5-M)에서 rollout마다 다른 초기 노이즈를 쓰면 같은 노이즈보다 보상이 높다(Fig. 10)",
+      "Sec. 6. KL을 쓰면 학습이 길고 일부 프롬프트엔 reward hacking이 남는다. 비디오는 보상 설계·균형·비용이 과제"
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 5(p. 8), Fig. 7(b)(p. 9)",
+    "초기 노이즈": "verbatim: App. C.3, Fig. 10",
+    "한계": "verbatim: Sec. 6(p. 10)"
+   },
+   "notes": [
+    "설계 선택 두 가지입니다. 왼쪽은 노이즈 크기 a입니다. 0.1이면 탐색이 부족해 느리고, 0.7과 1.0은 차이가 없습니다. 본문은 더 키우면 이미지가 망가져 학습이 실패한다고 씁니다.",
+    "오른쪽은 그룹 크기입니다. 6과 12는 점수가 급락했고 24만 안정적이었습니다. 저자들은 작은 그룹에서 advantage 추정이 부정확해진 탓으로 봅니다. PickScore 실험에서는 rollout마다 초기 노이즈를 바꾸면 보상이 높았습니다.",
+    "저자들은 KL을 쓰면 학습이 길어지고 일부 프롬프트에 reward hacking이 남는다고 합니다. 비디오로 넓히려면 보상과 비용 문제를 풀어야 합니다."
+   ]
+  },
+  {
+   "id": "discussion",
+   "layout": "statement",
+   "section": "closing",
+   "title": "정리와 토론",
+   "message": "Flow-GRPO는 가우시안 전이로 스텝별 정책 확률을 계산한다. 학습은 SDE, 평가 그림은 ODE를 쓴다.",
+   "cite": [
+    "Eq. 9",
+    "Fig. 7",
+    "Fig. 5",
+    "App. C.7",
+    "App. D",
+    "Table 2"
+   ],
+   "time": 110,
+   "body": [
+    {
+     "type": "groups",
+     "columns": 2,
+     "divider": true,
+     "size": "sm",
+     "groups": [
+      {
+       "heading": "정리",
+       "items": [
+        "ODE와 marginal이 같은 SDE의 가우시안 전이로 확률비·KL을 닫힌 꼴로 구한다",
+        "학습은 10스텝 SDE, 평가는 40스텝",
+        "세 과제 점수가 크게 올랐고 KL이 품질·다양성을 지켰다"
+       ]
+      },
+      {
+       "heading": "토론",
+       "numbered": true,
+       "items": [
+        "KL 없이 스텝 수, OCR만 $a$, PickScore만 $G$를 비교했다. KL을 쓴 세 과제에도 결과가 같을까?",
+        "연속 시간엔 marginal이 같다. 학습 10스텝, 평가 그림 40스텝 ODE(C.7). $t\\to1$의 $\\sigma_t$ 발산은 어떻게 다뤘나?",
+        "PickScore로 학습해 PickScore로 평가, GenEval은 같은 템플릿으로 학습. KL 없이 일찍 멈춘 모델과 비교는 없다",
+        {
+         "text": "최적화한 SDE 정책과 쓰는 ODE 샘플러가 다르다. 그 차이를 줄이는 것이 후속 연구의 주제다",
+         "note": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "정리": "verbatim: Sec. 4, Table 2",
+    "토론 1": "verbatim: Sec. 5.3, Fig. 5·7 + 질문 interpretation",
+    "토론 2": "verbatim: App. A, App. C.7, App. D, σ_t 식",
+    "토론 3": "verbatim: Table 2, Sec. 5.1, App. C.5",
+    "토론 4": "interpretation; external: MixGRPO arXiv 2507.21802, CPS 2509.05952, DiffusionNFT 2509.16117 초록"
+   },
+   "notes": [
+    "Flow-GRPO는 ODE와 marginal이 같은 SDE를 이산화해 가우시안 전이를 얻습니다. 확률비와 KL을 닫힌 꼴로 구합니다. 학습은 10스텝으로 줄였고, KL은 GenEval·OCR의 품질과 PickScore의 다양성을 지켰습니다.",
+    "토론할 점은 네 가지입니다. 첫째는 ablation입니다. 스텝 수는 KL 없이, 노이즈 a는 OCR에서만, 그룹 크기는 PickScore에서만 비교했습니다. KL을 쓴 세 과제에서도 결과가 같은지는 확인되지 않았습니다.",
+    "둘째, marginal은 연속 시간에서 일치합니다. 학습은 10스텝이라 부록 D에서처럼 샘플이 흐려집니다. 평가 그림은 40스텝 ODE로 만들었습니다. σ_t는 t가 1일 때 발산하는데 첫 스텝 처리 방법은 논문에 나오지 않습니다.",
+    "셋째, PickScore로 학습·평가했고, GenEval은 평가와 같은 템플릿으로 학습했습니다. KL이 일찍 멈추기와 다르다는 주장에는 직접 비교가 없습니다.",
+    "넷째는 제 해석입니다. 최적화하는 것은 10스텝 SDE 정책인데 쓰는 것은 40스텝 ODE입니다. 후속 연구들이 이 지점을 다룹니다. MixGRPO는 일부 스텝에만 SDE를 써 비용을 줄였고, CPS는 SDE의 노이즈 아티팩트를 지적했고, DiffusionNFT는 역방향 샘플링 대신 forward 과정에서 학습합니다."
+   ]
+  },
+  {
+   "id": "ending",
+   "layout": "ending",
+   "title": "감사합니다",
+   "subtitle": "Q&A",
+   "links": [
+    "Flow-GRPO · arXiv:2505.05470 · NeurIPS 2025",
+    "코드 · github.com/yifan123/flow_grpo (MIT)"
+   ],
+   "cite": [
+    "p. 1"
+   ],
+   "time": 10,
+   "provenance": {
+    "링크": "verbatim: p. 1; external: 저장소 LICENSE"
+   },
+   "notes": [
+    "들어 주셔서 감사합니다. SDE로 학습하고 ODE로 쓰는 차이에 대해 의견을 듣고 싶습니다."
+   ]
+  }
+ ]
+}

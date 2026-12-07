@@ -1,1 +1,0 @@
-{"tex": "-\\mathbb{E}_{t\\sim U[0,1),\\,x_0\\sim p_{\\mathrm{data}},\\,x_t\\sim q_{t|0}(x_t\\mid x_0)}\\Big[\\frac{1}{t}\\sum_{k=1}^{|x_t|}\\mathbf{1}[x_t^k=\\texttt{mask}]\\,\\log f_\\theta(x_0^k\\mid x_t)\\Big]", "w": 31.898268, "h": 1.968584, "d": 1.2990080000000002}

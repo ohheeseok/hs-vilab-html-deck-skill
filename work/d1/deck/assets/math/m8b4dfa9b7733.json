@@ -1,1 +1,0 @@
-{"tex": "-\\mathbb{E}_{t,\\,x_0,\\,x_t}\\Big[\\frac{1}{t}\\sum_{k=1}^{|x_t|}\\mathbf{1}[x_t^k=\\texttt{mask}]\\,\\log f_\\theta(x_0^k\\mid x_t)\\Big]", "w": 21.460645, "h": 1.968584, "d": 1.2990080000000002}

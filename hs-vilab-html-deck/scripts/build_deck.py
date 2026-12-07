@@ -24,7 +24,8 @@ ASSETS = SKILL / "assets"
 
 # --------------------------------------------------------------------------- markup
 
-MATH_SCALE = 1.04          # Arev at 10pt = 1em, nudged to Geomini's x-height
+MATH_SCALE = 1.15          # Computer Modern at 10pt = 1em. 1.30 matched Arev's x-height to the text
+                           # but read too large (presenter, Flow-GRPO run); 1.15 sits a little under it
 _CTX: dict = {}            # set by main(): cache dir for rendered math
 
 
