@@ -1,0 +1,74 @@
+<svg class="diagram" viewBox="0 -16 720 692" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="msk-title msk-desc">
+<title id="msk-title">학습 시 attention mask (Fig. 15(a)를 블록 단위로 다시 그림)</title>
+<desc id="msk-desc">행은 attention을 하는 토큰, 열은 볼 수 있는 토큰. 순서는 텍스트, 이미지 1의 noised VAE, clean VAE, ViT, 텍스트, 이미지 2의 noised VAE. 텍스트는 자기 블록 안에서 causal, 시각 블록은 자기 안에서 전부 본다. 이미지 1의 noised VAE는 뒤의 어떤 토큰도 보지 않는다. clean VAE는 앞 텍스트만, ViT는 앞 텍스트와 clean VAE를 본다. 뒤 텍스트와 이미지 2는 앞 텍스트, 이미지 1의 clean VAE와 ViT를 본다.</desc>
+<path d="M232 40V32H508V40" stroke="var(--color-border-control)" stroke-width="3" fill="none"/>
+<foreignObject x="280" y="-6" width="180" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">이미지 1</div></foreignObject>
+<path d="M616 40V32H700V40" stroke="var(--color-border-control)" stroke-width="3" fill="none"/>
+<foreignObject x="526" y="-6" width="180" height="36"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted">이미지 2</div></foreignObject>
+<foreignObject x="130" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">텍스트</div></foreignObject>
+<foreignObject x="0" y="112" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">텍스트</div></foreignObject>
+<foreignObject x="226" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">noised</div></foreignObject>
+<foreignObject x="0" y="208" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">noised</div></foreignObject>
+<foreignObject x="322" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">clean</div></foreignObject>
+<foreignObject x="0" y="304" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">clean</div></foreignObject>
+<foreignObject x="418" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">ViT</div></foreignObject>
+<foreignObject x="0" y="400" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">ViT</div></foreignObject>
+<foreignObject x="514" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">텍스트</div></foreignObject>
+<foreignObject x="0" y="496" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">텍스트</div></foreignObject>
+<foreignObject x="610" y="42" width="96" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">noised</div></foreignObject>
+<foreignObject x="0" y="592" width="116" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">noised</div></foreignObject>
+<rect x="130" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<path d="M134 88L222 176H134Z" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="322" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="418" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="514" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="610" y="84" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="130" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="134" y="184" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="230" y="184" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="322" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="418" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="514" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="610" y="180" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="130" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="134" y="280" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="322" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="326" y="280" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="418" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="514" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="610" y="276" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="130" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="134" y="376" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="322" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="326" y="376" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="418" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="422" y="376" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="514" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="610" y="372" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="130" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="134" y="472" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="322" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="326" y="472" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="418" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="422" y="472" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="514" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<path d="M518 472L606 560H518Z" fill="var(--hs-sky-blue-30)"/>
+<rect x="610" y="468" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="130" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="134" y="568" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="226" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="322" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="326" y="568" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="418" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="422" y="568" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="514" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="518" y="568" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="610" y="564" width="96" height="96" fill="var(--color-surface)" stroke="var(--color-border-control)" stroke-width="2"/>
+<rect x="614" y="568" width="88" height="88" rx="4" fill="var(--hs-sky-blue-30)"/>
+<rect x="228" y="278" width="92" height="380" fill="none" stroke="var(--color-warm)" stroke-width="4" stroke-dasharray="10 8"/>
+</svg>

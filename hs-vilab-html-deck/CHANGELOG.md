@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.10.0 — 2026-12-27
+
+**An eighth paper: BAGEL** ("Emerging Properties in Unified Multimodal Pretraining", arXiv
+2505.14683v3; `work/bagel`, 22 slides, 1200 s). The thread is the emergence claim: what a unified
+model's tokens and experts are (the three token sets of one image, MoT), how training runs from PT
+to CT, then when each ability appears along one model's training tokens (Fig. 7) and at which
+checkpoint intelligent editing works (Fig. 9). The discussion takes up what the curves cannot
+separate: the paper's two boundaries (2.5T in Table 3, about 3T in Fig. 7) and the several settings
+that change together at CT. codex drafted, revised and did the Korean edit; agy critiqued, verified
+(outline and `deck.json`), researched and reviewed the captures twice; Claude conducted.
+
+What the run changed in the skill:
+
+- **Text inside an SVG is measured at the size it is drawn.** `qa_render.py`'s 24 px floor missed two
+  cases: HTML in a diagram's `<foreignObject>` was not scaled with its SVG (28 px labels drawn at 15
+  passed), and an SVG limited by its height was scaled by its box width instead of the smaller ratio.
+- **`bars` fits a narrow column.** `width` sets the chart's own width, so its labels stay 24 px in a
+  split column (a 1000-wide chart drew its axis at 17 px); `decimals` prints values as the paper
+  does; ticks stay at least 80 units apart, so labels no longer run together.
+- **`diagram` takes `height`,** as `figure` does: a strip under a toggle keeps its size instead of
+  shrinking to the space left over.
+- **A card can carry the 해석 label** (`"note": true`), as a list item can; the discussion's
+  interpretation card had lost it.
+
+The seven earlier decks rebuild to the same HTML. BAGEL passes QA at both viewports. **The stricter
+size check now fails the seven earlier decks** on diagram labels it used to miss, 18.8–23.4 px on
+eleven slides, not fixed yet: d1 4, 8, 11; fk-steering 5, 9, 10; flow-grpo 11; rae 14; repa 7;
+self-flow-full 5; vlm-repgen 5.
+
 ## 0.9.1 — 2026-12-07
 
 **A seventh paper: Flow-GRPO** ("Flow-GRPO: Training Flow Matching Models via Online RL", NeurIPS 2025,

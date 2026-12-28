@@ -1,0 +1,35 @@
+<svg class="diagram" viewBox="0 0 1700 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tax-title tax-desc">
+<title id="tax-title">네 과제가 최고치의 85%에 닿는 학습 토큰과 단계 경계</title>
+<desc id="tax-desc">학습 토큰 0T에서 5T까지의 축. 이해 0.18T, 생성(+Rewriter) 0.68T, 일반 편집 2.64T, 지능형 편집 3.61T에 삼각형. 단계 경계 두 곳: Table 3의 PT 토큰 2.5T, Fig. 7 음영과 본문의 약 3T. 수치는 논문 본문과 표의 값이다.</desc>
+<defs><marker id="tax-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--color-border-control)"/></marker></defs>
+<path d="M300 66H1670" stroke="var(--color-border-control)" stroke-width="3" fill="none" marker-end="url(#tax-arr)"/>
+<foreignObject x="0" y="47" width="260" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted" style="font-size:28px">학습 토큰</div></foreignObject>
+<path d="M300 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="260" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">0T</div></foreignObject>
+<path d="M560 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="520" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">1T</div></foreignObject>
+<path d="M820 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="780" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">2T</div></foreignObject>
+<path d="M1080 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="1040" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">3T</div></foreignObject>
+<path d="M1340 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="1300" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">4T</div></foreignObject>
+<path d="M1600 58V74" stroke="var(--color-border-control)" stroke-width="3"/>
+<foreignObject x="1560" y="74" width="80" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:28px">5T</div></foreignObject>
+<path d="M950.0 36V76" stroke="var(--hs-grey-70)" stroke-width="3" stroke-dasharray="7 6"/>
+<foreignObject x="430" y="0" width="510" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted" style="font-size:28px">PT 2.5T (Table 3)</div></foreignObject>
+<path d="M1080.0 36V76" stroke="var(--color-warm)" stroke-width="3" stroke-dasharray="7 6"/>
+<foreignObject x="1090" y="0" width="560" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted" style="font-size:28px">고해상도 CT 약 3T (Fig. 7 음영)</div></foreignObject>
+<path d="M335 42H359L347 64Z" fill="var(--color-text-heading)"/>
+<path d="M347 70V130" stroke="var(--color-border-subtle)" stroke-width="2"/>
+<foreignObject x="61" y="130" width="300" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r" style="font-size:28px">이해 0.18T</div></foreignObject>
+<path d="M465 42H489L477 64Z" fill="var(--color-text-heading)"/>
+<path d="M477 70V130" stroke="var(--color-border-subtle)" stroke-width="2"/>
+<foreignObject x="463" y="130" width="400" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo" style="font-size:28px">생성 0.68T (+Rewriter)</div></foreignObject>
+<path d="M974 42H998L986 64Z" fill="var(--color-text-heading)"/>
+<path d="M986 70V130" stroke="var(--color-border-subtle)" stroke-width="2"/>
+<foreignObject x="816" y="130" width="340" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:28px">일반 편집 2.64T</div></foreignObject>
+<path d="M1227 42H1251L1239 64Z" fill="var(--color-text-heading)"/>
+<path d="M1239 70V130" stroke="var(--color-border-subtle)" stroke-width="2"/>
+<foreignObject x="1069" y="130" width="340" height="38"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:28px">지능형 편집 3.61T</div></foreignObject>
+</svg>

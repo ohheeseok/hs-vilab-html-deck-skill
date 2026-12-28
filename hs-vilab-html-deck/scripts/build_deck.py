@@ -471,7 +471,10 @@ def r_table(b, ctx):
 
 def r_bars(b, ctx):
     items = b["items"]
-    W, label_w, val_w = 1000, 300, 120
+    # `width`: a narrower viewBox for a narrow column, so the 24 px labels stay 24 px on stage (BAGEL run:
+    # a 1000-wide chart in a 9/20 column drew its axis at 17 px). `decimals`: as the paper prints them
+    W, label_w, val_w = int(b.get("width", 1000)), 300, 120
+    dec = int(b.get("decimals", 2))
     row_h, bar_h, axis_h = 108, 52, 52
     x0, x1 = label_w, W - val_w
     vmax = max(i["value"] for i in items)
@@ -480,7 +483,10 @@ def r_bars(b, ctx):
     sx = lambda v: x0 + (x1 - x0) * v / top
     H = len(items) * row_h + axis_h
     g = []
-    ticks = [k * step for k in range(int(top / step) + 1)]
+    # ticks at least 80 units apart, or a narrow chart runs its labels together ("0 10 20 30 …")
+    while (x1 - x0) * step / top < 80:
+        step *= 2
+    ticks = [k * step for k in range(int(top / step + 1e-9) + 1)]
     for t in ticks:
         x = sx(t)
         g.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{len(items) * row_h}" stroke="var(--chart-grid)" stroke-width="2"/>')
@@ -500,9 +506,9 @@ def r_bars(b, ctx):
             g.append(f'<text x="0" y="{yc + 28:.1f}" font-size="24" fill="var(--color-text-muted)">{html.escape(it["sub"])}</text>')
         g.append(f'<rect class="bar" x="{x0}" y="{yc - bar_h / 2:.1f}" width="{sx(it["value"]) - x0:.1f}" height="{bar_h}" fill="{fill}"/>')
         g.append(f'<text class="val" x="{sx(it["value"]) + 16:.1f}" y="{yc + 10:.1f}" font-size="28" font-weight="{wgt}" fill="{col}" '
-                 f'style="font-variant-numeric:tabular-nums">{it["value"]:.2f}</text>')
+                 f'style="font-variant-numeric:tabular-nums">{it["value"]:.{dec}f}</text>')
         g.append("</g>")
-    desc = ", ".join(f'{i["label"]} {i["value"]:.2f}' for i in items)
+    desc = ", ".join(f'{i["label"]} {i["value"]:.{dec}f}' for i in items)
     title = plain(b.get("title", b.get("metric", "")))
     return (f'<figure class="figure"><figcaption class="chart-title">{md(b.get("title", ""))}</figcaption>'
             f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="{attr(title)}">'
@@ -603,8 +609,11 @@ def r_cards(b, ctx):
     parts = []
     for k, it in enumerate(b["items"], 1):
         num = f'<span class="card-num" aria-hidden="true">{k}</span>' if b.get("numbered") else ""
+        # a card marked `note` is the presenter's reading: it carries the 해석 label as a list item does
+        # (BAGEL run: the discussion's fourth card lost the mark between the two blocks)
+        label = '<span class="note-label">해석</span>' if it.get("note") else ""
         parts.append(f'<section class="card">{num}<h3 class="card-title">{md(it["title"])}</h3>'
-                     + (f'<p class="card-text">{md(it["text"])}</p>' if it.get("text") else "")
+                     + (f'<p class="card-text">{label}{md(it["text"])}</p>' if it.get("text") else "")
                      + "</section>")
     return f'<div class="cards" style="grid-template-columns:repeat({cols},minmax(0,1fr))">' + "".join(parts) + "</div>"
 
@@ -653,6 +662,11 @@ def r_figure_numbered(b, ctx):
 def r_diagram(b, ctx):
     svg = inline_svg(ctx["work"] / b["svg"])
     cap = f'<figcaption class="caption">{md(b["caption"])}</figcaption>' if b.get("caption") else ""
+    if b.get("height"):
+        # a strip under a toggle keeps its height, as a figure does: left to flex it shrank to the
+        # space left over and drew its labels at 15-20 px (BAGEL run, slide 12)
+        svg = svg.replace("<svg ", f'<svg style="height:{int(b["height"])}px;width:auto;max-width:100%" ', 1)
+        return f'<figure class="figure figure--diagram figure--fixed">{svg}{cap}</figure>'
     return f'<figure class="figure figure--diagram">{svg}{cap}</figure>'
 
 

@@ -8,7 +8,7 @@
 - 제작 흐름과 내용 규칙: hs-vilab-deck(PPT판)을 HTML로 옮긴 것
 - 한국어 문장 규칙: heeseok-korean-anti-slop 1.3.0의 규칙을 덱용으로 줄여 담고, 네 덱에서 배운 규칙을 더한 것(`references/korean-style.md`, 검사기 `scripts/scan_slop.py`). 다른 스킬을 설치하지 않아도 됩니다.
 
-> **상태: 0.9.1.** 논문 일곱 편을 덱으로 끝까지 만들었습니다([work/self-flow-full](work/self-flow-full), [work/repa](work/repa), [work/rae](work/rae), [work/vlm-repgen](work/vlm-repgen), [work/fk-steering](work/fk-steering), [work/d1](work/d1), [work/flow-grpo](work/flow-grpo)). 0.5.0에서 연구 내용 앞의 **overview 애니메이션**(클리커를 누를 때마다 한 구간씩 움직이는 도식)을 넣었고, 0.6.0에서는 그것을 개요 단계부터 계획했고, 0.7.0에서는 한국어 편집 규칙과 검사기를 스킬 안에 담았고, 0.8.0에서는 처음으로 이론(수식) 중심 논문을 다루면서 대본 분량을 빌드 관문으로 넣었고, 0.9.0에서는 stepper 단계 번호와 분할 화면의 열 넘침을 검사에 넣었습니다.
+> **상태: 0.10.0.** 논문 여덟 편을 덱으로 끝까지 만들었습니다([work/self-flow-full](work/self-flow-full), [work/repa](work/repa), [work/rae](work/rae), [work/vlm-repgen](work/vlm-repgen), [work/fk-steering](work/fk-steering), [work/d1](work/d1), [work/flow-grpo](work/flow-grpo), [work/bagel](work/bagel)). 0.5.0에서 연구 내용 앞의 **overview 애니메이션**(클리커를 누를 때마다 한 구간씩 움직이는 도식)을 넣었고, 0.6.0에서는 그것을 개요 단계부터 계획했고, 0.7.0에서는 한국어 편집 규칙과 검사기를 스킬 안에 담았고, 0.8.0에서는 처음으로 이론(수식) 중심 논문을 다루면서 대본 분량을 빌드 관문으로 넣었고, 0.9.0에서는 stepper 단계 번호와 분할 화면의 열 넘침을 검사에 넣었고, 0.10.0에서는 SVG 안의 글자를 실제로 그려진 크기로 검사하고 막대그래프와 도식을 좁은 자리에 맞추는 옵션을 넣었습니다.
 > 스킬 본문은 [hs-vilab-html-deck/SKILL.md](hs-vilab-html-deck/SKILL.md), 변경 내역은 [CHANGELOG.md](hs-vilab-html-deck/CHANGELOG.md)에 있습니다.
 > 읽기용 handout(세로 흐름 문서)과 `deck.json` 스키마 파일은 아직 없습니다.
 
@@ -65,7 +65,7 @@ hs-vilab-html-deck/          스킬 본체
     extract_figures.py 논문 텍스트·그림 목록·영역 크롭(400 dpi)
     build_deck.py      deck.json → deck/ + 최종본 <slug>.html(단일 파일), 게이트 위반 시 아무것도 쓰지 않음
     bundle_html.py     글꼴·CSS·JS·그림을 넣은 단일 HTML(빌드가 호출)
-    make_equations.py  LaTeX → 인라인 SVG (Arev Sans 수식, dvisvgm)
+    make_equations.py  LaTeX → 인라인 SVG (Computer Modern 수식, dvisvgm)
     qa_render.py       Playwright 캡처 + 기계 QA (넘침, 띠 이탈, 글자 겹침, 24px 하한, 대비, 글꼴)
     export_pdf.py      배포용 렌더링 확인 PDF(토글 상태는 쪽을 나눠 펼침) + 쪽별 겹침 검사
     deck_text.py · apply_text_edits.py   한국어 편집 표를 뽑고 적용(숫자 바뀌는 행은 거부)

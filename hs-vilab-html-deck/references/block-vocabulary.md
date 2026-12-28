@@ -42,16 +42,16 @@ false`, for your own work).
 | `bullets` | plain enumeration, 3–5 items | `items`, `numbered`, `size` | an item may be `{"text", "note": true}` → 해석 label |
 | `groups` | items under 2–3 short headings | `groups[{heading, items, numbered}]`, `columns`, `divider` | `divider` draws a rule between columns |
 | `compare` | two (or three) approaches side by side | `items[{heading, items}]` | groups + divider |
-| `cards` | two to four parallel things | `items[{title, text}]`, `numbered`, `columns` | ruled columns, **not boxes** |
+| `cards` | two to four parallel things | `items[{title, text, note}]` (`"note": true` → 해석 label), `numbered`, `columns` | ruled columns, **not boxes** |
 | `callout` | the one thing to look at | `text` | at most one per slide |
 | `note` | the deck author's reading, not the paper's | `text` | ≤ max(2, ⌈content slides / 4⌉) per deck (gate) |
 | `caption` | condition line under a figure/table | `text` | starts with `**Fig. n**` / `**Table n**` |
 | `deltas` | change against ONE named baseline | `items[{value, label, small, pair}]`, `provenance` | one big number per metric; `pair` names two rows drawn on the slide → hover/focus marks them (gate checks they exist) |
-| `bars` | one metric across ≥ 4 models | `title`, `metric`, `better`, `items[{label, sub, value, focus}]`, `provenance` | SVG drawn by the build, sorted best first, `focus` = the paper's model |
+| `bars` | one metric across ≥ 4 models | `title`, `metric`, `better`, `items[{label, sub, value, focus}]`, `decimals` (2), `width` (1000), `provenance` | SVG drawn by the build, sorted best first, `focus` = the paper's model. In a column narrower than 1000 stage px set `width` to the column's width, or the labels fall under 24 px |
 | `table` | several metrics | `columns[{label, dir, align}]`, `groups[{label, rows[{cells, focus}]}]`, `provenance` | `**x**` = best; number columns align right, word columns left (auto; a `—` for "not reported" does not turn a number column into a word column); `focus` row tinted |
 | `figure` | a paper figure | `src`, `alt`, `caption`, `height` | crop the REGION (axes, legend) at 400 dpi with `extract_figures.py`; caption written by the slide. With `height` the figure keeps that size (it does not shrink). Two figures side by side at one `height`: give the split columns in the ratio of their aspects, or one is held by its width |
 | `figureNumbered` | a complex figure needing pointers | `src`, `marks[{x, y}]` (0–1), `items` | one item per mark |
-| `diagram` | a figure we redraw as SVG | `svg` (path under the work dir), `caption` | token colours, `role="img"` + `<title>`; math in `<foreignObject>` via `$…$` |
+| `diagram` | a figure we redraw as SVG | `svg` (path under the work dir), `caption`, `height` (keeps that height, does not shrink) | token colours, `role="img"` + `<title>`; math in `<foreignObject>` via `$…$` |
 | `equation` | an equation carries the slide | `lines` (TeX), `tags`, `symbols[[sym, meaning]]` | TeX → dvisvgm → inline SVG, Computer Modern (the papers' own math face), near-black |
 | `process` | an ordered procedure, 3–5 steps | `steps[{title, text}]`, `direction: "vertical"` | numbered, joined by arrows |
 | `split` | two columns | `cols: [a, b]`, `left`, `right` | the default layout tool; vary the ratio |

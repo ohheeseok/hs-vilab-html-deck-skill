@@ -1,0 +1,100 @@
+<svg class="diagram" viewBox="0 20 1700 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="obg-title obg-desc">
+<title id="obg-title">External Diffuser에서 BAGEL의 한 시퀀스로: MoT routing, 공유 self-attention, 앞 이미지 참조 (Sec. 2.1, Fig. 2, Fig. 15(a)를 바탕으로 다시 그림)</title>
+<desc id="obg-desc">처음 화면: LLM 또는 VLM이 소수의 조건 토큰을 만들어 별도의 diffusion 모델에 넘기는 External Diffuser. BAGEL은 텍스트, 앞 이미지의 noised VAE·clean VAE·ViT, 텍스트, 생성 중인 이미지의 noised VAE를 한 시퀀스에 놓는다. 텍스트와 ViT 토큰은 Und. expert, VAE 토큰은 Gen. expert가 처리하고(hard routing), 두 expert의 QKV는 층마다 한 self-attention으로 합쳐진 뒤 각자의 FFN으로 간다. 뒤의 텍스트와 이미지 2는 이미지 1의 clean VAE와 ViT를 보고, 이미지 1의 noised VAE는 보지 않는다. 토큰 개수는 설명용이다.</desc>
+<defs><marker id="obg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--color-text-heading)"/></marker><marker id="obg-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--color-accent)"/></marker></defs>
+<!-- finished picture = beat 4; overview_bagel.anim.js starts it from beat 0 (External Diffuser). -->
+<g data-anim="diffuser" opacity="0" visibility="hidden">
+<foreignObject x="90" y="186" width="220" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:30px">텍스트·이미지</div></foreignObject>
+<path d="M300 210H360" stroke="var(--hs-grey-70)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<rect x="370" y="140" width="380" height="140" rx="14" fill="var(--hs-grey-06)" stroke="var(--hs-grey-70)" stroke-width="3"/>
+<foreignObject x="370" y="186" width="380" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-box" style="font-size:34px">LLM / VLM</div></foreignObject>
+<path d="M750 210H812" stroke="var(--hs-grey-70)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<rect x="822" y="150" width="26" height="26" rx="4" fill="var(--hs-grey-40)"/>
+<rect x="822" y="182" width="26" height="26" rx="4" fill="var(--hs-grey-40)"/>
+<rect x="822" y="214" width="26" height="26" rx="4" fill="var(--hs-grey-40)"/>
+<rect x="822" y="246" width="26" height="26" rx="4" fill="var(--hs-grey-40)"/>
+<foreignObject x="700" y="88" width="270" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">소수의 조건 토큰</div></foreignObject>
+<path d="M858 210H920" stroke="var(--hs-grey-70)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<rect x="930" y="140" width="380" height="140" rx="14" fill="var(--hs-grey-06)" stroke="var(--hs-grey-70)" stroke-width="3"/>
+<foreignObject x="930" y="186" width="380" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-box" style="font-size:34px">외부 diffusion 모델</div></foreignObject>
+<path d="M1310 210H1370" stroke="var(--hs-grey-70)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<foreignObject x="1380" y="186" width="120" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted" style="font-size:30px">이미지</div></foreignObject>
+<foreignObject x="380" y="306" width="940" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:30px">두 모듈 사이로는 소수의 조건 토큰만 넘어간다 (Sec. 2.1)</div></foreignObject>
+</g>
+<g data-anim="experts">
+<rect x="330" y="250" width="500" height="50" rx="10" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+<foreignObject x="330" y="251" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">QKV</div></foreignObject>
+<rect x="870" y="250" width="500" height="50" rx="10" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="3"/>
+<foreignObject x="870" y="251" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">QKV</div></foreignObject>
+<g data-anim="titles">
+<foreignObject x="330" y="26" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h" style="font-size:34px">Und. expert · 텍스트, ViT</div></foreignObject>
+<foreignObject x="870" y="26" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h" style="font-size:34px">Gen. expert · VAE</div></foreignObject>
+</g>
+<path d="M440 376L455 300" stroke="var(--hs-blue)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M962 376L580 300" stroke="var(--hs-blue)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M1111 376L705 300" stroke="var(--hs-blue)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M614 376L995 300" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M788 376L1120 300" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M1260 376L1245 300" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g data-anim="attn">
+<rect x="330" y="170" width="1040" height="50" rx="10" fill="var(--hs-sky-blue-10)" stroke="var(--color-text-heading)" stroke-width="3"/>
+<foreignObject x="330" y="171" width="1040" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h" style="font-size:34px">공유 self-attention · 층마다 모든 토큰이 함께</div></foreignObject>
+<rect x="330" y="90" width="500" height="50" rx="10" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+<foreignObject x="330" y="91" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">FFN</div></foreignObject>
+<rect x="870" y="90" width="500" height="50" rx="10" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="3"/>
+<foreignObject x="870" y="91" width="500" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">FFN</div></foreignObject>
+<path d="M580 250V226" stroke="var(--color-text-heading)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<path d="M580 170V146" stroke="var(--color-text-heading)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<path d="M1120 250V226" stroke="var(--color-text-heading)" stroke-width="3" marker-end="url(#obg-arr)"/>
+<path d="M1120 170V146" stroke="var(--color-text-heading)" stroke-width="3" marker-end="url(#obg-arr)"/>
+</g>
+<g data-anim="seq">
+<g>
+<rect x="370" y="380" width="40" height="40" rx="6" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+<rect x="420" y="380" width="40" height="40" rx="6" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+<rect x="470" y="380" width="40" height="40" rx="6" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+</g>
+<foreignObject x="353" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">텍스트</div></foreignObject>
+<g data-anim="old-noised" opacity="0.4">
+<rect x="544" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="594" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="644" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+</g>
+<foreignObject x="527" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">noised VAE</div></foreignObject>
+<g>
+<rect x="718" y="380" width="40" height="40" rx="6" fill="var(--color-accent)" stroke="var(--color-accent)" stroke-width="3"/>
+<rect x="768" y="380" width="40" height="40" rx="6" fill="var(--color-accent)" stroke="var(--color-accent)" stroke-width="3"/>
+<rect x="818" y="380" width="40" height="40" rx="6" fill="var(--color-accent)" stroke="var(--color-accent)" stroke-width="3"/>
+</g>
+<foreignObject x="701" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">clean VAE</div></foreignObject>
+<g>
+<rect x="892" y="380" width="40" height="40" rx="6" fill="var(--hs-blue)" stroke="var(--hs-blue)" stroke-width="3"/>
+<rect x="942" y="380" width="40" height="40" rx="6" fill="var(--hs-blue)" stroke="var(--hs-blue)" stroke-width="3"/>
+<rect x="992" y="380" width="40" height="40" rx="6" fill="var(--hs-blue)" stroke="var(--hs-blue)" stroke-width="3"/>
+</g>
+<foreignObject x="875" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">ViT</div></foreignObject>
+<g>
+<rect x="1066" y="380" width="40" height="40" rx="6" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+<rect x="1116" y="380" width="40" height="40" rx="6" fill="var(--color-surface)" stroke="var(--hs-blue)" stroke-width="3"/>
+</g>
+<foreignObject x="1024" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">텍스트</div></foreignObject>
+<g>
+<rect x="1190" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="1240" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="1290" y="380" width="40" height="40" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="7 5"/>
+</g>
+<foreignObject x="1173" y="424" width="174" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c" style="font-size:30px">noised VAE</div></foreignObject>
+<path d="M544 470V480H1032V470" stroke="var(--color-border-control)" stroke-width="3" fill="none"/>
+<foreignObject x="698" y="480" width="180" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:30px">이미지 1</div></foreignObject>
+<path d="M1190 470V480H1330V470" stroke="var(--color-border-control)" stroke-width="3" fill="none"/>
+<foreignObject x="1170" y="480" width="180" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted" style="font-size:30px">이미지 2</div></foreignObject>
+</g>
+<g data-anim="see">
+<rect x="710" y="372" width="330" height="104" rx="10" fill="none" stroke="var(--color-accent)" stroke-width="4"/>
+<path d="M554 374L674 426M674 374L554 426" stroke="var(--color-warm)" stroke-width="5"/>
+<path d="M1198 536C1198 612 875 612 875 484" stroke="var(--color-accent)" stroke-width="4" fill="none" marker-end="url(#obg-arr-acc)"/>
+<foreignObject x="1290" y="528" width="410" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h" style="font-size:34px">뒤 토큰이 보는 앞 이미지</div></foreignObject>
+<foreignObject x="1290" y="572" width="410" height="48"><div xmlns="http://www.w3.org/1999/xhtml" class="fo" style="font-size:30px">clean VAE · ViT</div></foreignObject>
+</g>
+</svg>

@@ -106,11 +106,16 @@ MEASURE = r"""
     const hasText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     if (hasText) {
       let px = parseFloat(getComputedStyle(el).fontSize);
-      if (el instanceof SVGElement) {
-        const svg = el.ownerSVGElement;
+      // HTML inside a diagram's foreignObject is scaled with its svg too (BAGEL run: a 1700-wide token
+      // axis drawn 880 px wide set its 28 px labels at 15 stage px and passed)
+      const host = el instanceof SVGElement ? el.ownerSVGElement : el.closest('svg');
+      if (host) {
+        const svg = host;
         const vb = svg.viewBox.baseVal;
         const sr2 = svg.getBoundingClientRect();
-        if (vb && vb.width) px = px * (sr2.width / k) / vb.width;
+        // preserveAspectRatio 'meet': the picture scales by the smaller ratio, so a height-limited
+        // svg draws narrower than its box (BAGEL run: a 1696 px box drew its axis 1055 px wide)
+        if (vb && vb.width) px = px * Math.min(sr2.width / vb.width, vb.height ? sr2.height / vb.height : Infinity) / k;
       }
       if (!(el instanceof SVGElement) && !el.closest('svg')) {
         const fg = rgb(getComputedStyle(el).color), bg = bgOf(el);

@@ -1,0 +1,1755 @@
+{
+ "meta": {
+  "slug": "bagel",
+  "title": "Emerging Properties in Unified Multimodal Pretraining",
+  "lang": "ko",
+  "titleLang": "ko",
+  "occasion": "연구실 논문 세미나, 발표 후 토론",
+  "target_minutes": 20,
+  "target_slides": 22,
+  "statementTheme": "dark",
+  "paper": {
+   "title": "Emerging Properties in Unified Multimodal Pretraining",
+   "authors": "Chaorui Deng*, Deyao Zhu*, Kunchang Li*‡, Chenhui Gou*‡, Feng Li*‡, Zeyu Wang‡, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, Guang Shi§, Haoqi Fan*†",
+   "authorNote": "* 공동 기여 · § 교신저자 · † 프로젝트 리드 · ‡ 인턴 기간 작업",
+   "affiliations": "ByteDance Seed, Shenzhen Institutes of Advanced Technology, Monash University, HKUST, UC Santa Cruz",
+   "venue": "arXiv 2505.14683v3 · 2025",
+   "url": "https://arxiv.org/abs/2505.14683"
+  },
+  "presenter": {
+   "name": "오희석",
+   "affiliation": [
+    "한성대학교",
+    "Visual Intelligence Lab"
+   ]
+  },
+  "event": "VILAB 논문 세미나",
+  "team": {
+   "author": "codex",
+   "critic": "agy",
+   "verifier": "agy",
+   "researcher": "agy, 결과는 Claude가 원문(arXiv API, GitHub·Hugging Face 원본 파일)에서 확인",
+   "conductor": "Claude"
+  },
+  "sections": [
+   {
+    "id": "summary",
+    "label": "요약"
+   },
+   {
+    "id": "background",
+    "label": "배경"
+   },
+   {
+    "id": "method",
+    "label": "방법"
+   },
+   {
+    "id": "analysis",
+    "label": "분석"
+   },
+   {
+    "id": "results",
+    "label": "결과"
+   },
+   {
+    "id": "closing",
+    "label": "정리와 토론"
+   }
+  ],
+  "figures": [
+   {
+    "ref": "Fig. 1",
+    "use": 1
+   },
+   {
+    "ref": "Fig. 2",
+    "use": 5
+   },
+   {
+    "ref": "Fig. 3",
+    "use": 7
+   },
+   {
+    "ref": "Fig. 4",
+    "use": 8
+   },
+   {
+    "ref": "Fig. 5",
+    "cut": "곡선 대신 1.5B 샘플링 비율 비교의 관찰 한 줄을 10번에 둔다"
+   },
+   {
+    "ref": "Fig. 6",
+    "cut": "곡선 대신 1.5B 학습률 비교의 관찰 한 줄을 10번에 둔다"
+   },
+   {
+    "ref": "Fig. 7",
+    "use": 12
+   },
+   {
+    "ref": "Fig. 8",
+    "cut": "checkpoint 비교는 Fig. 9로 보인다. 저자도 3T 뒤 생성 화질 변화를 작다고 쓴다"
+   },
+   {
+    "ref": "Fig. 9",
+    "use": 14
+   },
+   {
+    "ref": "Fig. 10",
+    "cut": "최종 생성 성능은 Table 5로 보인다. 정성 비교는 모델마다 프롬프트 처리(번역)가 다르다"
+   },
+   {
+    "ref": "Fig. 11",
+    "cut": "일반 편집은 Table 7로 보인다"
+   },
+   {
+    "ref": "Fig. 12",
+    "use": 4
+   },
+   {
+    "ref": "Fig. 13",
+    "use": 17
+   },
+   {
+    "ref": "Fig. 14",
+    "use": 18
+   },
+   {
+    "ref": "Table 1",
+    "use": 8
+   },
+   {
+    "ref": "Table 2",
+    "cut": "웹 필터 중 문서당 이미지 3–8장 조건만 8번 대본에 둔다"
+   },
+   {
+    "ref": "Table 3",
+    "use": 10
+   },
+   {
+    "ref": "Table 4",
+    "use": 15
+   },
+   {
+    "ref": "Table 5",
+    "use": 15
+   },
+   {
+    "ref": "Table 6",
+    "use": 17
+   },
+   {
+    "ref": "Table 7",
+    "use": 16
+   },
+   {
+    "ref": "Table 8",
+    "use": 16
+   },
+   {
+    "ref": "Fig. 15",
+    "use": 6
+   },
+   {
+    "ref": "Fig. 16",
+    "cut": "모델 크기 비교다. 이 발표는 한 모델의 학습 토큰 수를 따라간다"
+   },
+   {
+    "ref": "Fig. 17",
+    "use": 19
+   },
+   {
+    "ref": "Table 9",
+    "use": 17
+   },
+   {
+    "ref": "Table 10",
+    "use": 17
+   },
+   {
+    "ref": "Table 11",
+    "use": 9
+   },
+   {
+    "ref": "Table 12",
+    "use": 9
+   },
+   {
+    "ref": "Table 13",
+    "use": 9
+   },
+   {
+    "ref": "Table 14",
+    "use": 11
+   }
+  ]
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "layout": "cover",
+   "title": "Emerging Properties in Unified Multimodal Pretraining",
+   "subtitle": "BAGEL: 이해와 생성을 함께 사전학습할 때 학습량에 따라 생기는 능력",
+   "figure": {
+    "src": "assets/fig/fig1_freeform.png",
+    "alt": "Fig. 1의 free-form manipulation 줄. 빨간 코트를 입은 여성이 'BAGEL No.1' 팻말을 들고, 칠판에 수식을 쓰고, 비 오는 거리에서 투명 우산을 든 모습으로 바뀐다.",
+    "caption": "**Fig. 1** free-form manipulation 예"
+   },
+   "cite": [
+    "p. 1",
+    "Fig. 1"
+   ],
+   "time": 15,
+   "notes": [
+    "오늘 소개할 논문은 ByteDance Seed의 BAGEL입니다. 이해와 생성을 한 모델에서 함께 사전학습하고, 학습량에 따라 어떤 능력이 언제 생기는지 봤습니다."
+   ]
+  },
+  {
+   "id": "tldr",
+   "layout": "statement",
+   "section": "summary",
+   "title": "BAGEL 요약",
+   "message": "BAGEL의 중간 checkpoint에서 이해와 생성(+rewriter)은 일찍 최고 점수의 85%에 닿고, 지능형 편집 점수는 3T 뒤에야 크게 오른다.",
+   "cite": [
+    "Abstract",
+    "Sec. 2",
+    "Sec. 3",
+    "Sec. 6"
+   ],
+   "time": 35,
+   "body": [
+    {
+     "type": "lead",
+     "text": "한 Transformer로 이해·생성을 사전학습한 BAGEL의 중간 checkpoint에서 이해와 생성(+rewriter)은 일찍 최고 점수의 85%에 닿고, 지능형 편집은 3T(T는 조 토큰) 뒤에야 크게 오른다."
+    },
+    {
+     "type": "cards",
+     "numbered": true,
+     "items": [
+      {
+       "title": "구조",
+       "text": "MoT [40, 66]: 텍스트·ViT와 VAE 토큰을 두 expert가 나눠 처리하고, attention은 층마다 공유"
+      },
+      {
+       "title": "데이터",
+       "text": "비디오·웹 interleaved data와 텍스트로 계획을 쓰는 reasoning 예시 50만 건"
+      },
+      {
+       "title": "평가",
+       "text": "IntelligentBench를 만들고, 과제별로 최고 점수의 85%에 닿는 학습 토큰을 비교"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "요약": "verbatim: Abstract, Sec. 1, Sec. 6, Fig. 7",
+    "MoT 출처": "verbatim: Sec. 2.4 [40, 66]"
+   },
+   "notes": [
+    "이해와 생성을 한 모델에서 함께 사전학습하고, 중간 checkpoint를 과제별로 평가해 능력이 생기는 순서를 봤습니다.",
+    "기존 MoT처럼 이해와 생성 expert가 토큰을 나눠 처리하고, attention은 층마다 함께 계산합니다. 저자들은 비디오와 웹에서 텍스트와 이미지가 섞인 interleaved data를 만들었습니다.",
+    "평가에서는 IntelligentBench라는 편집 벤치마크를 새로 만들고, 과제마다 최고 점수의 85%에 닿는 학습량을 비교합니다. 이해와 프롬프트를 다시 쓴 생성은 일찍 닿고, 지능형 편집은 가장 늦습니다."
+   ]
+  },
+  {
+   "id": "landscape",
+   "section": "background",
+   "title": "Unified model의 세 설계",
+   "message": "세 설계는 이미지를 만드는 방식과, 이해 쪽 문맥이 생성 쪽에 전달되는 경로에서 갈린다.",
+   "cite": [
+    "Sec. 1",
+    "Sec. 2.1"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "groups",
+     "columns": 3,
+     "divider": true,
+     "groups": [
+      {
+       "heading": "Quantized AR",
+       "items": [
+        "이산 시각 토큰을 텍스트와 함께 next-token prediction",
+        "저자 평가: 생성 품질이 diffusion보다 낮고, 순차 생성이라 느리다",
+        "Chameleon, Janus-Pro"
+       ]
+      },
+      {
+       "heading": "External Diffuser",
+       "items": [
+        "LLM·VLM이 소수의 조건 토큰을 만들어 외부 diffusion 모델에 넘긴다",
+        "수렴은 빠르나 소수 조건 토큰이 병목",
+        "DreamLLM, MetaQuery"
+       ]
+      },
+      {
+       "heading": "Integrated Transformer",
+       "items": [
+        "한 Transformer에서 텍스트는 AR, 이미지는 diffusion",
+        "학습 계산은 더 들지만 층 전체에서 문맥이 이어진다",
+        "Transfusion, LlamaFusion, BAGEL"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "같은 모델을 계속 학습하면, 어떤 능력이 언제 나타나는가?"
+    }
+   ],
+   "provenance": {
+    "세 갈래": "verbatim: Sec. 2.1(p. 4)",
+    "질문": "interpretation: 발표의 질문, Sec. 6의 문제 설정"
+   },
+   "notes": [
+    "이해와 생성을 한 모델에 넣는 방법은 논문이 세 갈래로 정리합니다. 첫째는 이미지를 이산 토큰으로 바꿔 텍스트처럼 다음 토큰을 예측하는 방식입니다. 저자들은 생성 품질과 속도가 diffusion보다 불리하다고 봅니다.",
+    "둘째는 LLM이나 VLM이 소수의 조건 토큰을 만들고, 별도의 diffusion 모델이 그걸 받아 이미지를 그리는 방식입니다. 빨리 학습되지만 두 모듈 사이를 소수의 토큰만 지나가서 병목이 됩니다.",
+    "셋째가 BAGEL이 택한 방식으로, 한 Transformer 안에서 텍스트는 자기회귀로, 이미지는 diffusion으로 학습합니다. 계산은 더 들지만 모든 층에서 문맥이 이어집니다.",
+    "논문은 GPT-4o나 Gemini 2.0 같은 비공개 모델과 학계 모델의 격차에서 출발합니다. 같은 모델을 계속 학습하면 어떤 능력이 언제 나타날까요?"
+   ]
+  },
+  {
+   "id": "beyond",
+   "section": "background",
+   "title": "표준 벤치마크 밖의 능력",
+   "message": "입력에 보이지 않는 것을 그려야 하는 편집은 이해·생성·일반 편집 점수와 별도로 추적해야 하는 능력이다.",
+   "cite": [
+    "Sec. 1",
+    "Sec. 5",
+    "Sec. 6",
+    "Fig. 12"
+   ],
+   "time": 40,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      8,
+      12
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "표준 평가",
+         "items": [
+          "이해: VLM 벤치마크",
+          "생성: 텍스트 → 이미지",
+          "일반 편집: 부분 수정"
+         ]
+        },
+        {
+         "heading": "이 논문이 더 보는 것",
+         "items": [
+          "free-form manipulation: 입력에 없는 시점, 다음 상태, 새 개념을 그리기",
+          "emerging: 초기엔 없고 후기 사전학습에서 나타나는 능력"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig12_car.png",
+       "alt": "Fig. 12 첫 행. 왼쪽은 파란 세단의 외관 사진, 오른쪽은 BAGEL이 그린 같은 차의 운전석과 계기판.",
+       "caption": "**Fig. 12** “Could you provide an image of this car's interior?” 입력과 BAGEL 출력(thinking 모드)"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "평가 범위": "verbatim: Sec. 1, Sec. 5(p. 12)",
+    "정의": "verbatim: Sec. 6(p. 12)",
+    "그림": "verbatim: Fig. 12 첫 행, 캡션의 thinking 모드"
+   },
+   "notes": [
+    "표준 평가는 이해, 텍스트에서 이미지 생성, 그리고 배경을 바꾸는 식의 일반 편집입니다.",
+    "오른쪽은 논문의 예입니다. 차 외관 사진을 주고 실내를 보여 달라고 하면 입력에 없는 부분을 그려야 합니다. 논문은 이를 free-form manipulation이라고 부릅니다. BAGEL은 생각을 먼저 쓰는 thinking 모드로 이 이미지를 만들었습니다.",
+    "지난 두 세미나는 RL 후학습을 다뤘고, 오늘은 사전학습에서 이런 능력이 언제 생기는지 봅니다. 논문은 초기 학습에는 없고 후기 사전학습에서 나타나는 능력을 emerging으로 정의합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "overview",
+   "section": "method",
+   "title": "BAGEL의 토큰 처리",
+   "message": "BAGEL은 텍스트와 이미지 토큰을 한 시퀀스에 놓고, 종류별로 expert를 나누되 층마다 self-attention을 함께 계산한다.",
+   "cite": [
+    "Sec. 2.1",
+    "Sec. 2.3",
+    "Sec. 2.4",
+    "Fig. 2",
+    "Fig. 15"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "animation",
+     "name": "overview-bagel",
+     "svg": "figures/overview_bagel.svg",
+     "script": "figures/overview_bagel.anim.js",
+     "side": "below",
+     "print": "expand",
+     "signature": true,
+     "reveals": "External Diffuser는 소수의 토큰만 외부 diffusion에 넘긴다. BAGEL은 한 시퀀스에서 expert별로 토큰을 나눠 attention을 공유한다. 뒤 토큰이 앞 이미지에서 무엇을 보는지도 표시된다.",
+     "beats": [
+      {
+       "title": "External Diffuser",
+       "text": "소수 조건 토큰 전달"
+      },
+      {
+       "title": "한 시퀀스",
+       "text": "텍스트와 이미지 토큰을 한 줄로"
+      },
+      {
+       "title": "MoT routing",
+       "text": "텍스트·ViT는 Und., VAE는 Gen."
+      },
+      {
+       "title": "공유 attention",
+       "text": "두 expert의 QKV로 attention 공유"
+      },
+      {
+       "title": "뒤 토큰의 참조",
+       "text": "앞 이미지는 clean VAE·ViT만"
+      }
+     ],
+     "caption": "Sec. 2.1(처음 화면), **Fig. 2**, **Fig. 15(a)**를 바탕으로 다시 그림. 주황 × = 뒤 토큰이 보지 않는 noised VAE. 토큰 수는 설명용",
+     "provenance": {
+      "External Diffuser": "verbatim: Sec. 2.1(p. 4)",
+      "routing·attention": "verbatim: Sec. 2.4(p. 5–6), Fig. 2",
+      "참조 규칙": "verbatim: Sec. 2.3(p. 5), Fig. 15(a)",
+      "토큰 수": "illustrative"
+     }
+    }
+   ],
+   "provenance": {
+    "그림": "derived: Sec. 2.1, Fig. 2, Fig. 15(a)"
+   },
+   "notes": [
+    "지금 화면은 비교 대상인 External Diffuser입니다. LLM이 만든 문맥이 소수의 조건 토큰으로 줄어서 외부 diffusion 모델로 넘어갑니다.",
+    "[1] BAGEL은 두 모듈 대신 한 시퀀스를 씁니다. 텍스트, 앞 이미지의 토큰 세 벌, 다시 텍스트, 지금 생성하는 이미지 토큰이 이어집니다.",
+    "[2] 이해 expert는 텍스트와 ViT 토큰을, 생성 expert는 VAE 토큰을 처리합니다. 토큰 종류로 expert를 정하는 hard routing입니다. 두 expert를 Qwen2.5로 초기화하며, 생성 expert에는 Qwen2.5의 학습 가능 파라미터를 전부 복제합니다.",
+    "[3] 그런데 attention은 따로 하지 않습니다. 두 expert가 만든 query, key, value를 층마다 하나의 self-attention에서 함께 계산하고, 결과는 각자의 FFN으로 갑니다.",
+    "[4] 뒤쪽 텍스트와 이미지 토큰은 앞 이미지의 clean VAE와 ViT 토큰을 봅니다. 노이즈를 섞은 noised VAE 토큰은 보지 않습니다."
+   ]
+  },
+  {
+   "id": "tokens",
+   "section": "method",
+   "title": "이미지 한 장의 토큰 세 벌",
+   "message": "interleaved 생성 학습에서 이미지마다 복원에 쓸 noised VAE, 뒤 토큰이 참조할 clean VAE·ViT를 넣는다.",
+   "cite": [
+    "Sec. 2.2",
+    "Sec. 2.3",
+    "Fig. 15"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "ViT: 의미",
+         "items": [
+          "SigLIP2-so400m/14, 최대 980×980, NaViT로 종횡비 유지",
+          "2층 MLP로 LLM 차원에 맞춤"
+         ]
+        },
+        {
+         "heading": "VAE: 픽셀",
+         "items": [
+          "FLUX VAE(고정), 8배 축소, 16채널, 2×2 patch",
+          "timestep embedding을 VAE 토큰의 초기 hidden state에 더함"
+         ]
+        },
+        {
+         "heading": "학습 목표",
+         "items": [
+          "텍스트: 다음 토큰 CE",
+          "noised VAE: Rectified Flow의 노이즈–latent 직선 velocity를 MSE로 학습"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "diagram",
+       "svg": "figures/mask.svg",
+       "caption": "**Fig. 15(a)** 블록별로 다시 그림. 행은 보는 토큰, 열은 보이는 토큰. 점선 noised VAE는 뒤 토큰이 안 본다."
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "encoder": "verbatim: Sec. 2.2(p. 5)",
+    "세 벌·mask": "verbatim: Sec. 2.3(p. 5), Fig. 15(a)(p. 31)",
+    "목표": "verbatim: Sec. 2(p. 3), Sec. 2.3"
+   },
+   "notes": [
+    "이미지는 두 가지로 표현합니다. 의미를 담는 SigLIP2 ViT 토큰과, 픽셀을 압축한 FLUX VAE latent입니다. VAE는 학습하지 않고 고정합니다.",
+    "interleaved data로 생성을 학습할 때 이미지마다 토큰 세 벌을 씁니다. 노이즈를 넣은 noised VAE에서 Rectified Flow의 MSE를 계산하고, 뒤 토큰은 clean VAE와 ViT 토큰을 참조합니다.",
+    "오른쪽 mask를 보면 텍스트 토큰은 블록 안에서 앞만 보고, 시각 토큰은 블록 전체를 봅니다. 뒤 토큰은 점선 열의 noised VAE 토큰을 보지 않습니다.",
+    "여러 이미지나 비디오 프레임을 만들 때는 diffusion forcing으로 앞 이미지의 노이즈가 섞인 표현을 조건으로 씁니다. 그림은 이미지·텍스트가 섞인 경우입니다."
+   ]
+  },
+  {
+   "id": "mot",
+   "section": "method",
+   "title": "Dense·MoE·MoT 비교",
+   "message": "같은 1.5B 조건에서 Qwen2.5 전체를 복제한 MoT의 생성 MSE가 가장 빨리 수렴했고 최종값도 가장 낮았다.",
+   "cite": [
+    "Sec. 2.4",
+    "Fig. 3"
+   ],
+   "time": 40,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      6,
+      14
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "세 변형",
+         "items": [
+          "Dense: Transformer 하나",
+          "MoE: 생성 expert는 FFN만 복제",
+          "MoT: 학습 가능 파라미터 전체 복제"
+         ]
+        },
+        {
+         "heading": "공통 조건",
+         "items": [
+          "Qwen2.5 1.5B, 같은 데이터와 설정",
+          "생성·이해 데이터 비율 4 : 1",
+          "학습·추론 FLOPs는 셋이 같다"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig3.png",
+       "alt": "Fig. 3. 왼쪽 CE loss, 오른쪽 MSE loss, 가로축 학습 step 0–10,000. 안쪽 확대(8,000–10,000)에서 MSE는 Dense 약 0.60, MoE 약 0.56, MoT 약 0.55로 MoT가 가장 낮다. CE는 세 곡선이 1.04–1.07에서 흔들리고 MoT가 대체로 낮다.",
+       "caption": "**Fig. 3** 왼쪽 CE(이해), 오른쪽 MSE(생성). 안쪽은 8K–10K step 확대"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "변형": "verbatim: Sec. 2.4(p. 5–6)",
+    "곡선": "verbatim: Fig. 3, Sec. 2.4 서술; 확대 수치는 곡선 읽기"
+   },
+   "notes": [
+    "두 expert를 둔 효과를 본 실험입니다. 1.5B 모델에서 데이터와 설정을 고정하고 구조만 바꿨습니다. MoE와 MoT는 파라미터가 두 배쯤 되지만 토큰당 한 expert만 써서 계산량은 셋이 같습니다.",
+    "오른쪽에서 MoT의 생성 MSE가 가장 빨리 수렴하고 끝값도 최저입니다. 이해 CE는 흔들림이 크지만 MoT가 대체로 낮습니다.",
+    "저자들은 이해와 생성의 loss를 낮추는 파라미터 값이 달라서라고 해석하고, 1.5B 결과라는 단서를 붙입니다. 실제 BAGEL은 활성 파라미터 7B, 전체 14B입니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "data",
+   "section": "method",
+   "title": "비디오·웹 interleaved data",
+   "message": "비디오에서는 프레임 사이의 변화를 캡션으로 쓰고, 웹에서는 각 이미지 바로 앞에 그 이미지의 캡션을 넣는다.",
+   "cite": [
+    "Sec. 3",
+    "Table 1",
+    "Fig. 4"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "figure",
+     "src": "assets/fig/fig4.png",
+     "alt": "Fig. 4. 왼쪽 (a) 비디오: 원본 영상 → 전처리 → 품질 필터 → 큰 VLM의 캡션으로 학습한 작은 VLM → interleaved 데이터. 예: 카메라가 검은 차 앞부분으로 다가간 뒤 분홍 차로 초점이 옮겨 간다. 오른쪽 (b) 웹: OmniCorpus → fastText와 LLM으로 주제 선별 → 품질 필터 → 이미지 캡션. 예: 자동차 관리 글에서 엔진을 점검하는 정비사 이미지 앞에 그 캡션이 들어간다.",
+     "caption": "**Fig. 4** (a) 비디오: 프레임 쌍의 변화 캡션, 30토큰 이하 (b) 웹: 이미지 앞에 캡션",
+     "height": 470
+    },
+    {
+     "type": "table",
+     "columns": [
+      {
+       "label": "구분"
+      },
+      {
+       "label": "텍스트"
+      },
+      {
+       "label": "쌍: 이해"
+      },
+      {
+       "label": "쌍: 생성"
+      },
+      {
+       "label": "interleaved 이해"
+      },
+      {
+       "label": "비디오"
+      },
+      {
+       "label": "웹"
+      }
+     ],
+     "groups": [
+      {
+       "rows": [
+        {
+         "cells": [
+          "샘플(M)",
+          "400",
+          "500",
+          "1,600",
+          "100",
+          "**45**",
+          "**20**"
+         ]
+        },
+        {
+         "cells": [
+          "토큰(T)",
+          "0.4",
+          "0.5",
+          "2.6",
+          "0.5",
+          "**0.7**",
+          "**0.4**"
+         ]
+        }
+       ]
+      }
+     ],
+     "provenance": "verbatim: Table 1(p. 7)"
+    },
+    {
+     "type": "caption",
+     "text": "**Table 1** 데이터셋 크기. 굵게 = 새로 만든 interleaved 생성 데이터(비디오·웹). 학습 토큰 수는 Table 3"
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 1(p. 7)",
+    "파이프라인": "verbatim: Sec. 3.3.2–3.3.3(p. 8–9), Fig. 4"
+   },
+   "notes": [
+    "이미지와 캡션 쌍이 가장 많습니다. 아래 두 줄은 새로 만든 데이터로, 비디오 시퀀스 4,500만 개와 웹 문서 2,000만 개입니다.",
+    "비디오 클립마다 평균 네 프레임을 뽑습니다. 큰 VLM의 캡션으로 학습한 작은 Qwen2.5-VL-7B가 프레임 쌍마다 무엇이 바뀌었는지 30토큰 이하로 씁니다.",
+    "웹에서는 문서당 이미지가 3장에서 8장인 글을 고르고, 각 이미지 바로 앞에 그 이미지의 캡션을 넣습니다. 모델이 이미지를 그리기 전에 무엇을 그릴지 먼저 읽게 하려는 것입니다. 이미지 사이의 글이 300토큰을 넘으면 LLM으로 요약합니다."
+   ]
+  },
+  {
+   "id": "reasoning-data",
+   "section": "method",
+   "title": "Reasoning-augmented data",
+   "message": "저자들은 이미지를 만들기 전에 목표와 바꿀 점을 텍스트로 쓰는 학습 예시를 50만 건 만들었다.",
+   "cite": [
+    "Sec. 3.3.4",
+    "Table 11",
+    "Table 12",
+    "Table 13"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "lead",
+     "size": "sm",
+     "text": "이미지를 만들기 전에 텍스트로 계획을 쓰는 예시 50만 건"
+    },
+    {
+     "type": "cards",
+     "columns": 3,
+     "items": [
+      {
+       "title": "Text-to-Image",
+       "text": "짧은 질의에 Qwen2.5-72B로 지침과 상세 프롬프트, FLUX.1-dev로 목표 이미지 생성"
+      },
+      {
+       "title": "Free-form manipulation",
+       "text": "VLM이 편집 데이터·비디오의 입력·목표 이미지와 DeepSeek-R1 예시를 보고 약 60토큰으로 바꿀 점·남길 점 작성"
+      },
+      {
+       "title": "Conceptual edits",
+       "text": "VLM이 웹 이미지 쌍을 골라 질문을 만들고 걸러낸 뒤 약 200토큰으로 설명"
+      }
+     ]
+    },
+    {
+     "type": "caption",
+     "text": "Sec. 3.3.4는 “네 범주”라고 쓰고 세 범주를 든다. 범주별 수와 어느 학습 단계에 넣었는지는 논문에 없다"
+    }
+   ],
+   "provenance": {
+    "범주": "verbatim: Sec. 3.3.4(p. 9)",
+    "분량": "verbatim: Table 11–13(p. 34–36)",
+    "불일치": "verbatim: Sec. 3.3.4 원문 대조"
+   },
+   "notes": [
+    "DeepSeek-R1처럼 먼저 생각하게 하려는 데이터입니다. 이미지를 만들기 전에 언어로 계획을 쓰면 목표가 분명해진다는 가설에서 출발합니다.",
+    "세 종류입니다. 텍스트에서 이미지를 만드는 경우, 짧고 모호한 질의에 Qwen2.5-72B가 지침과 상세 프롬프트를 쓰고 FLUX가 목표 이미지를 그립니다. 편집의 경우, 입력과 목표 이미지를 VLM에 보여 주고 무엇을 바꾸고 무엇을 남길지 60토큰 안팎으로 쓰게 합니다.",
+    "개념 편집에선 VLM이 웹 문서의 이미지 쌍을 골라 질문을 만든 뒤 품질을 걸러 설명을 붙입니다.",
+    "참고로 본문은 네 범주라고 쓰는데 실제로 이름을 든 것은 셋이고, 범주별 수와 어느 단계에 넣었는지는 나오지 않습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "stages",
+   "section": "method",
+   "title": "네 단계 학습과 PT·CT 비교",
+   "message": "PT에서 CT로 넘어갈 때 해상도와 interleaved data 비중이 함께 오르고, 문맥 길이와 diffusion 설정도 바뀐다.",
+   "cite": [
+    "Sec. 4",
+    "Table 3",
+    "Fig. 5",
+    "Fig. 6"
+   ],
+   "time": 70,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      14,
+      6
+     ],
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "설정"
+        },
+        {
+         "label": "Alignment"
+        },
+        {
+         "label": "PT"
+        },
+        {
+         "label": "CT"
+        },
+        {
+         "label": "SFT"
+        }
+       ],
+       "groups": [
+        {
+         "rows": [
+          {
+           "cells": [
+            "학습하는 부분",
+            "MLP connector",
+            "VAE 외 전부",
+            "VAE 외 전부",
+            "VAE 외 전부"
+           ]
+          },
+          {
+           "cells": [
+            "학습 토큰",
+            "4.9B",
+            "2.5T",
+            "약 2.6T",
+            "72.7B"
+           ]
+          },
+          {
+           "cells": [
+            "생성 해상도",
+            "—",
+            "256–512",
+            "512–1024",
+            "512–1024"
+           ],
+           "focus": true
+          },
+          {
+           "cells": [
+            "이해 해상도",
+            "378",
+            "224–980",
+            "378–980",
+            "378–980"
+           ]
+          },
+          {
+           "cells": [
+            "interleaved 비중",
+            "0%",
+            "25%",
+            "45%",
+            "60%"
+           ],
+           "focus": true
+          },
+          {
+           "cells": [
+            "최대 문맥",
+            "16K",
+            "16K",
+            "40K",
+            "40K"
+           ],
+           "focus": true
+          },
+          {
+           "cells": [
+            "timestep shift",
+            "—",
+            "1.0",
+            "4.0",
+            "4.0"
+           ],
+           "focus": true
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 3(p. 10); derived: interleaved 비중 = 이해 + 비디오 + 웹 샘플링 비율의 합"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 3** 해상도는 짧은 변 최소–긴 변 최대(px). PT·CT·SFT의 loss는 CE : MSE = 0.25 : 1"
+      }
+     ],
+     "right": [
+      {
+       "type": "deltas",
+       "items": [
+        {
+         "value": "+20%p",
+         "label": "interleaved 비중",
+         "small": "PT 25% → CT 45%"
+        }
+       ],
+       "provenance": "derived: Table 3의 샘플링 비율 합(0.1 + 0.1 + 0.05 → 0.15 + 0.15 + 0.15)"
+      },
+      {
+       "type": "groups",
+       "columns": 1,
+       "size": "sm",
+       "groups": [
+        {
+         "heading": "1.5B 실험",
+         "items": [
+          "생성 비중을 50%에서 80%로 높이면 MSE가 낮다(Fig. 5)",
+          "학습률이 크면 MSE, 작으면 CE에 유리(Fig. 6)"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "표": "verbatim: Table 3(p. 10), Sec. 4",
+    "1.5B": "verbatim: Sec. 4.1–4.2(p. 11–12)"
+   },
+   "notes": [
+    "학습은 네 단계입니다. ViT와 LLM을 잇는 connector만 먼저 학습합니다. 사전학습 PT에서 2.5조 토큰, continued training인 CT에서 약 2.6조 토큰을 학습하고, 마지막에 SFT를 합니다.",
+    "PT에서 CT로 갈 때 생성 해상도는 최대 512에서 1024로, interleaved data 비중은 25%에서 45%로, 문맥 길이는 16K에서 40K로 늘고, diffusion timestep shift는 1에서 4로 바뀝니다. 토론에서 이 동시 변화를 다시 보겠습니다.",
+    "데이터 비율은 1.5B 실험으로 정했습니다. 생성 데이터를 더 뽑으면 생성 loss가 낮았습니다. 학습률은 크면 MSE에, 작으면 CE에 유리해서 두 loss에 가중치를 따로 줬습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "measure",
+   "section": "analysis",
+   "title": "Emerging의 정의와 측정",
+   "message": "저자들은 초기에 없다가 후기 사전학습에 나타나는 능력을 emerging이라 하고 중간 checkpoint를 네 과제로 평가한다.",
+   "cite": [
+    "Sec. 5",
+    "Sec. 6",
+    "Table 14"
+   ],
+   "time": 55,
+   "body": [
+    {
+     "type": "lead",
+     "size": "sm",
+     "text": "“An ability is emerging if it is not present in earlier training stages but is present in later pre-trainings.”"
+    },
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "groups",
+       "columns": 1,
+       "groups": [
+        {
+         "heading": "네 과제",
+         "items": [
+          "이해: VLM 벤치마크 6개 평균",
+          "생성: GenEval",
+          "일반 편집: GEdit-Bench, GPT-4.1 채점",
+          "지능형 편집: IntelligentBench, GPT-4o 채점"
+         ]
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "process",
+       "direction": "vertical",
+       "steps": [
+        {
+         "title": "350문항",
+         "text": "입력 이미지·질문·참조 답 이미지"
+        },
+        {
+         "title": "GPT-4o 채점",
+         "text": "gpt-4o-2024-11-20. 요청 충족, 시각적 일관성, 지식에 맞는 창의성. 문항당 0–2점"
+        },
+        {
+         "title": "100점 환산",
+         "text": "합계를 100점 만점으로 환산"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "정의": "verbatim: Sec. 6(p. 12)",
+    "과제": "verbatim: Sec. 6, Fig. 7 캡션",
+    "IntelligentBench": "verbatim: Sec. 5(p. 12), Table 14"
+   },
+   "notes": [
+    "논문은 초기 학습에는 없고 후기 사전학습에서 나타나는 능력을 emerging이라고 부릅니다. 저자들은 loss 곡선으로 등장을 예측할 수 없다고 보고, 중간 checkpoint를 과제별로 직접 평가합니다.",
+    "과제는 넷입니다. 이해는 VLM 벤치마크 여섯 개 평균, 생성은 GenEval, 일반 편집은 GPT-4.1이 채점하는 GEdit-Bench, 지능형 편집은 저자들이 만든 IntelligentBench로 평가합니다.",
+    "IntelligentBench 350문항에는 입력 이미지, 질문, 참조 답 이미지가 있습니다. GPT-4o, 정확히는 2024년 11월 20일 버전이 모델 출력까지 네 가지를 보고 문항당 0점에서 2점을 줍니다. 합계는 100점 만점으로 환산합니다."
+   ]
+  },
+  {
+   "id": "curves",
+   "section": "analysis",
+   "title": "학습량에 따른 네 과제 곡선",
+   "message": "최고 점수의 85%에 닿는 데 드는 학습 토큰은 이해, 생성(+rewriter), 일반 편집, 지능형 편집 순으로 많다.",
+   "cite": [
+    "Fig. 7",
+    "Sec. 6",
+    "Table 3"
+   ],
+   "time": 100,
+   "body": [
+    {
+     "type": "toggle",
+     "cols": [
+      10,
+      10
+     ],
+     "start": "und",
+     "print": "expand",
+     "reveals": "세로축 척도가 다른 네 패널을 한 장씩 확대하면, 아래 공통 축에 각 과제의 85% 도달점과 학습 단계 경계가 보인다.",
+     "states": [
+      {
+       "id": "und",
+       "label": "이해",
+       "src": "assets/fig/fig7a.png",
+       "alt": "Fig. 7(a) 이해 6개 벤치 평균. 세로축은 약 43부터(눈금 45–54). 0T에서 약 43, 0.18T에서 85% 지점(약 45), 3T에 약 52, 5T에 약 53. 3T 뒤는 짙은 음영.",
+       "title": "이해 · 벤치마크 6개 평균",
+       "text": "0.18T에 85% 도달. 세로축이 0이 아니라 약 43부터라 상승 폭이 커 보인다",
+       "provenance": "verbatim: Sec. 6, Fig. 7(a); 축은 그림 판독"
+      },
+      {
+       "id": "gen",
+       "label": "생성",
+       "src": "assets/fig/fig7b.png",
+       "alt": "Fig. 7(b) GenEval. +rewriter는 0.68T에 85% 도달(약 68), 3T 뒤 약 79. Original은 약 0.4T부터 3T까지 42–44에 머물다 3T 뒤 63–67로 오른다(곡선 읽기).",
+       "title": "생성 · GenEval",
+       "text": "+rewriter는 0.68T에 85%. Original은 약 3T까지 42–44에 머물다 63–67로 오른다(곡선 읽기)",
+       "provenance": "verbatim: Sec. 6; Original 수치는 곡선 읽기"
+      },
+      {
+       "id": "edit",
+       "label": "일반 편집",
+       "src": "assets/fig/fig7c.png",
+       "alt": "Fig. 7(c) GEdit Overall. VAE+ViT 실선이 VAE 점선보다 조금 높고 차이는 0.5 이하. VAE+ViT는 2.64T에 85% 지점(약 5.7), 5T에 약 6.6.",
+       "title": "일반 편집 · GEdit",
+       "text": "VAE+ViT가 2.64T에 85%. VAE만 쓴 곡선과 차이는 작다. GPT-4.1 채점",
+       "provenance": "verbatim: Sec. 6, Fig. 7(c)"
+      },
+      {
+       "id": "intel",
+       "label": "지능형 편집",
+       "src": "assets/fig/fig7d.png",
+       "alt": "Fig. 7(d) IntelligentBench. VAE+ViT는 3T 전 16 이하에 머물다 3.61T에 85% 지점(약 37), 4.5T 뒤 약 44. VAE만 쓴 곡선도 3T 뒤 약 27까지 오르지만 그 뒤 25–26에서 멈춘다.",
+       "title": "지능형 편집 · IntelligentBench",
+       "text": "VAE+ViT는 3.61T에 85%. 저자 요약은 3T 뒤 15에서 45. GPT-4o 채점",
+       "provenance": "verbatim: Sec. 6, Fig. 7(d)"
+      }
+     ],
+     "mediaCaption": "**Fig. 7** 옅은 음영 = PT, 짙은 음영 = 고해상도 CT. thinking 끔"
+    },
+    {
+     "type": "diagram",
+     "svg": "figures/token_axis.svg",
+     "height": 168
+    }
+   ],
+   "provenance": {
+    "도달점": "verbatim: Sec. 6(p. 13)",
+    "경계": "verbatim: Table 3(p. 10), Fig. 7 음영, Sec. 6 “resolution increase at 3T”",
+    "곡선 값": "곡선 읽기"
+   },
+   "notes": [
+    "숫자키로 Fig. 7의 과제를 하나씩 보겠습니다. 아래 축은 과제별로 최고 점수의 85%에 닿는 시점을 같은 눈금에 표시합니다.",
+    "[1] 이해는 0.18조 토큰에서 85%에 닿습니다. 세로축이 0이 아니라 43 근처부터 시작해서 이후 상승 폭이 커 보입니다.",
+    "[2] LLM이 프롬프트를 다시 쓰는 rewriter 조건은 0.68조 토큰에 85%에 닿습니다. Original은 약 3조 토큰까지 42와 44 사이에 머물다 63과 67 사이로 오릅니다. 이 상승은 고해상도 CT 구간과 겹칩니다.",
+    "[3] 일반 편집은 2.64조 토큰에 85%에 닿습니다. ViT를 뺀 곡선과의 차이는 작습니다.",
+    "[4] 지능형 편집은 3.61조 토큰에 85%에 닿아 가장 늦습니다. 3조 토큰 뒤 점수가 크게 오르고, 저자들은 15에서 45로 세 배가 됐다고 요약합니다.",
+    "아래 축에 PT와 CT 경계를 두 곳 표시했습니다. Table 3의 PT는 2.5조 토큰이고, Fig. 7 음영과 본문의 해상도 전환점은 약 3조 토큰입니다. 토론에서 다시 보겠습니다."
+   ]
+  },
+  {
+   "id": "vit",
+   "section": "analysis",
+   "title": "ViT 토큰과 지능형 편집",
+   "message": "VAE+ViT와 VAE만 쓴 점수 차는 일반 편집에서 작고 지능형 편집에서 크게 벌어진다.",
+   "cite": [
+    "Fig. 7",
+    "Sec. 6"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig7c.png",
+       "height": 510,
+       "alt": "Fig. 7(c) GEdit Overall. VAE+ViT 실선이 VAE 점선보다 조금 높고, 두 곡선의 차이는 0.5 이하다.",
+       "caption": "**Fig. 7(c)** 일반 편집, GPT-4.1 채점"
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig7d.png",
+       "height": 510,
+       "alt": "Fig. 7(d) IntelligentBench. 3T 뒤 두 곡선 모두 오르지만 VAE 점선은 약 27에서 멈춰 25–26에 머물고, VAE+ViT 실선은 약 44까지 오른다.",
+       "caption": "**Fig. 7(d)** 지능형 편집, GPT-4o 채점"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "ViT 토큰을 빼면 IntelligentBench는 16% 하락, GEdit 영향은 작다(Sec. 6). 4.5–5T 곡선 차이 약 17점(곡선 읽기)"
+    },
+    {
+     "type": "caption",
+     "text": "16%가 상대 하락인지 점수 차인지, ViT를 어떻게 뺐는지(재학습 또는 추론 때 제거)는 논문에 없다"
+    }
+   ],
+   "provenance": {
+    "16%": "verbatim: Sec. 6(p. 13)",
+    "17점": "곡선 읽기: Fig. 7(d)",
+    "미기재": "verbatim: Sec. 6, Fig. 7 캡션 대조"
+   },
+   "notes": [
+    "두 편집 그림을 나란히 놓았습니다. 실선은 VAE와 ViT를 모두 쓴 조건, 점선은 VAE만 쓴 조건입니다.",
+    "일반 편집에서 두 곡선의 차이는 작습니다. 지능형 편집은 3조 토큰 뒤 두 조건 모두 오르지만, VAE만 쓴 곡선은 26 근처에서 멈추고 VAE+ViT만 약 44까지 계속 오릅니다. 저자들은 ViT 토큰을 빼면 16% 떨어진다고 썼고, 그림에선 약 17점 차이입니다.",
+    "저자 해석은 복잡한 편집을 추론할 때 ViT의 의미 정보가 필요하다는 것입니다. 다만 16%가 상대 하락인지 점수 차인지, VAE만 쓰도록 재학습했는지 추론 때 ViT를 뺐는지는 적혀 있지 않습니다."
+   ]
+  },
+  {
+   "id": "ckpt",
+   "section": "analysis",
+   "title": "Checkpoint별 지능형 편집",
+   "message": "Fig. 9에서 뜨개는 3.5T부터 완성된 모습이 되고, 가운과 스무디는 그 전부터 바뀌지만 요청한 모습에 맞는 것은 3.5T부터다.",
+   "cite": [
+    "Fig. 9",
+    "Sec. 6"
+   ],
+   "time": 85,
+   "body": [
+    {
+     "type": "toggle",
+     "cols": [
+      12,
+      8
+     ],
+     "start": "c15",
+     "print": "expand",
+     "reveals": "입력과 질문을 고정하고 checkpoint만 바꾸면, 사례마다 출력이 언제 요청한 모습으로 바뀌는지 보인다.",
+     "states": [
+      {
+       "id": "c15",
+       "label": "1.5T",
+       "src": "assets/fig/fig9_1p5.png",
+       "alt": "Fig. 9 1.5T. 위 행 입력, 아래 행 출력. 뜨개: 입력과 같은 미완성 뜨개. 가운: 뒷모습이지만 줄무늬가 가늘고 색이 다른 긴 원피스. 스무디: 입력과 같은 주방, 블렌더는 비어 있다.",
+       "title": "1.5T",
+       "text": "뜨개·스무디는 입력과 거의 같다. 가운은 뒷모습이지만 줄무늬가 원래 옷과 다르다",
+       "provenance": "verbatim: Fig. 9(p. 15); 서술은 그림 판독"
+      },
+      {
+       "id": "c25",
+       "label": "2.5T",
+       "src": "assets/fig/fig9_2p5.png",
+       "alt": "Fig. 9 2.5T. 뜨개: 입력과 같다. 가운: 뒷모습, 세로 줄무늬는 닮았지만 어깨끈 없는 원피스 형태. 스무디: 블렌더에 베이지색 스무디가 차 있고 옆에 잔이 있다.",
+       "title": "2.5T",
+       "text": "뜨개는 그대로. 스무디는 베이지색으로 갈린다. 가운은 줄무늬가 닮았지만 어깨끈 없는 원피스다",
+       "provenance": "verbatim: Fig. 9; 서술은 그림 판독"
+      },
+      {
+       "id": "c35",
+       "label": "3.5T",
+       "src": "assets/fig/fig9_3p5.png",
+       "alt": "Fig. 9 3.5T. 뜨개: 완성된 뜨개 천. 가운: 입력과 같은 줄무늬 가운의 뒷모습. 스무디: 분홍 스무디가 든 블렌더.",
+       "title": "3.5T",
+       "text": "세 사례 모두 요청한 모습: 완성된 뜨개, 원래 줄무늬 가운의 뒷모습, 분홍 스무디",
+       "provenance": "verbatim: Fig. 9, Sec. 6"
+      },
+      {
+       "id": "c45",
+       "label": "4.5T",
+       "src": "assets/fig/fig9_4p5.png",
+       "alt": "Fig. 9 4.5T. 뜨개: 완성된 비니 모자. 가운: 줄무늬 가운의 뒷모습. 스무디: 분홍 스무디가 든 블렌더와 그릇.",
+       "title": "4.5T",
+       "text": "뜨개는 모자로 완성되고, 가운과 스무디도 요청한 상태를 유지한다",
+       "provenance": "verbatim: Fig. 9; 서술은 그림 판독"
+      }
+     ],
+     "mediaCaption": "**Fig. 9** 위 행 입력, 아래 행 출력. 왼쪽부터 “완성된 모습”, “가운의 뒷모습”, “다 간 스무디”. thinking·rewriter 사용 여부는 논문에 없다"
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 9(p. 15)",
+    "관찰": "verbatim: Sec. 6(p. 14) “Prior to 3.5T tokens, the model tends to reproduce the input image”; 2.5T의 가운·스무디 변화는 그림 판독",
+    "행별 서술": "그림 판독"
+   },
+   "notes": [
+    "같은 입력과 질문을 두고 checkpoint만 바꿔 보겠습니다. 왼쪽부터 뜨개가 완성된 모습, 가운의 뒷모습, 다 간 스무디를 보여 달라는 질문이고, 위가 입력, 아래가 출력입니다.",
+    "[1] 1.5조 토큰에서 모델은 뜨개와 스무디 입력을 거의 그대로 냅니다. 가운은 뒷모습을 그리지만 줄무늬가 원래 옷과 다릅니다.",
+    "[2] 2.5조 토큰에서 스무디는 블렌더에 갈린 베이지색 스무디와 잔이 나오고, 가운은 줄무늬가 닮아 가지만 어깨끈 없는 원피스입니다. 뜨개는 여전히 입력 그대로입니다. 저자들은 3.5조 토큰 전 모델이 과제를 이해하지 못하면 입력을 거의 그대로 낸다고 설명하는데, 이 그림에서는 뜨개가 그 경우입니다.",
+    "[3] 3.5조 토큰에서는 세 요청 모두에 맞게 완성된 뜨개, 원래 줄무늬 가운의 뒷모습, 분홍 스무디를 그립니다.",
+    "[4] 4.5조 토큰에서는 뜨개가 모자로 완성됩니다. 세 사례가 3.5조 토큰에 모두 요청한 모습이 된 것은 앞의 곡선에서 지능형 편집이 3조 토큰 뒤에 오른 것과 맞습니다. 이 그림의 thinking이나 rewriter 사용 여부는 적혀 있지 않습니다."
+   ]
+  },
+  {
+   "id": "und-gen",
+   "section": "results",
+   "title": "최종 모델의 이해와 생성",
+   "message": "최종 BAGEL은 이해에서 7B급 unified model 중 높은 편이다. GenEval은 rewriter 없이 0.82, 쓰면 0.88이다.",
+   "cite": [
+    "Table 4",
+    "Table 5",
+    "Sec. 7.1",
+    "Sec. 7.2"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "모델"
+        },
+        {
+         "label": "MMMU",
+         "dir": "↑"
+        },
+        {
+         "label": "MM-Vet",
+         "dir": "↑"
+        },
+        {
+         "label": "MathVista",
+         "dir": "↑"
+        }
+       ],
+       "groups": [
+        {
+         "label": "이해 전용 7B",
+         "rows": [
+          {
+           "cells": [
+            "Qwen2.5-VL",
+            "**58.6**",
+            "67.1",
+            "68.2"
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Unified 7B",
+         "rows": [
+          {
+           "cells": [
+            "Janus-Pro",
+            "41.0",
+            "50.0",
+            "—"
+           ]
+          },
+          {
+           "cells": [
+            "MetaQuery-XL†",
+            "**58.6**",
+            "66.6",
+            "—"
+           ]
+          },
+          {
+           "cells": [
+            "BAGEL",
+            "55.3",
+            "**67.2**",
+            "**73.1**"
+           ],
+           "focus": true
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 4(p. 16), 행 일부"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 4** † 고정한 Qwen2.5-VL 위에 생성 모듈. BAGEL은 활성 7B"
+      }
+     ],
+     "right": [
+      {
+       "type": "bars",
+       "metric": "GenEval Overall",
+       "better": "higher",
+       "title": "**Table 5** GenEval Overall († = LLM rewriter)",
+       "width": 700,
+       "items": [
+        {
+         "label": "BAGEL†",
+         "sub": "unified",
+         "value": 0.88,
+         "focus": true
+        },
+        {
+         "label": "BAGEL",
+         "sub": "unified",
+         "value": 0.82,
+         "focus": true
+        },
+        {
+         "label": "FLUX.1-dev†",
+         "sub": "생성 전용",
+         "value": 0.82
+        },
+        {
+         "label": "Janus-Pro-7B",
+         "sub": "unified",
+         "value": 0.8
+        },
+        {
+         "label": "MetaQuery-XL†",
+         "sub": "unified",
+         "value": 0.8
+        },
+        {
+         "label": "SD3-Medium",
+         "sub": "생성 전용",
+         "value": 0.74
+        }
+       ],
+       "provenance": "verbatim: Table 5(p. 17)"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "이해": "verbatim: Table 4",
+    "생성": "verbatim: Table 5, Sec. 7.2"
+   },
+   "notes": [
+    "다 학습한 모델의 위치입니다. 이해에서 BAGEL은 같은 7B급 unified model인 Janus-Pro보다 MMMU에서 14.3점, MM-Vet에서 17.2점 높습니다. 본문은 MM-Vet 차이를 17.1점으로 적는데, 표의 숫자로 계산하면 17.2점입니다.",
+    "MMMU에서는 고정한 Qwen2.5-VL을 그대로 쓰는 MetaQuery-XL과 이해 전용 Qwen2.5-VL이 더 높습니다.",
+    "생성에서 GenEval은 LLM이 프롬프트를 다시 쓰는 rewriter를 쓰면 0.88, 안 쓰면 0.82입니다. 표의 FLUX와 MetaQuery-XL도 rewriter를 쓴 값이라, 비교할 때 이 조건을 함께 봐야 합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "editing",
+   "section": "results",
+   "title": "일반 편집과 IntelligentBench",
+   "message": "BAGEL은 GEdit Overall에서 편집 전용 Step1X-Edit보다 조금 낮고, IntelligentBench에서는 30점 높다.",
+   "cite": [
+    "Table 7",
+    "Table 8",
+    "Sec. 7.3"
+   ],
+   "time": 50,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      11,
+      9
+     ],
+     "left": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "GEdit-Bench"
+        },
+        {
+         "label": "EN SC",
+         "dir": "↑"
+        },
+        {
+         "label": "EN O",
+         "dir": "↑"
+        },
+        {
+         "label": "CN SC",
+         "dir": "↑"
+        },
+        {
+         "label": "CN O",
+         "dir": "↑"
+        }
+       ],
+       "groups": [
+        {
+         "rows": [
+          {
+           "cells": [
+            "GPT-4o",
+            "**7.85**",
+            "**7.53**",
+            "**7.67**",
+            "**7.30**"
+           ]
+          },
+          {
+           "cells": [
+            "Gemini 2.0",
+            "6.73",
+            "6.32",
+            "5.43",
+            "5.36"
+           ]
+          },
+          {
+           "cells": [
+            "Step1X-Edit",
+            "7.09",
+            "6.70",
+            "7.20",
+            "6.86"
+           ]
+          },
+          {
+           "cells": [
+            "BAGEL",
+            "7.36",
+            "6.52",
+            "7.34",
+            "6.50"
+           ],
+           "focus": true
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 7(p. 19), 행·열 일부"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 7** GPT-4.1 채점. SC = G_{SC}(지시 충실도), O = G_{O}(종합)"
+      }
+     ],
+     "right": [
+      {
+       "type": "bars",
+       "metric": "IntelligentBench",
+       "better": "higher",
+       "title": "IntelligentBench (GPT-4o 채점)",
+       "width": 700,
+       "decimals": 1,
+       "items": [
+        {
+         "label": "GPT-4o",
+         "sub": "350문항 중 318 응답",
+         "value": 78.9
+        },
+        {
+         "label": "Gemini 2.0",
+         "sub": "349 응답",
+         "value": 57.6
+        },
+        {
+         "label": "BAGEL",
+         "sub": "thinking 끔",
+         "value": 44.9,
+         "focus": true
+        },
+        {
+         "label": "Step1X-Edit",
+         "sub": "편집 전용",
+         "value": 14.9
+        }
+       ],
+       "provenance": "verbatim: Table 8(p. 19)"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 8** 비공개 모델은 답한 문항만으로 계산"
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "GEdit": "verbatim: Table 7",
+    "IntelligentBench": "verbatim: Table 8, 캡션의 응답 수"
+   },
+   "notes": [
+    "편집 결과입니다. 일반 편집인 GEdit에서 BAGEL은 지시 충실도는 Step1X-Edit보다 높지만 종합 점수는 영어 0.18, 중국어 0.36 낮습니다. GPT-4o가 가장 높습니다.",
+    "IntelligentBench에서는 순위가 바뀌어 BAGEL이 44.9로 Step1X-Edit보다 30점 높습니다. 위의 두 비공개 모델은 일부 문항에 답하지 않아, 답한 문항만으로 계산한 점수입니다. GPT-4o는 350문항 중 318문항에 답했습니다.",
+    "그리고 GPT-4o는 이 벤치마크의 채점자이기도 합니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "thinking",
+   "section": "results",
+   "title": "Thinking을 넣은 생성과 편집",
+   "message": "이미지 전에 계획을 텍스트로 쓰게 하면 전체 점수는 오르지만, 논리 하위 점수는 그대로이거나 내려간다.",
+   "cite": [
+    "Sec. 7.4",
+    "Table 6",
+    "Table 8",
+    "Table 9",
+    "Table 10",
+    "Fig. 13"
+   ],
+   "time": 65,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      6,
+      14
+     ],
+     "left": [
+      {
+       "type": "deltas",
+       "items": [
+        {
+         "value": "+10.4",
+         "label": "IntelligentBench",
+         "small": "44.9 → 55.3"
+        },
+        {
+         "value": "+0.18",
+         "label": "WISE",
+         "small": "0.52 → 0.70"
+        }
+       ],
+       "provenance": "derived: Table 8(55.3 − 44.9), Table 6(0.70 − 0.52)"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 8·6** thinking 끔 → 켬"
+      }
+     ],
+     "right": [
+      {
+       "type": "table",
+       "columns": [
+        {
+         "label": "thinking 끔 → 켬"
+        },
+        {
+         "label": "Overall"
+        },
+        {
+         "label": "논리"
+        }
+       ],
+       "groups": [
+        {
+         "rows": [
+          {
+           "cells": [
+            "RISEBench",
+            "6.1 → 11.9",
+            "1.2 → 1.2"
+           ]
+          },
+          {
+           "cells": [
+            "KRIS-Bench",
+            "56.21 → 60.18",
+            "52.54 → 48.12"
+           ],
+           "focus": true
+          }
+         ]
+        }
+       ],
+       "provenance": "verbatim: Table 9(p. 31), Table 10(p. 34)"
+      },
+      {
+       "type": "caption",
+       "text": "**Table 9·10** RISE는 GPT-4.1, KRIS는 GPT-4o 채점. 논리 = Logical, LP"
+      }
+     ]
+    },
+    {
+     "type": "figure",
+     "src": "assets/fig/fig13_cabinet.png",
+     "alt": "Fig. 13(b) 서랍장 예. 왼쪽 입력은 서랍 세 개가 닫힌 은색 서랍장. 가운데 기본 출력은 서랍 대신 문 두 개가 열린 수납장. 오른쪽 thinking 출력은 같은 서랍장에서 서랍 두 개가 열려 안이 보인다.",
+     "caption": "**Fig. 13(b)** “Could you show me the cabinet with its drawers open so I can see inside?” 입력, 기본 출력, thinking 출력",
+     "height": 430
+    }
+   ],
+   "provenance": {
+    "수치": "verbatim: Table 6, 8, 9, 10",
+    "그림": "verbatim: Fig. 13(b)(p. 22); 서술은 그림 판독"
+   },
+   "notes": [
+    "BAGEL은 이미지를 만들기 전에 생각을 텍스트로 먼저 쓰는 모드가 있습니다. 앞에서 본 reasoning 데이터로 배운 것입니다.",
+    "이 모드를 켜면 IntelligentBench가 44.9에서 55.3으로, 세계 지식이 필요한 생성을 보는 WISE가 0.52에서 0.70으로 오릅니다. WISE에서 끈 상태는 MetaQuery-XL의 0.55보다 낮고, 켠 상태는 높습니다.",
+    "다만 다른 두 편집 벤치마크에서 전체 점수는 오르지만, 논리 하위 점수는 RISEBench에서 그대로, KRIS-Bench에서는 4.42점 내려갑니다.",
+    "오른쪽 예에서 기본 출력은 서랍 대신 문이 열린 수납장을 그리고, thinking 출력은 같은 서랍장의 서랍을 열어 안을 보여 줍니다."
+   ]
+  },
+  {
+   "id": "world",
+   "section": "results",
+   "title": "World modeling 예",
+   "message": "비디오와 navigation 데이터 비중을 높여 따로 fine-tuning한 BAGEL은 이동·회전 지시를 따라 이어지는 장면을 만든다.",
+   "cite": [
+    "Sec. 7.5",
+    "Fig. 14"
+   ],
+   "time": 30,
+   "body": [
+    {
+     "type": "figure",
+     "src": "assets/fig/fig14_nav.png",
+     "height": 200,
+     "alt": "Fig. 14 navigation 행. 아치 너머 에펠탑 장면에 'Move forward'를 주면 아치를 지나 탑에 다가가고, 'Look left'를 주면 시점이 왼쪽으로 돈다.",
+     "caption": "**Fig. 14** World navigation: Move forward → Look left"
+    },
+    {
+     "type": "figure",
+     "src": "assets/fig/fig14_rot.png",
+     "height": 330,
+     "alt": "Fig. 14 rotation 행. 상자 안 조각상 사진을 카메라 좌우 회전 지시에 따라 여러 각도에서 본 이미지 여섯 장.",
+     "caption": "**Fig. 14** Rotation: 카메라를 좌우로 $x$도 회전"
+    }
+   ],
+   "provenance": {
+    "조건": "verbatim: Sec. 7.5(p. 23)",
+    "그림": "verbatim: Fig. 14(p. 24)"
+   },
+   "notes": [
+    "world modeling 예는 비디오와 navigation 데이터 비중을 높여 따로 fine-tuning한 BAGEL에서 나왔습니다. 저자들은 navigation 데이터의 카메라 궤적을 ParticleSfM으로 추정해 붙였습니다.",
+    "위는 앞으로 가라, 왼쪽을 보라는 지시를 따라가는 장면이고, 아래는 카메라를 좌우로 돌린 시점입니다. 정량 평가는 없습니다."
+   ],
+   "valign": "center"
+  },
+  {
+   "id": "failures",
+   "section": "closing",
+   "title": "생성과 편집의 실패 사례",
+   "message": "논문이 든 실패 사례에서 BAGEL과 Gemini 2.0 등 비교 모델은 특정 IP, 많은 글자, 반사실 장면, 물체 교환을 정확히 따르지 못하고, 저자들은 GPT-4o가 가장 일관되게 성공했다고 쓴다.",
+   "cite": [
+    "Fig. 17",
+    "Sec. 7.6",
+    "Sec. 7.3"
+   ],
+   "time": 60,
+   "body": [
+    {
+     "type": "split",
+     "cols": [
+      10,
+      10
+     ],
+     "left": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig17_t2i.png",
+       "alt": "Fig. 17 위쪽. 열은 BAGEL, Doubao, Gemini 2.0, GPT-4o. 행은 아인슈타인 쇼핑 사진, 원피스의 루피, 물웅덩이에 늑대가 비친 개, 요일 단어가 적힌 머그컵 일곱 개.",
+       "caption": "**Fig. 17** 텍스트 → 이미지. 열: BAGEL, Doubao, Gemini 2.0, GPT-4o"
+      }
+     ],
+     "right": [
+      {
+       "type": "figure",
+       "src": "assets/fig/fig17_edit.png",
+       "alt": "Fig. 17 아래쪽. 열은 입력, BAGEL, Doubao, Gemini 2.0, GPT-4o. 독수리 등에 갈매기를 올리는 편집과, 파란 병과 빨간 병의 위치를 바꾸는 편집. 병 교환은 GPT-4o만 위치를 바꾼다.",
+       "caption": "**Fig. 17** 편집. 갈매기 추가, 파란 병과 빨간 병 교환"
+      },
+      {
+       "type": "bullets",
+       "size": "sm",
+       "items": [
+        "특정 IP, 많은 글자, 반사실 장면, 물체 교환이 어렵다(Sec. 7.6, Fig. 17)",
+        "저자: GPT-4o가 가장 일관되게 성공. 다만 Sec. 7.3에서는 GPT-4o가 요청 밖의 부분도 바꾼다고 지적"
+       ]
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "그림": "verbatim: Fig. 17(p. 33)",
+    "서술": "verbatim: Sec. 7.6(p. 23), Sec. 7.3(p. 19)",
+    "병 교환 판독": "그림 판독"
+   },
+   "notes": [
+    "한계입니다. 저자들이 실패 사례로 든 그림입니다. 원피스의 루피 같은 특정 IP, 머그컵마다 다른 단어를 쓰는 많은 글자, 개의 반사가 늑대인 반사실 장면이 어렵습니다.",
+    "편집에서는 파란 병과 빨간 병의 위치를 바꾸라는 요청이 대표적입니다. 이 행에서는 GPT-4o만 위치를 바꿉니다.",
+    "저자들은 GPT-4o가 가장 일관되게 성공한다고 쓰고, 개선 방향으로 글자가 든 이미지 데이터, 모델 크기, RLHF를 듭니다. 한편 편집 비교에서는 GPT-4o가 요청하지 않은 부분까지 바꾸는 경향이 있다고 지적합니다."
+   ]
+  },
+  {
+   "id": "summary",
+   "layout": "statement",
+   "section": "closing",
+   "title": "정리",
+   "message": "BAGEL의 지능형 편집은 가장 늦게 오른다. ViT 토큰 없이는 덜 오르고 thinking을 켜면 더 높다.",
+   "cite": [
+    "Sec. 2",
+    "Sec. 6",
+    "Sec. 7.4"
+   ],
+   "time": 45,
+   "body": [
+    {
+     "type": "lead",
+     "text": "한 시퀀스를 두 expert와 공유 attention으로 처리해 이해·생성을 사전학습했다."
+    },
+    {
+     "type": "bullets",
+     "numbered": true,
+     "items": [
+      "85%까지 학습 토큰: 이해 0.18T, 생성(+rewriter) 0.68T, 일반 편집 2.64T, 지능형 편집 3.61T",
+      "지능형 편집 점수는 3T 뒤 오른다. ViT 토큰 없이는 덜 오른다",
+      "최종 모델에서 thinking을 켜면 IntelligentBench 44.9 → 55.3"
+     ]
+    }
+   ],
+   "provenance": {
+    "정리": "verbatim: Sec. 2, Sec. 6, Fig. 7, Table 8"
+   },
+   "notes": [
+    "정리하겠습니다. BAGEL은 한 시퀀스에서 두 expert와 공유 attention으로 이해와 생성을 함께 사전학습한 모델입니다.",
+    "Fig. 7에서 이해, 생성(rewriter 사용), 일반 편집, 지능형 편집 순으로 최고 점수의 85%에 닿습니다. 지능형 편집은 3조 토큰 뒤에야 오르고 ViT 토큰이 없으면 덜 오릅니다. Table 8에서는 최종 모델에 thinking을 켜면 점수가 오릅니다."
+   ]
+  },
+  {
+   "id": "discussion",
+   "layout": "statement",
+   "section": "closing",
+   "title": "토론",
+   "message": "지능형 편집 점수가 늦게 오른 원인을 학습량, 학습 설정, 채점 방식으로 나눠 토론한다.",
+   "cite": [
+    "Table 3",
+    "Fig. 7",
+    "Sec. 6",
+    "Table 8",
+    "Sec. 2.1",
+    "Sec. 2.4"
+   ],
+   "time": 135,
+   "body": [
+    {
+     "type": "cards",
+     "columns": 2,
+     "numbered": true,
+     "items": [
+      {
+       "title": "학습량인가, CT인가",
+       "text": "3T 부근에서 해상도·interleaved 비중·문맥·timestep shift가 함께 바뀐다. 경계도 Table 3은 2.5T, Fig. 7은 약 3T. 설정을 고정하고 토큰만 늘린 비교는 없다"
+      },
+      {
+       "title": "채점자와 재현",
+       "text": "GPT-4o가 IntelligentBench의 채점자이자 비교 모델(318/350 응답). 벤치마크는 아직 공개되지 않았다(EVAL.md “TBD”)"
+      },
+      {
+       "title": "무엇을 emerging이라 부르나",
+       "text": "Wei et al.은 모델 크기 축, 이 논문은 한 run의 학습 토큰 축. Schaeffer et al.은 지표가 급변처럼 보이게 만들 수 있다고 반론했고, 저자도 p. 14에서 비슷한 가능성을 언급"
+      },
+      {
+       "title": "비용",
+       "text": "활성 7B, 전체 14B. interleaved 생성 학습에서 이미지마다 토큰 세 벌. 저자도 Integrated Transformer의 학습 계산이 크다고 쓴다",
+       "note": true
+      }
+     ]
+    }
+   ],
+   "provenance": {
+    "1": "verbatim: Table 3, Fig. 7, Sec. 6; GenEval Original은 곡선 읽기",
+    "2": "verbatim: Table 8, Sec. 5; external: BAGEL EVAL.md(GitHub) IntelligentBench TBD",
+    "3": "external: Wei et al. arXiv 2206.07682 초록, Schaeffer et al. arXiv 2304.15004 초록; verbatim: p. 14",
+    "4": "verbatim: Sec. 1, 2.1, 2.3, 2.4 + interpretation"
+   },
+   "notes": [
+    "첫째, 지능형 편집 점수는 학습량 때문에 올랐을까요, CT 설정 때문에 올랐을까요? 3조 토큰 부근에 해상도, interleaved data 비중, 문맥 길이, timestep shift가 함께 바뀌고 rewriter를 끈 GenEval도 오릅니다. CT 시작도 표에선 2.5조, 그림에선 약 3조입니다. 둘을 구분하려면 설정을 고정하고 학습 토큰만 늘려 봐야 합니다.",
+    "둘째, 채점입니다. GPT-4o는 IntelligentBench를 채점하면서 비교 대상이기도 하고, 350문항 중 318문항만 답했습니다. 공식 저장소의 평가 안내에는 IntelligentBench가 아직 TBD로 남아 있어 다시 돌려 볼 수 없습니다.",
+    "셋째, emerging이라는 말입니다. Wei 등은 모델 크기를 키울 때 갑자기 생기는 능력을 emergent라고 불렀는데, 이 논문은 한 모델의 학습 토큰을 축으로 씁니다. 지표 선택이 급변처럼 보이게 만든다는 Schaeffer 등의 반론이 있습니다. 저자들도 Schaeffer 등을 인용하지는 않지만 14쪽에서 비슷한 가능성을 언급하고, 정성 결과로 보완합니다.",
+    "넷째는 제 해석입니다. 토큰마다 쓰는 파라미터는 7B지만 전체 파라미터는 14B이고, interleaved 생성 학습에서는 이미지마다 토큰이 세 벌 들어갑니다. 긴 문맥에서 얻는 이득이 이 비용에 비해 얼마나 되는지는 논문이 재지 않았습니다."
+   ]
+  },
+  {
+   "id": "ending",
+   "layout": "ending",
+   "title": "감사합니다",
+   "subtitle": "Q&A",
+   "links": [
+    "BAGEL · arXiv:2505.14683",
+    "코드 · github.com/ByteDance-Seed/Bagel (Apache 2.0)",
+    "프로젝트 · bagel-ai.org"
+   ],
+   "cite": [
+    "p. 1"
+   ],
+   "time": 10,
+   "provenance": {
+    "링크": "verbatim: p. 1; external: 저장소 LICENSE"
+   },
+   "notes": [
+    "들어 주셔서 감사합니다. 지능형 편집의 늦은 상승을 어떻게 해석할지 의견을 듣고 싶습니다."
+   ]
+  }
+ ]
+}
