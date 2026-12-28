@@ -41,7 +41,7 @@ animation beat — in Chromium over `file://` with every non-file request blocke
 | `collide` | two visible text lines (from different blocks), or text and an image, overlap anywhere — catches what `spill` cannot see inside one column (in the full run: a figure caption run over by the toggle caption because a flex item shrank) |
 | `small` | any rendered text below 24 stage px |
 | `clipped` | text cut by an `overflow:hidden` ancestor, or a diagram label that runs past its `<foreignObject>` box (REPA run: `y* patch toke`) |
-| `contrast` | HTML text below 4.5:1 against its rendered background |
+| `contrast` | HTML text or math below 4.5:1 against its rendered background; math in a diagram label far from the label's own colour |
 | `titleWrap` | a slide title on more than one line |
 | faces | a glyph drawn in a fallback font (only Geomini / Gmarket Sans pass) |
 | console, external, failed | a script error, a network request, a missing file |

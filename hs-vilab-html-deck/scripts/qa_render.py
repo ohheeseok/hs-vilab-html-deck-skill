@@ -17,7 +17,8 @@ For each slide and each toggle state:
   * title wrap: a slide title taller than one line;
   * glyph faces: CDP CSS.getPlatformFontsForNode on every text-bearing element —
     Hangul must come from GmarketSans, Latin from Geomini;
-  * text contrast: HTML text against its nearest opaque background, under 4.5:1;
+  * text contrast: HTML text and math against their nearest opaque background, under 4.5:1; math in a
+    diagram label against the label's own colour (near-black math in a white label);
   * console errors, failed or external requests.
 Then, with motion on, a clicker burst (6 x PageDown 60ms apart) must land on one finished
 slide: no half-faded slide and no slide left in a transition class.
@@ -124,6 +125,17 @@ MEASURE = r"""
       }
       if (px < 23.5) out.small.push({el: path(el), px: Math.round(px * 10) / 10, text: el.textContent.trim().slice(0, 40)});
     }
+  }
+  // math is an SVG with no text node, so the loop above never sees it. In HTML it is held to its
+  // background; in a diagram, whose boxes are SVG shapes, to the label around it: near-black math in
+  // a white label means a dark box (Integral deck: z on blue; d1, FK: math in the selected toggle)
+  for (const el of slide.querySelectorAll('.im, .dm')) {
+    if (!visible(el)) continue;
+    const fg = lum(rgb(getComputedStyle(el).color)), inSvg = el.parentElement.closest('svg');
+    const ref = lum(inSvg ? rgb(getComputedStyle(el.parentElement).color) : bgOf(el));
+    const cr = (Math.max(fg, ref) + .05) / (Math.min(fg, ref) + .05);
+    if (inSvg ? cr > 8 : cr < 4.5)
+      out.contrast.push({el: path(el), math: inSvg ? 'not the label colour' : 'low contrast', ratio: Math.round(cr * 100) / 100});
   }
   // text in a diagram's foreignObject is clipped by the object's box, not by CSS overflow
   for (const fo of slide.querySelectorAll('foreignObject')) {

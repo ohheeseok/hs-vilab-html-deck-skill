@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.2 — 2026-12-28
+
+**Math on a dark spot of a light slide takes the text's colour.** Since 0.9.1 every inline formula on
+a light slide was near-black, including those inside white labels: *z* and *z_t* on the blue boxes of
+vlm-repgen 5, and the formula in the selected toggle of d1 12 and fk-steering 19 (2.15:1 on navy).
+The selected toggle and any diagram label that sets its own `color:` now pass it on to their math.
+
+`qa_render.py`'s contrast check read text nodes only, and math is an SVG without one, so it never saw
+these. It now holds math in HTML to 4.5:1 against its background, and math in a diagram label to the
+label's own colour; on the old styles it reports all three slides. The eight decks were rebuilt and
+pass QA at 1920x1080 and 1024x768.
+
 ## 0.10.1 — 2026-12-28
 
 **The diagram labels 0.10.0's size check caught are fixed.** Eleven slides in the seven earlier decks

@@ -694,6 +694,9 @@ sup{vertical-align:.4em}
 .equation{color:var(--color-math);font-size:var(--t-40);line-height:1}
 .slide-body .im,.slide-body .dm{color:var(--color-math)}
 .slide[data-theme="dark"] .equation,.slide[data-theme="dark"] .slide-body .im,.slide[data-theme="dark"] .slide-body .dm{color:inherit}
+/* the same on a dark spot of a light slide: the selected toggle, a diagram label with its own colour
+   (white on a filled box). Near-black math vanished there */
+.slide-body .seg button[aria-pressed="true"] .im,.slide-body .fo[style*="color:"] .im{color:inherit}
 .equation svg{display:block}
 .symbols{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:24px;row-gap:10px;font-size:var(--t-caption);line-height:1.45}
 .symbols dt{color:var(--color-text-heading);font-weight:var(--weight-bold);white-space:nowrap}

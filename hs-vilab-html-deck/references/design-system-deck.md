@@ -15,7 +15,8 @@ not to work around.
   weights disappear on a projector.
 - Latin in Geomini, Hangul in Gmarket Sans; QA checks the face Chromium actually drew for every
   glyph. Math is TeX in Computer Modern — the face the papers print — rendered to SVG at build time, in
-  near-black `--color-math` on light slides.
+  near-black `--color-math` on light slides. On a dark spot (a dark slide, the selected toggle, a
+  diagram label with its own `color:`) it takes the text's colour.
 
 ## Colour and surfaces
 
