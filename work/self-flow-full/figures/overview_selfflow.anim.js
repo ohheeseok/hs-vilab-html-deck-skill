@@ -25,7 +25,7 @@ DeckAnim.define("overview-selfflow", function (svg, lib) {
   var RL = el.run.getTotalLength();
   el.run.setAttribute("stroke-dasharray", RL.toFixed(1) + " " + RL.toFixed(1));
 
-  var B = 554, RUN = 262, TOP = 196;                       /* stem: layer l's dot up to the REPA target */
+  var B = 554, RUN = 248, TOP = 196;                       /* stem: layer l's dot up to the REPA target */
   var SUNK = lib.css("--color-surface-sunken"), CTRL = lib.css("--color-border-control");
   var BRAND = lib.css("--color-surface-brand"), INK = lib.css("--color-text");
   var MUTED = lib.css("--color-text-muted"), BLUE = lib.css("--color-accent");
@@ -49,7 +49,7 @@ DeckAnim.define("overview-selfflow", function (svg, lib) {
     op(el.sn0, 1 - R(t, SWAP + 0.3, 0.15));
     op(el.sn1, R(t, SWAP + 0.45, 0.2));
     var s = R(t, SWAP + 0.35, 0.2);                         /* the stem lets go of the REPA target, turns blue */
-    el.stem.setAttribute("d", "M" + B + " 355V" + L(TOP, RUN, s).toFixed(1));
+    el.stem.setAttribute("d", "M" + B + " 335V" + L(TOP, RUN, s).toFixed(1));
     el.stem.setAttribute("stroke", lib.mix(MUTED, BLUE, s));
     lib.set(el.sfront, {fill: lib.mix(SUNK, BRAND, s), stroke: lib.mix(CTRL, BLUE, s)});
     el.sdot.setAttribute("fill", lib.mix(MUTED, BLUE, s));

@@ -23,7 +23,7 @@ def fo(x, y, w, text, cls="fo", h=40):
             f'<div xmlns="http://www.w3.org/1999/xhtml" class="{cls}">{text}</div></foreignObject>')
 
 
-o = ['<svg class="diagram" viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg" role="img" '
+o = ['<svg class="diagram" viewBox="44 50 688 486" xmlns="http://www.w3.org/2000/svg" role="img" '
      'aria-labelledby="sg-title sg-desc">',
      '<title id="sg-title">노이즈 크기 σ_t = a√(t/(1−t)), a = 0.7</title>',
      '<desc id="sg-desc">가로축 t(0은 이미지, 1은 노이즈), 세로축 σ_t. t = 0에서 0이고, t = 0.5에서 0.7, t = 0.9에서 2.1, '

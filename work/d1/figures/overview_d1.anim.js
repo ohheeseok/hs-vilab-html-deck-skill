@@ -21,7 +21,7 @@ DeckAnim.define("overview-d1", function (svg, lib) {
   var pm1 = lib.node("pm1"), pm2 = lib.node("pm2"), it1 = lib.node("it1"), it2 = lib.node("it2");
   var fbox = lib.node("fbox"), labLp = lib.node("lab-lp");
   var bars1 = lib.node("bars1"), bars2 = lib.node("bars2");
-  var BASE = 548;
+  var BASE = 532;
 
   var GEN = 1.5, MASK = 2.6, ONE = 3.6, END = 4.8;       /* beat k plays from beats[k-1] to beats[k] */
 

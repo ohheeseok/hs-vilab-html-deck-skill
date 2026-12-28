@@ -16,7 +16,7 @@ CX = 660                      # completion x
 NP, NC = 8, 16
 YA, YB = 112, 292             # row tops
 FBOX_Y = 362                  # f_theta box
-BASE = 548                    # bars baseline
+BASE = 532                    # bars baseline
 PM1 = [2, 5]                  # masked prompt tokens, update 1 (p_mask = 0.15 -> ~1.2 of 8)
 PM2 = [0, 6]                  # update 2
 H1 = [62, 88, 40, 75, 96, 54, 70, 30, 84, 66, 92, 48, 58, 80, 36, 72]
@@ -49,7 +49,7 @@ def px(i):
 
 
 o = []
-o.append('<svg class="diagram" viewBox="0 50 1480 510" xmlns="http://www.w3.org/2000/svg" role="img" '
+o.append('<svg class="diagram" viewBox="0 58 1480 478" xmlns="http://www.w3.org/2000/svg" role="img" '
          'aria-labelledby="od1-title od1-desc">')
 o.append('<title id="od1-title">응답 생성과 one-step 채점 (Fig. 2를 바탕으로 다시 그림)</title>')
 o.append('<desc id="od1-desc">위 줄: 프롬프트 q 뒤에 전부 마스크인 completion을 두고, 반복 unmasking으로 '

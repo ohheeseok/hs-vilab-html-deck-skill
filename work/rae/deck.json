@@ -1203,8 +1203,8 @@
           "type": "stepper",
           "svg": "figures/rae_ladder.svg",
           "cols": [
-            3,
-            2
+            5,
+            3
           ],
           "signature": true,
           "print": "expand",

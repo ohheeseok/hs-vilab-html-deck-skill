@@ -690,8 +690,8 @@
      "type": "stepper",
      "svg": "figures/alg1_stepper.svg",
      "cols": [
-      3,
-      2
+      5,
+      3
      ],
      "print": "expand",
      "reveals": "외부 반복마다 응답을 생성한다. 내부 업데이트 동안 프롬프트와 응답 등을 고정하고 마스크만 바꾼다.",

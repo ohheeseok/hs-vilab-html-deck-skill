@@ -469,8 +469,8 @@
           "type": "stepper",
           "svg": "figures/repa_stepper.svg",
           "cols": [
-            3,
-            2
+            5,
+            3
           ],
           "signature": true,
           "print": "expand",

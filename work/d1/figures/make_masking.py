@@ -11,10 +11,10 @@ WORDS = ["답", "은", "8", "줄", "의", "별", "이", "다"]
 ROWS = [("$x_0$", [False] * 8, "$t=0$"),
         ("$x_t$", [False, True, False, True, True, False, True, False], "$t=0.5$"),
         ("$x_1$", [True] * 8, "$t=1$")]
-CW, CH, STEP = 70, 56, 82
-X0, Y0, DY = 120, 40, 150
+CW, CH, STEP = 56, 56, 64          # 720 wide = the split column, so 24 px labels stay 24 px
+X0, Y0, DY = 60, 40, 150
 
-o = ['<svg class="diagram" viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="img" '
+o = ['<svg class="diagram" viewBox="0 30 720 376" xmlns="http://www.w3.org/2000/svg" role="img" '
      'aria-labelledby="mk-title mk-desc">',
      '<title id="mk-title">masked dLLM의 forward 마스킹과 reverse unmasking (설명용)</title>',
      '<desc id="mk-desc">위에서 아래로: 원본 x_0, t = 0.5에서 절반쯤 가려진 x_t, t = 1에서 전부 가려진 x_1. '
@@ -24,7 +24,7 @@ o = ['<svg class="diagram" viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/s
      'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>']
 for r, (lab, mask, tl) in enumerate(ROWS):
     y = Y0 + r * DY
-    o.append(f'<foreignObject x="0" y="{y + 8}" width="100" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
+    o.append(f'<foreignObject x="0" y="{y + 8}" width="56" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
              f'class="fo fo-h">{lab}</div></foreignObject>')
     for i, m in enumerate(mask):
         x = X0 + i * STEP
@@ -35,18 +35,18 @@ for r, (lab, mask, tl) in enumerate(ROWS):
                      f'stroke="var(--color-accent)" stroke-width="2"/>')
             o.append(f'<foreignObject x="{x}" y="{y + 8}" width="{CW}" height="40"><div '
                      f'xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">{WORDS[i]}</div></foreignObject>')
-    o.append(f'<foreignObject x="{X0 + 8 * STEP}" y="{y + 8}" width="140" height="40"><div '
+    o.append(f'<foreignObject x="{X0 + 8 * STEP + 4}" y="{y + 8}" width="140" height="40"><div '
              f'xmlns="http://www.w3.org/1999/xhtml" class="fo fo-muted">{tl}</div></foreignObject>')
 # arrows between rows: forward (down, left) and reverse (up, right)
 for r in range(2):
     ya, yb = Y0 + r * DY + CH + 10, Y0 + (r + 1) * DY - 10
-    o.append(f'<path d="M210 {ya}V{yb}" stroke="var(--color-border-control)" stroke-width="3" fill="none" '
+    o.append(f'<path d="M{X0 + STEP + CW // 2} {ya}V{yb}" stroke="var(--color-border-control)" stroke-width="3" fill="none" '
              f'marker-end="url(#mk-a)"/>')
-    o.append(f'<path d="M640 {yb}V{ya}" stroke="var(--color-accent)" stroke-width="3" fill="none" '
+    o.append(f'<path d="M{X0 + 6 * STEP + CW // 2} {yb}V{ya}" stroke="var(--color-accent)" stroke-width="3" fill="none" '
              f'marker-end="url(#mk-a)"/>')
-o.append(f'<foreignObject x="226" y="{Y0 + CH + 26}" width="330" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
+o.append(f'<foreignObject x="{X0 + STEP + CW // 2 + 16}" y="{Y0 + CH + 26}" width="290" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
          f'class="fo fo-muted">forward: 확률 $t$로 가림</div></foreignObject>')
-o.append(f'<foreignObject x="656" y="{Y0 + CH + 26}" width="260" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
+o.append(f'<foreignObject x="{X0 + 6 * STEP + CW // 2 + 14}" y="{Y0 + CH + 26}" width="246" height="40"><div xmlns="http://www.w3.org/1999/xhtml" '
          f'class="fo">reverse: $f_\\theta$가 채움</div></foreignObject>')
 o.append('</svg>')
 (W / "figures/masking.svg").write_text("\n".join(o), encoding="utf-8")

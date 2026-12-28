@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.10.1 — 2026-12-28
+
+**The diagram labels 0.10.0's size check caught are fixed.** Eleven slides in the seven earlier decks
+drew their diagrams at 0.78–0.97 of their size, so 24 px labels came out at 18.8–23.4 px. The fonts
+were left alone; each diagram now fits its place at full size or a little over:
+
+- **Shorter drawings for the slides whose height is the limit** (overview animations): d1 8,
+  fk-steering 5, self-flow-full 5 lose blank margin and slack between rows; in vlm-repgen 5 the VLM
+  and generation rows move up beside the encoder.
+- **Narrower drawings for split columns:** d1 4 and fk-steering 10 are redrawn to the column's width;
+  fk-steering 9 and flow-grpo 11 crop their side margins (fk-steering 9's "증가량 0.6" now sits inside
+  the plot).
+- **A wider figure column** (`cols` 5:3 instead of 3:2) for the steppers of d1 11, rae 14 and repa 7.
+
+No numbers, claims or script lines changed. All eight decks pass QA at 1920x1080 and 1024x768.
+
 ## 0.10.0 — 2026-12-27
 
 **An eighth paper: BAGEL** ("Emerging Properties in Unified Multimodal Pretraining", arXiv
