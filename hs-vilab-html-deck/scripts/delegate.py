@@ -25,6 +25,7 @@ folder at all (the Korean edit came back "access denied", the revision could not
 codex now reads a copy of <dir> staged on the local temp disk; the copy is removed afterwards.
 
 Models: HSDECK_CODEX_MODEL (default gpt-6.2-sol), HSDECK_AGY_MODEL (default gemini-4-neon-high).
+Reasoning effort: HSDECK_CODEX_EFFORT, HSDECK_AGY_EFFORT (both default high).
 """
 from __future__ import annotations
 
@@ -40,6 +41,8 @@ ORDER = {"text": ["codex", "agy"], "review": ["agy", "codex"], "research": ["agy
          "vision": ["agy", "codex"]}
 CODEX_MODEL = os.environ.get("HSDECK_CODEX_MODEL", "gpt-6.2-sol")
 AGY_MODEL = os.environ.get("HSDECK_AGY_MODEL", "gemini-4-neon-high")
+CODEX_EFFORT = os.environ.get("HSDECK_CODEX_EFFORT", "high")
+AGY_EFFORT = os.environ.get("HSDECK_AGY_EFFORT", "high")
 INLINE_MAX = 20000
 RULE = ("\n\n(규칙: 아래 폴더 밖의 파일·커넥터·웹을 쓰지 마라. 파일을 만들거나 고치지 말고 결과만 출력하라. "
         "읽을 폴더: {dir})")
@@ -60,7 +63,7 @@ def pick(role: str) -> str | None:
 
 def run_codex(prompt: str, folder: Path | None, out: Path, timeout: int) -> int:
     cmd = [find("codex"), "exec", "--skip-git-repo-check", "-s", "read-only", "-m", CODEX_MODEL,
-           "-c", "model_reasoning_effort=high", "-o", str(out)]
+           "-c", f"model_reasoning_effort={CODEX_EFFORT}", "-o", str(out)]
     if folder:
         cmd += ["--cd", str(folder)]
     cmd += ["-"]
@@ -75,7 +78,7 @@ def run_agy(prompt: str, folder: Path | None, out: Path, timeout: int) -> int:
     if folder and len(prompt) > INLINE_MAX:
         (folder / "_prompt.md").write_text(prompt, encoding="utf-8")
         prompt = f"이 폴더의 `_prompt.md`를 읽고 그 지시를 수행하라. 폴더: {folder}"
-    cmd = [find("agy"), "--model", AGY_MODEL, "--effort", "high", f"--print-timeout={timeout}s"]
+    cmd = [find("agy"), "--model", AGY_MODEL, "--effort", AGY_EFFORT, f"--print-timeout={timeout}s"]
     if folder:
         cmd += ["--add-dir", str(folder)]
     cmd += [f"--print={prompt}"]

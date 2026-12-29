@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.10.3 — 2026-12-29
+
+**A ninth paper: MeanFlow** ("Mean Flows for One-step Generative Modeling", arXiv 2505.13447v1;
+`work/meanflow`, 22 slides, 1225 s). The thread is the identity: instantaneous against average
+velocity (the overview animation on slide 5), the MeanFlow Identity derived line by line, its time
+derivative as a JVP, the regression target with stop-gradient, and Algorithms 1–2 as a stepper; then
+the ablations, CFG inside the velocity field, ImageNet and CIFAR-10. codex drafted, revised and did
+the Korean edit; agy critiqued, verified twice, researched and reviewed the captures twice; Claude
+conducted. The deck passes QA at 1920x1080 and 1024x768.
+
+**`delegate.py` takes the reasoning effort from the environment.** `HSDECK_CODEX_EFFORT` and
+`HSDECK_AGY_EFFORT` (both default `high`, as before) join the two model variables; the effort was
+fixed in the code, so a run could not ask for `medium`.
+
+Left for the engine, found by the visual review: the short connector of the vertical `process`, the
+weak contrast of the current step number, and the colour of math in chart titles.
+
 ## 0.10.2 — 2026-12-28
 
 **Math on a dark spot of a light slide takes the text's colour.** Since 0.9.1 every inline formula on

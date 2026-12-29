@@ -91,7 +91,9 @@ python $S/scripts/delegate.py which
 
 Python 3.10+, PyMuPDF, Pillow, Playwright + Chromium, LaTeX + dvisvgm (math in Computer Modern; one render
 path, no fallback), bundled fonts; codex and agy are optional — a missing one means that role
-falls back (`delegate.py` says so) and the delivery names it.
+falls back (`delegate.py` says so) and the delivery names it. When the user names a model or an
+effort, set `HSDECK_CODEX_MODEL` / `HSDECK_AGY_MODEL` and `HSDECK_CODEX_EFFORT` / `HSDECK_AGY_EFFORT`
+(effort defaults to `high`).
 
 ## [1] Narrative — a team, one output
 

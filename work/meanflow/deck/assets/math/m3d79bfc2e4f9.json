@@ -1,0 +1,1 @@
+{"tex": "\\mathcal{L}(\\theta)=\\mathbb{E}\\,\\big\\|u_\\theta(z_t,r,t)-\\mathrm{sg}(u_{\\mathrm{tgt}})\\big\\|_2^2", "w": 14.538684, "h": 1.053897, "d": 0.400005}

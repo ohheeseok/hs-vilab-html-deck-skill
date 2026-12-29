@@ -1,0 +1,1783 @@
+{
+  "meta": {
+    "slug": "meanflow",
+    "title": "Mean Flows for One-step Generative Modeling",
+    "lang": "ko",
+    "titleLang": "ko",
+    "occasion": "연구실 논문 세미나, 발표 후 토론",
+    "target_minutes": 20,
+    "target_slides": 22,
+    "statementTheme": "dark",
+    "paper": {
+      "title": "Mean Flows for One-step Generative Modeling",
+      "authors": "Zhengyang Geng*, Mingyang Deng, Xingjian Bai, J. Zico Kolter, Kaiming He",
+      "authorNote": "* 일부는 MIT 방문 중 수행",
+      "affiliations": "CMU, MIT",
+      "venue": "NeurIPS 2025 · arXiv 2505.13447v1",
+      "url": "https://arxiv.org/abs/2505.13447"
+    },
+    "presenter": {
+      "name": "오희석",
+      "affiliation": [
+        "한성대학교",
+        "Visual Intelligence Lab"
+      ]
+    },
+    "event": "VILAB 논문 세미나",
+    "team": {
+      "author": "codex (gpt-6.3-astra, medium)",
+      "critic": "agy (gemini-4-neon-high)",
+      "verifier": "agy (gemini-4-neon-high)",
+      "researcher": "agy (gemini-4-neon-high), 결과는 Claude가 원문(arXiv, NeurIPS PDF, GitHub README, JAX 문서)에서 확인",
+      "conductor": "Claude"
+    },
+    "sections": [
+      {
+        "id": "summary",
+        "label": "요약"
+      },
+      {
+        "id": "background",
+        "label": "배경"
+      },
+      {
+        "id": "method",
+        "label": "평균 속도 학습"
+      },
+      {
+        "id": "analysis",
+        "label": "Ablation"
+      },
+      {
+        "id": "guidance",
+        "label": "CFG"
+      },
+      {
+        "id": "results",
+        "label": "결과"
+      },
+      {
+        "id": "closing",
+        "label": "정리와 토론"
+      }
+    ],
+    "figures": [
+      {
+        "ref": "Fig. 1",
+        "use": 1
+      },
+      {
+        "ref": "Fig. 2",
+        "use": 4
+      },
+      {
+        "ref": "Fig. 3",
+        "use": 7
+      },
+      {
+        "ref": "Fig. 4",
+        "use": 17
+      },
+      {
+        "ref": "Fig. 5",
+        "use": 19
+      },
+      {
+        "ref": "Table 1a",
+        "use": 12
+      },
+      {
+        "ref": "Table 1b",
+        "use": 13
+      },
+      {
+        "ref": "Table 1c",
+        "use": 14
+      },
+      {
+        "ref": "Table 1d",
+        "use": 14
+      },
+      {
+        "ref": "Table 1e",
+        "use": 14
+      },
+      {
+        "ref": "Table 1f",
+        "use": 16
+      },
+      {
+        "ref": "Table 2",
+        "use": 17
+      },
+      {
+        "ref": "Table 3",
+        "use": 20
+      },
+      {
+        "ref": "Table 4",
+        "use": 18
+      },
+      {
+        "ref": "Table 5",
+        "use": 16
+      },
+      {
+        "ref": "Algorithm 1",
+        "use": 11
+      },
+      {
+        "ref": "Algorithm 2",
+        "use": 11
+      }
+    ]
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "layout": "cover",
+      "title": "Mean Flows for One-step Generative Modeling",
+      "subtitle": "평균 속도를 학습해 네트워크 호출 한 번으로 이미지 생성",
+      "figure": {
+        "src": "assets/fig/fig1s.png",
+        "alt": "MeanFlow가 1-NFE로 생성한 이미지 다섯 장: 말미잘, 흰 여우, 고인돌, 쏠배감펭, 소라 껍데기",
+        "caption": "**Fig. 1** MeanFlow가 네트워크 호출 한 번으로 생성한 ImageNet 256×256 이미지"
+      },
+      "cite": [
+        "p. 1",
+        "Fig. 1"
+      ],
+      "time": 15,
+      "notes": [
+        "오늘은 NeurIPS 2025에 실린 Mean Flows를 소개합니다. 화면의 이미지는 모두 네트워크를 한 번만 호출해 만든 것입니다."
+      ]
+    },
+    {
+      "id": "tldr",
+      "section": "summary",
+      "title": "MeanFlow 요약",
+      "message": "MeanFlow는 순간 속도와 평균 속도의 관계식을 회귀 목표로 써서, teacher 없이 one-step 생성 모델을 학습한다.",
+      "cite": [
+        "Abstract",
+        "Sec. 1",
+        "Table 2"
+      ],
+      "time": 35,
+      "body": [
+        {
+          "type": "lead",
+          "text": "순간 속도와 평균 속도를 잇는 항등식을 회귀 목표로 써서, 네트워크를 한 번 호출하는 생성 모델을 처음부터 학습한다."
+        },
+        {
+          "type": "cards",
+          "numbered": true,
+          "items": [
+            {
+              "title": "평균 속도장",
+              "text": "두 시점 사이의 변위를 시간 간격으로 나눈 값이다. 네트워크와 무관한 정답이다"
+            },
+            {
+              "title": "MeanFlow Identity",
+              "text": "정의를 미분해 적분을 없앤다. distillation과 curriculum 없이 학습한다"
+            },
+            {
+              "title": "CFG를 포함한 1-NFE",
+              "text": "ImageNet 256×256에서 FID 3.43 (XL/2, 240 epochs). NFE는 네트워크 호출 횟수"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "요약": "verbatim: Abstract, Sec. 1",
+        "FID 3.43": "verbatim: Table 2(p. 9), 240 epochs"
+      },
+      "notes": [
+        "이 논문은 순간 속도와 평균 속도의 항등식을 회귀 목표로 삼아 한 번에 이미지를 만드는 모델을 처음부터 학습했습니다.",
+        "저자들은 먼저 평균 속도를 정답으로 정의하고, 그 정의에서 적분이 없는 항등식을 유도했습니다. 또 classifier-free guidance를 학습에 넣어 생성 시 네트워크를 한 번만 호출합니다. 오늘은 이 항등식을 중심으로 보겠습니다."
+      ],
+      "layout": "statement"
+    },
+    {
+      "id": "lineage",
+      "section": "background",
+      "title": "One-step 생성의 연구 흐름",
+      "message": "기존 one-step diffusion·flow 모델은 teacher를 쓰거나 네트워크 출력에 일관성 제약을 둔다.",
+      "cite": [
+        "Sec. 1",
+        "Sec. 2",
+        "Sec. 4.1"
+      ],
+      "time": 55,
+      "body": [
+        {
+          "type": "groups",
+          "columns": 3,
+          "divider": true,
+          "groups": [
+            {
+              "heading": "Distillation",
+              "items": [
+                "Progressive Distillation, DMD",
+                "사전 학습한 다단계 모델을 few-step 모델로 옮긴다"
+              ]
+            },
+            {
+              "heading": "Consistency Models",
+              "items": [
+                "CM, iCT, ECT, sCT",
+                "같은 경로 어디서든 같은 끝점을 예측하도록 제약한다",
+                "학습이 불안정할 수 있어 시간 간격을 조절하는 curriculum을 쓴다"
+              ]
+            },
+            {
+              "heading": "두 시점을 쓰는 모델",
+              "items": [
+                "Flow Map Matching: 두 시점 사이의 변위",
+                "Shortcut, IMM: 두 시점 사이의 self-consistency 제약을 추가"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "출력에 제약을 더하는 대신, 네트워크가 맞힐 정답을 먼저 정의할 수 있을까?"
+        }
+      ],
+      "provenance": {
+        "갈래": "verbatim: Sec. 2(p. 2), Relation to Prior Work(pp. 5–6)",
+        "불안정·curriculum": "verbatim: Sec. 1(p. 1)",
+        "질문": "interpretation: 발표의 질문"
+      },
+      "notes": [
+        "생성 단계를 줄이는 연구는 크게 세 갈래입니다. 첫째는 이미 학습된 다단계 모델을 distillation하는 방법입니다.",
+        "둘째는 consistency model입니다. 같은 경로의 어느 점에서든 네트워크가 같은 끝점을 예측하도록 제약합니다. 저자들은 이 제약이 출력 간의 관계만 정할 뿐, 어떤 정답을 배워야 하는지는 알려 주지 않는다고 지적합니다. 그래서 학습이 불안정할 수 있고 curriculum이 필요합니다.",
+        "셋째는 두 시점을 입력받는 모델입니다. Shortcut과 IMM도 self-consistency 제약을 추가합니다. MeanFlow는 정답인 속도장을 먼저 정의합니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "fm",
+      "section": "background",
+      "title": "Flow Matching의 순간 속도",
+      "message": "Flow Matching은 순간 속도를 학습하고, 조건부 경로가 직선이어도 marginal 경로는 휠 수 있다.",
+      "cite": [
+        "Sec. 3",
+        "Eq. 1",
+        "Eq. 2",
+        "Fig. 2"
+      ],
+      "time": 65,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            1,
+            1
+          ],
+          "left": [
+            {
+              "type": "figure",
+              "src": "assets/fig/fig2.png",
+              "alt": "Fig. 2. 왼쪽은 conditional flow: 노이즈 점과 데이터 점을 잇는 직선들이 엇갈리고, 한 점 z_t에서 여러 방향의 v_t가 나온다. 오른쪽은 marginal flow: 엇갈리지 않고 완만하게 휜 경로들과 한 점에서의 속도 v(z_t, t).",
+              "caption": "**Fig. 2** 조건부 속도 $v_t$(왼쪽)와 marginal 속도 $v(z_t,t)$(오른쪽). 회색 점은 노이즈, 빨간 점은 데이터. 화살표는 생성 방향"
+            }
+          ],
+          "right": [
+            {
+              "type": "equation",
+              "lines": [
+                "z_t=(1-t)\\,x+t\\,\\epsilon,\\qquad v_t=\\epsilon-x",
+                "v(z_t,t)=\\mathbb{E}_{p_t(v_t\\mid z_t)}[v_t]",
+                "\\frac{d}{dt}z_t=v(z_t,t)"
+              ],
+              "tags": [
+                "",
+                "1",
+                "2"
+              ],
+              "symbols": [
+                [
+                  "$x,\\ \\epsilon$",
+                  "데이터($t=0$), 노이즈($t=1$)"
+                ],
+                [
+                  "$v_t$",
+                  "한 쌍 $(x,\\epsilon)$의 조건부 속도"
+                ],
+                [
+                  "$v(z_t,t)$",
+                  "$z_t$에서 조건부 속도의 평균"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "text": "큰 step 하나로 휘어진 경로를 적분하면 오차가 생긴다"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "식": "verbatim: Sec. 3, Eq. 1–2(pp. 2–3)",
+        "곡선 경로": "verbatim: Sec. 3 마지막 문단(p. 3)"
+      },
+      "notes": [
+        "기호를 맞추겠습니다. t가 1이면 노이즈, 0이면 데이터입니다. 속도 v_t는 엡실론 빼기 x라서 노이즈 쪽을 향합니다. 생성은 반대로 1에서 0으로 갑니다.",
+        "왼쪽처럼 여러 쌍의 경로가 같은 점 z_t를 지날 수 있습니다. 네트워크는 조건부 속도의 평균인 오른쪽 marginal 속도를 배웁니다.",
+        "조건부 경로가 직선이어도 marginal 경로는 보통 휩니다. 저자들은 경로가 휘는 원인이 네트워크 오차만은 아니고, 정답 속도장 자체가 원래 그렇다고 강조합니다. 그래서 큰 step으로 적분하면 오차가 생깁니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "overview",
+      "section": "background",
+      "title": "곡선 경로의 순간 속도와 평균 속도",
+      "message": "순간 속도로 한 번에 가면 경로를 벗어나고, 평균 속도로 가면 경로 위의 점에 도착한다.",
+      "cite": [
+        "Fig. 3",
+        "Sec. 3",
+        "Eq. 6",
+        "Eq. 12"
+      ],
+      "time": 80,
+      "body": [
+        {
+          "type": "animation",
+          "name": "overview-mf",
+          "svg": "figures/overview_mf.svg",
+          "script": "figures/overview_mf.anim.js",
+          "side": "below",
+          "print": "expand",
+          "signature": true,
+          "reveals": "도착 시점 $r$을 1에서 0으로 옮기면 접선 방향의 화살표가 현을 따라 경로의 끝점까지 뻗는다.",
+          "beats": [
+            {
+              "title": "작은 step 여러 번",
+              "text": "step마다 순간 속도 $v$를 계산해 경로를 따라간다"
+            },
+            {
+              "title": "큰 step 한 번",
+              "text": "$t=1$의 순간 속도로 끝까지 가면 경로를 벗어난다"
+            },
+            {
+              "title": "평균 속도",
+              "text": "$r$을 1에서 0으로 옮긴다. 접선에서 시작한 화살표가 $z_0$에 닿는다"
+            },
+            {
+              "title": "두 도착점의 차이",
+              "text": "Euler 도착점에서 $z_0$까지 $(t-r)^2\\frac{du}{dt}$. 뒤에서 구한다"
+            }
+          ],
+          "caption": "**Fig. 3** 왼쪽 그림을 바탕으로 다시 그렸다. 경로의 모양은 설명용이고, 화살표는 생성 방향($-v$, $-u$)이다",
+          "provenance": {
+            "작은 step·Euler": "verbatim: Sec. 3(p. 3)",
+            "평균 속도": "verbatim: Eq. 3, Eq. 12, Fig. 3",
+            "차이": "derived: Eq. 6의 양변에 (t−r)을 곱함",
+            "경로 모양": "illustrative"
+          }
+        }
+      ],
+      "provenance": {
+        "그림": "derived: Fig. 3 왼쪽, Eq. 3·6·12"
+      },
+      "notes": [
+        "이 논문의 생각을 그림 하나로 보겠습니다. 왼쪽이 노이즈, 오른쪽이 데이터입니다. Flow Matching은 휘어진 경로를 작은 step으로 나누고, step마다 순간 속도를 계산해 따라갑니다.",
+        "[1] step을 한 번으로 줄이면 출발점의 접선 방향으로 끝까지 갑니다. 경로가 휘어 있어서 데이터가 아닌 곳에 도착합니다.",
+        "[2] 이제 도착 시점 r을 1에서 0으로 옮겨 보겠습니다. 출발점과 경로 위의 점을 잇는 화살표가 평균 속도로 이동한 변위입니다. r이 t에 가까울 때는 방향이 접선과 같고, r이 0이 되면 정확히 데이터에 닿습니다. 이 화살표를 네트워크가 바로 맞히면 한 번에 생성할 수 있습니다.",
+        "[3] Euler 도착점에서 실제 도착점까지의 차이는 구간 길이의 제곱에 평균 속도의 시간 미분을 곱한 값입니다. 이 미분을 계산할 수 있으면 순간 속도에서 평균 속도를 얻습니다. 지금부터 이 식을 유도하겠습니다."
+      ]
+    },
+    {
+      "id": "avgvel",
+      "section": "method",
+      "title": "평균 속도의 정의",
+      "message": "평균 속도는 두 시점 사이의 변위를 시간 간격으로 나눈 값이고, 직접 계산하려면 경로 적분이 필요하다.",
+      "cite": [
+        "Sec. 4.1",
+        "Eq. 3"
+      ],
+      "time": 55,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            1,
+            1
+          ],
+          "left": [
+            {
+              "type": "equation",
+              "lines": [
+                "u(z_t,r,t)\\triangleq\\frac{1}{t-r}\\int_r^t v(z_\\tau,\\tau)\\,d\\tau"
+              ],
+              "tags": [
+                "3"
+              ],
+              "symbols": [
+                [
+                  "$t$",
+                  "현재 시점"
+                ],
+                [
+                  "$r$",
+                  "도착 시점, $r\\le t$"
+                ],
+                [
+                  "$(t-r)\\,u$",
+                  "두 시점 사이의 변위"
+                ]
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "$v$가 정해지면 네트워크와 무관하게 $u$도 정해진다",
+                "평균 속도를 직접 쓰려면 학습 때마다 경로를 적분해야 한다"
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "diagram",
+              "svg": "figures/mean1d.svg",
+              "caption": "설명용 1차원 예. 회색 넓이(변위)와 파란 직사각형의 넓이가 0.6으로 같다"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "정의": "verbatim: Eq. 3(p. 3)",
+        "적분의 어려움": "verbatim: Sec. 4.1(p. 4)",
+        "1차원 예": "illustrative: v = 2τ, u = t + r = 1"
+      },
+      "notes": [
+        "평균 속도 u는 두 시점 사이의 변위를 시간 간격으로 나눈 값입니다. t는 지금 시점이고 r은 도착할 시점입니다. 입력은 현재 위치와 두 시점, 세 가지입니다.",
+        "오른쪽은 설명용 1차원 예입니다. 순간 속도가 2타우이면 0.2에서 0.8까지의 넓이, 곧 변위가 0.6입니다. 같은 폭의 직사각형으로 바꾸면 높이가 1이고, 이것이 평균 속도입니다. 구간 끝의 순간 속도는 1.6이라 서로 다릅니다.",
+        "u는 네트워크와 무관하게 정해지는 정답입니다. 다만 학습할 때마다 적분을 풀 수는 없으니, 적분을 없애야 합니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "field",
+      "section": "method",
+      "title": "평균 속도장의 성질",
+      "message": "정답 평균 속도장은 경계 조건과 일관성을 정의만으로 만족한다.",
+      "cite": [
+        "Fig. 3",
+        "Sec. 4.1"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "figure",
+          "src": "assets/fig/fig3_u.png",
+          "alt": "Fig. 3의 오른쪽 세 그림. 같은 곡선에서 t = 0.5, 0.7, 1.0일 때, 곡선 위의 여러 점에서 t 시점의 빨간 점을 향하는 주황색 평균 속도 화살표. t가 바뀌면 같은 점의 화살표 방향도 바뀐다.",
+          "caption": "**Fig. 3** 평균 속도장 $u(z,r,t)$. 빨간 점이 시점 $t$이고, 화살표는 $r$에서 $t$로 향하는 $u$의 방향"
+        },
+        {
+          "type": "split",
+          "cols": [
+            5,
+            11
+          ],
+          "left": [
+            {
+              "type": "equation",
+              "lines": [
+                "\\lim_{r\\to t}u=v"
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "간격이 0이면 순간 속도와 같다"
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "equation",
+              "lines": [
+                "(t-r)\\,u(z_t,r,t)=(s-r)\\,u(z_s,r,s)+(t-s)\\,u(z_t,s,t)\\vphantom{\\lim_{r\\to t}}"
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "전체 변위는 구간별 변위의 합과 같다. 적분의 성질이므로 loss에 제약을 더하지 않는다"
+              ]
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "성질": "verbatim: Sec. 4.1(pp. 3–4)",
+        "그림": "verbatim: Fig. 3 오른쪽 세 그림"
+      },
+      "notes": [
+        "그림 3은 같은 경로에서 t만 바꿔 평균 속도장을 그린 것입니다. 화살표는 각 점에서 빨간 점, 곧 시점 t를 향합니다. 같은 위치라도 t가 바뀌면 방향이 달라져서 두 시점을 모두 입력으로 받아야 합니다.",
+        "성질이 두 가지 있습니다. r이 t에 가까워지면 순간 속도와 같아집니다. 그리고 한 번에 간 변위는 중간 시점 s에서 나누어 간 변위의 합과 같습니다.",
+        "평균 속도장은 적분의 성질만으로 consistency model이 따로 요구한 일관성을 만족합니다. 그래서 정답을 잘 근사하면 별도 제약이 필요 없다고 저자들은 설명합니다."
+      ]
+    },
+    {
+      "id": "identity",
+      "section": "method",
+      "title": "MeanFlow Identity의 유도",
+      "message": "정의에 구간 길이를 곱해 t로 미분하면 적분이 사라지고 u와 v의 항등식이 남는다.",
+      "cite": [
+        "Sec. 4.1",
+        "Eq. 4",
+        "Eq. 5",
+        "Eq. 6",
+        "App. B.3"
+      ],
+      "time": 85,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            11,
+            7
+          ],
+          "left": [
+            {
+              "type": "equation",
+              "lines": [
+                "(t-r)\\,u(z_t,r,t)=\\int_r^t v(z_\\tau,\\tau)\\,d\\tau",
+                "u(z_t,r,t)+(t-r)\\frac{d}{dt}u(z_t,r,t)=v(z_t,t)",
+                "\\boxed{\\,u(z_t,r,t)=v(z_t,t)-(t-r)\\frac{d}{dt}u(z_t,r,t)\\,}"
+              ],
+              "tags": [
+                "4",
+                "5",
+                "6"
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "process",
+              "steps": [
+                {
+                  "title": "구간 길이를 곱한다",
+                  "text": "Eq. 3의 분모를 왼쪽으로 옮긴다"
+                },
+                {
+                  "title": "$t$로 미분한다",
+                  "text": "$r$은 고정. 왼쪽은 곱의 미분, 오른쪽은 미적분학의 기본정리"
+                },
+                {
+                  "title": "$u$로 정리한다",
+                  "text": "순간 속도에서 간격 × 시간 미분을 뺀다"
+                }
+              ],
+              "direction": "vertical"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "반대 방향도 성립한다. $t=r$에서 Eq. 4의 양변이 모두 0이라 적분 상수가 남지 않는다 (App. B.3)"
+        }
+      ],
+      "provenance": {
+        "유도": "verbatim: Eq. 4–6(p. 4)",
+        "충분성": "verbatim: App. B.3(pp. 15–16)",
+        "숫자 확인": "derived: v = 2τ, ∂_z u = 0, ∂_t u = 1"
+      },
+      "notes": [
+        "유도는 세 단계입니다. 먼저 정의에 구간 길이를 곱해 분모를 없앱니다.",
+        "다음으로 r을 고정하고 양변을 t로 미분합니다. 왼쪽에는 곱의 미분법을 씁니다. 오른쪽은 적분의 위끝이 t이므로 미분하면 시점 t의 순간 속도만 남습니다. 이렇게 적분이 사라집니다.",
+        "마지막으로 u에 대해 정리하면 식 6, MeanFlow Identity입니다. 앞의 1차원 예로 확인하면 순간 속도 1.6에서 간격 0.6 곱하기 미분값 1을 빼서 평균 속도 1이 나옵니다.",
+        "거꾸로 식 6을 만족하면 원래 정의도 만족합니다. 미분이 같으면 적분은 상수만큼 다를 수 있지만, t와 r이 같을 때 양쪽이 모두 0이라 그 상수가 0입니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "jvp",
+      "section": "method",
+      "title": "시간 미분과 JVP",
+      "message": "u의 시간 미분은 Jacobian과 tangent (v, 0, 1)의 곱이다. jvp 한 번으로 구한다.",
+      "cite": [
+        "Sec. 4.1",
+        "Eq. 7",
+        "Eq. 8",
+        "App. B.4"
+      ],
+      "time": 70,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            1,
+            1
+          ],
+          "left": [
+            {
+              "type": "equation",
+              "lines": [
+                "\\frac{d}{dt}u=\\frac{dz_t}{dt}\\,\\partial_z u+\\frac{dr}{dt}\\,\\partial_r u+\\frac{dt}{dt}\\,\\partial_t u",
+                "\\boxed{\\,\\frac{d}{dt}u=v(z_t,t)\\,\\partial_z u+\\partial_t u\\,}"
+              ],
+              "tags": [
+                "7",
+                "8"
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "$dz_t/dt=v,\\ \\ dr/dt=0,\\ \\ dt/dt=1$",
+                "jvp는 Jacobian 행렬을 만들지 않고 곱만 계산한다",
+                "B/4 학습 시간: Flow Matching 0.045 → MeanFlow 0.052 sec/iter, 약 16% 증가 (JAX, v4-8 TPU)"
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "diagram",
+              "svg": "figures/jvp.svg",
+              "caption": "JVP(Jacobian-vector product): 입력이 tangent 방향으로 움직일 때 출력의 변화율"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "식": "verbatim: Eq. 7–8(p. 4)",
+        "비용": "verbatim: App. B.4(p. 16), B/4",
+        "행렬을 만들지 않음": "external: JAX jvp 문서",
+        "forward-mode": "external: NeurIPS 2025 PDF App. B.4"
+      },
+      "notes": [
+        "남은 것은 u의 시간 미분입니다. t가 바뀌면 위치 z도 함께 움직이므로 전미분으로 전개합니다. z의 미분은 순간 속도 v이고, r은 고정이라 0, t는 1입니다.",
+        "이것은 u의 Jacobian에 벡터 v, 0, 1을 곱한 것과 같습니다. 이런 곱을 Jacobian-vector product, JVP라고 합니다. PyTorch나 JAX의 jvp 함수는 행렬을 직접 만들지 않고 함수값과 이 곱을 함께 돌려줍니다.",
+        "추가 비용은 작습니다. B/4 모델에서 한 iteration이 Flow Matching은 0.045초, MeanFlow는 0.052초로 약 16% 늘었습니다. 논문은 이 계산을 backward pass라고 부르는데, 정확히는 forward-mode 자동미분입니다. NeurIPS판에는 그 설명이 추가됐습니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "target",
+      "section": "method",
+      "title": "회귀 목표와 stop-gradient",
+      "message": "항등식 우변에 u의 미분 대신 네트워크 미분을, v 대신 조건부 속도를 넣어 회귀 목표를 구한다.",
+      "cite": [
+        "Sec. 4.1",
+        "Eq. 9",
+        "Eq. 10",
+        "Eq. 11"
+      ],
+      "time": 80,
+      "body": [
+        {
+          "type": "equation",
+          "lines": [
+            "\\mathcal{L}(\\theta)=\\mathbb{E}\\,\\big\\|u_\\theta(z_t,r,t)-\\mathrm{sg}(u_{\\mathrm{tgt}})\\big\\|_2^2",
+            "u_{\\mathrm{tgt}}=v_t-(t-r)\\big(v_t\\,\\partial_z u_\\theta+\\partial_t u_\\theta\\big),\\qquad v_t=\\epsilon-x"
+          ],
+          "tags": [
+            "9",
+            "11"
+          ]
+        },
+        {
+          "type": "cards",
+          "columns": 4,
+          "items": [
+            {
+              "title": "정답 신호는 $v_t$",
+              "text": "데이터와 노이즈에서 바로 계산한다. 적분은 없다"
+            },
+            {
+              "title": "$v$ 대신 $v_t$",
+              "text": "목표가 $v_t$의 일차식이라 $z_t$에서 평균을 취하면 $v$를 쓴 Eq. 10이 된다 (보충 유도)"
+            },
+            {
+              "title": "stop-gradient",
+              "text": "목표를 상수로 취급한다. JVP를 다시 미분하지 않는다"
+            },
+            {
+              "title": "$r=t$일 때",
+              "text": "둘째 항이 0. Flow Matching과 같은 loss"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "식": "verbatim: Eq. 9, 11(p. 5)",
+        "선형성": "derived: Eq. 10–11. r을 (x, ε)와 독립으로 뽑고 비가중 L2일 때",
+        "stop-gradient·r=t": "verbatim: Sec. 4.1(p. 5)"
+      },
+      "notes": [
+        "식 6의 우변을 회귀 목표로 씁니다. 정답 u의 미분은 모르므로 네트워크 u세타의 미분으로 대신합니다. marginal 속도도 모르므로 Flow Matching처럼 조건부 속도인 엡실론 빼기 x를 넣습니다.",
+        "이렇게 바꿔도 되는 이유를 보충하면, 위치와 두 시점이 정해졌을 때 이 목표는 v_t의 일차식입니다. 그래서 v_t의 평균을 취하면 marginal 속도를 넣은 식 10과 같습니다. 논문에는 이 전개가 없고 Flow Matching을 따른다고만 적혀 있습니다. 제곱 오차에 가중치가 없고 목표에 stop-gradient를 걸 때 성립하는 이야기라 토론에서 다시 보겠습니다.",
+        "sg는 stop-gradient입니다. 목표를 상수로 취급해서 JVP를 한 번 더 미분하지 않습니다.",
+        "r과 t가 같으면 둘째 항이 사라져 Flow Matching이 됩니다. MeanFlow는 Flow Matching의 목표에 보정항을 하나 더한 방법입니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "algorithm",
+      "section": "method",
+      "title": "학습과 1-step 생성 코드",
+      "message": "Flow Matching 코드에 jvp 한 줄과 회귀 목표의 보정항을 더한다. 생성 시 네트워크를 한 번 호출한다.",
+      "cite": [
+        "Algorithm 1",
+        "Algorithm 2",
+        "Eq. 12"
+      ],
+      "time": 65,
+      "body": [
+        {
+          "type": "stepper",
+          "svg": "figures/alg.svg",
+          "cols": [
+            5,
+            3
+          ],
+          "print": "expand",
+          "reveals": "학습 코드 옆에 각 줄에 해당하는 식이 보인다. 생성 코드에는 jvp도 회귀 목표 계산도 없다.",
+          "steps": [
+            {
+              "title": "두 시점과 보간",
+              "text": "$t$, $r$을 뽑고 보간한다"
+            },
+            {
+              "title": "jvp 한 줄",
+              "text": "tangent $(v,0,1)$로 $u_\\theta$와 $\\frac{du}{dt}$를 함께 얻는다"
+            },
+            {
+              "title": "목표와 loss",
+              "text": "stop-gradient를 건 Eq. 11로 회귀"
+            },
+            {
+              "title": "생성",
+              "text": "네트워크 호출 한 번. few-step은 $z_r=z_t-(t-r)\\,u_\\theta$ (Eq. 12)를 반복"
+            }
+          ],
+          "caption": "**Algorithm 1·2** 코드를 옮기고 대응하는 식을 붙였다",
+          "provenance": {
+            "코드": "verbatim: Algorithm 1–2(p. 5)",
+            "식": "verbatim: Eq. 8, 9, 11, 12"
+          }
+        }
+      ],
+      "provenance": {
+        "코드": "verbatim: Algorithm 1–2"
+      },
+      "notes": [
+        "먼저 두 시점을 뽑습니다. Flow Matching처럼 데이터와 노이즈를 섞어 z를 구하고, 둘의 차로 조건부 속도 v를 구합니다.",
+        "[1] jvp에 함수와 입력, tangent를 넣으면 평균 속도 예측값과 시간 미분이 함께 나옵니다.",
+        "[2] 식 11대로 목표를 만들고 stop-gradient를 건 뒤 loss를 계산합니다.",
+        "[3] 생성할 때는 노이즈에서 네트워크 출력을 한 번 빼면 끝입니다. jvp도 목표도 필요 없습니다. 여러 step으로 나누고 싶으면 식 12를 반복하면 됩니다."
+      ]
+    },
+    {
+      "id": "ratio",
+      "section": "analysis",
+      "title": "$r\\neq t$ 표본 비율 ablation",
+      "message": "두 시점이 다른 표본을 넣어야 1-NFE 생성이 됐다. FID는 25%에서 가장 낮았다.",
+      "cite": [
+        "Table 1a",
+        "Sec. 5.1"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            13,
+            8
+          ],
+          "left": [
+            {
+              "type": "bars",
+              "title": "$r\\neq t$인 표본의 비율별 1-NFE FID ↓",
+              "metric": "FID",
+              "better": "lower",
+              "provenance": "verbatim: Table 1a(p. 8)",
+              "items": [
+                {
+                  "label": "25%",
+                  "sub": "기본 설정",
+                  "value": 61.06,
+                  "focus": true
+                },
+                {
+                  "label": "50%",
+                  "value": 63.14
+                },
+                {
+                  "label": "100%",
+                  "value": 67.32
+                },
+                {
+                  "label": "0%",
+                  "sub": "Flow Matching",
+                  "value": 328.91
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "text": "**Table 1a** ImageNet 256×256, B/4, 80 epochs, CFG 없음. 참고: 250-NFE에서 SiT-B/4 58.9, DiT-B/4 68.4 (Sec. 5)"
+            }
+          ],
+          "right": [
+            {
+              "type": "bullets",
+              "items": [
+                "0%는 Eq. 11의 보정항이 항상 0인 경우다. 한 번의 호출로는 의미 있는 이미지를 만들지 못한다",
+                "100%도 생성되지만 FID는 25%가 더 낮다",
+                "저자 해석: 순간 속도 학습($r=t$)과 이를 넓은 간격으로 전파하는 학습이 균형을 이룬다"
+              ]
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "표": "verbatim: Table 1a(p. 8)",
+        "해석": "verbatim: Sec. 5.1(p. 7)",
+        "250-NFE": "verbatim: Sec. 5(p. 7)"
+      },
+      "notes": [
+        "이제 유도한 식이 실제로 필요한지 확인합니다. 작은 B/4 모델을 80 epoch 학습한 ablation이고 CFG는 쓰지 않았습니다.",
+        "두 시점이 다른 표본이 0%이면 보정항이 항상 0이라 그냥 Flow Matching입니다. FID가 329로, 한 번의 호출로는 의미 있는 이미지를 만들지 못합니다. 25%만 섞어도 61로 내려갑니다. 같은 크기의 SiT가 250번 호출해 얻은 58.9와 비슷한 수준입니다.",
+        "나머지 75%로 순간 속도를 학습할 때 FID가 가장 낮았습니다. 저자들은 두 학습이 균형을 이뤘다고 설명합니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "tangent",
+      "section": "analysis",
+      "title": "JVP tangent ablation",
+      "message": "tangent를 Eq. 8과 다르게 넣고 학습하면 FID가 크게 나빠진다.",
+      "cite": [
+        "Table 1b",
+        "Sec. 5.1"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "table",
+          "provenance": "verbatim: Table 1b(p. 8); derived: 목표에 들어가는 식",
+          "columns": [
+            {
+              "label": "tangent"
+            },
+            {
+              "label": "회귀 목표의 시간 미분항",
+              "align": "left"
+            },
+            {
+              "label": "Eq. 8과 다른 점",
+              "align": "left"
+            },
+            {
+              "label": "FID",
+              "dir": "↓"
+            }
+          ],
+          "groups": [
+            {
+              "label": "",
+              "rows": [
+                {
+                  "cells": [
+                    "$(v,0,1)$",
+                    "$v\\,\\partial_z u+\\partial_t u$",
+                    "같음",
+                    "**61.06**"
+                  ],
+                  "focus": true
+                },
+                {
+                  "cells": [
+                    "$(v,1,1)$",
+                    "$v\\,\\partial_z u+\\partial_r u+\\partial_t u$",
+                    "$\\partial_r u$가 더해짐",
+                    "137.96"
+                  ]
+                },
+                {
+                  "cells": [
+                    "$(v,0,0)$",
+                    "$v\\,\\partial_z u$",
+                    "$\\partial_t u$가 빠짐",
+                    "268.06"
+                  ]
+                },
+                {
+                  "cells": [
+                    "$(v,1,0)$",
+                    "$v\\,\\partial_z u+\\partial_r u$",
+                    "$\\partial_t u$ 대신 $\\partial_r u$",
+                    "329.22"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "**Table 1b** 같은 설정(ImageNet 256×256, B/4, 80 epochs, CFG 없음, 1-NFE)에서 tangent만 바꿔 각각 학습"
+        },
+        {
+          "type": "callout",
+          "text": "$z$는 4,096차원이다. 각각 1차원인 $r$과 $t$ 성분만 바꿨다"
+        }
+      ],
+      "provenance": {
+        "표": "verbatim: Table 1b(p. 8)",
+        "차원": "verbatim: Sec. 5.1(p. 7), 32×32×4 = 4,096 derived"
+      },
+      "notes": [
+        "이번에는 JVP의 tangent를 일부러 틀리게 넣어 학습했습니다. z 성분 v는 그대로 두고 r과 t 성분만 바꿨습니다.",
+        "식 8대로 0과 1을 넣어야 FID가 61입니다. t 성분을 빼면 268, r과 t 성분을 바꾸면 329로 앞의 Flow Matching과 비슷합니다.",
+        "z는 4096차원이고 r과 t는 한 차원씩인데도 결과가 이렇게 달라집니다. 유도한 항등식이 맞아야 학습이 된다는 근거로 저자들이 제시한 실험입니다."
+      ],
+      "tone": "wash",
+      "valign": "center"
+    },
+    {
+      "id": "settings",
+      "section": "analysis",
+      "title": "Loss·embedding·sampler 비교",
+      "message": "모두 1-NFE 생성이 됐다. FID는 loss 가중치 지수 p에 따라 가장 크게 달라졌다.",
+      "cite": [
+        "Table 1c",
+        "Table 1d",
+        "Table 1e",
+        "Sec. 4.3"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            1,
+            1
+          ],
+          "left": [
+            {
+              "type": "bars",
+              "title": "Loss 가중치의 지수 $p$별 FID ↓",
+              "metric": "FID",
+              "better": "lower",
+              "width": 800,
+              "provenance": "verbatim: Table 1e(p. 8)",
+              "items": [
+                {
+                  "label": "p = 1.0",
+                  "sub": "기본 설정",
+                  "value": 61.06,
+                  "focus": true
+                },
+                {
+                  "label": "p = 0.5",
+                  "sub": "Pseudo-Huber와 유사",
+                  "value": 63.98
+                },
+                {
+                  "label": "p = 2.0",
+                  "value": 69.19
+                },
+                {
+                  "label": "p = 0",
+                  "sub": "제곱 L2",
+                  "value": 79.75
+                }
+              ]
+            },
+            {
+              "type": "equation",
+              "lines": [
+                "w=\\frac{1}{(\\|\\Delta\\|_2^2+c)^{p}},\\quad \\mathcal{L}=\\mathrm{sg}(w)\\,\\|\\Delta\\|_2^2"
+              ],
+              "tags": [
+                "22"
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "table",
+              "provenance": "verbatim: Table 1c, 1d(p. 8)",
+              "columns": [
+                {
+                  "label": "설정"
+                },
+                {
+                  "label": "FID",
+                  "dir": "↓"
+                }
+              ],
+              "groups": [
+                {
+                  "label": "시간 embedding",
+                  "rows": [
+                    {
+                      "cells": [
+                        "$(t,\\ t-r)$",
+                        "**61.06**"
+                      ],
+                      "focus": true
+                    },
+                    {
+                      "cells": [
+                        "$(t,\\ r)$",
+                        "61.75"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "$t-r$만",
+                        "63.13"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "시점 sampler",
+                  "rows": [
+                    {
+                      "cells": [
+                        "lognorm(−0.4, 1.0)",
+                        "**61.06**"
+                      ],
+                      "focus": true
+                    },
+                    {
+                      "cells": [
+                        "lognorm(−0.2, 1.0)",
+                        "63.83"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "uniform(0, 1)",
+                        "65.90"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "**Table 1c–e** 일부 행. ImageNet 256×256, B/4, 80 epochs, CFG 없음, 1-NFE. $\\Delta$는 예측과 회귀 목표의 차"
+        }
+      ],
+      "provenance": {
+        "표": "verbatim: Table 1c–e(p. 8)",
+        "가중치": "verbatim: Eq. 22(p. 15), Sec. 4.3"
+      },
+      "notes": [
+        "나머지 설정입니다. 왼쪽이 loss 가중치입니다. 오차가 큰 표본의 가중치를 낮추는데, 지수 p가 0이면 보통의 제곱 오차이고 1이면 작은 상수를 무시하면 오차의 제곱으로 나눈 것과 같습니다. 제곱 오차는 79.75, p가 1일 때 61.06으로 여기서는 이 선택의 차이가 가장 컸습니다.",
+        "t와 간격 t 빼기 r을 embedding할 때 FID가 가장 낮았지만 t와 r을 써도 비슷합니다. 시점은 logit-normal 분포에서 뽑습니다. loss 가중치는 토론에서 다시 다룹니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "cfg",
+      "section": "guidance",
+      "title": "CFG를 포함한 속도장",
+      "message": "CFG를 적용한 순간 속도장을 정답으로 삼아 평균 속도를 학습하면 생성 시 네트워크를 한 번 호출한다.",
+      "cite": [
+        "Sec. 4.2",
+        "Eq. 13",
+        "Eq. 18",
+        "Eq. 19"
+      ],
+      "time": 80,
+      "body": [
+        {
+          "type": "equation",
+          "lines": [
+            "v^{\\mathrm{cfg}}(z_t,t\\mid\\mathbf{c})=\\omega\\,v(z_t,t\\mid\\mathbf{c})+(1-\\omega)\\,v(z_t,t)",
+            "v(z_t,t)=v^{\\mathrm{cfg}}(z_t,t)=u^{\\mathrm{cfg}}(z_t,t,t)",
+            "\\tilde v_t=\\omega\\,v_t+(1-\\omega)\\,u_\\theta^{\\mathrm{cfg}}(z_t,t,t)",
+            "u_{\\mathrm{tgt}}=\\tilde v_t-(t-r)\\big(\\tilde v_t\\,\\partial_z u_\\theta^{\\mathrm{cfg}}+\\partial_t u_\\theta^{\\mathrm{cfg}}\\big)"
+          ],
+          "tags": [
+            "13",
+            "각주 3",
+            "19",
+            "18"
+          ]
+        },
+        {
+          "type": "compare",
+          "items": [
+            {
+              "heading": "생성할 때 CFG 적용",
+              "items": [
+                "조건부와 무조건부 출력을 각각 계산해 섞는다",
+                "step마다 2 NFE"
+              ]
+            },
+            {
+              "heading": "MeanFlow",
+              "items": [
+                "네트워크가 CFG를 적용한 평균 속도를 바로 예측한다",
+                "1 NFE. 학습 중 class 조건을 10% 확률로 제거"
+              ]
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "식": "verbatim: Eq. 13, 18, 19, 각주 3(p. 6)",
+        "2 NFE": "verbatim: Sec. 4.2 \"double NFE\"",
+        "10%": "verbatim: Sec. 4.2(p. 6)"
+      },
+      "notes": [
+        "classifier-free guidance, CFG는 조건부 속도와 무조건부 속도를 오메가로 섞어 조건을 강조하는 방법입니다. 보통은 생성할 때 두 출력을 각각 계산하므로 호출이 두 배입니다.",
+        "이 논문은 섞은 속도장 자체를 새로운 정답으로 정의합니다. 식 13입니다. 여기에 똑같이 평균 속도와 항등식을 적용합니다.",
+        "무조건부 속도는 따로 구하지 않습니다. 조건 c에 대해 평균을 내면 CFG를 적용한 속도장도 원래의 무조건부 속도와 같습니다. 또 두 시점이 같으면 평균 속도가 순간 속도이므로 네트워크 자신의 출력으로 대신할 수 있습니다.",
+        "그래서 v_t를 식 19의 v틸데로 바꾸면 나머지는 같습니다. 오메가가 1이면 CFG가 없는 경우입니다. 생성할 때는 섞을 필요가 없어 호출이 한 번입니다."
+      ],
+      "valign": "center"
+    },
+    {
+      "id": "cfgscale",
+      "section": "guidance",
+      "title": "CFG scale과 혼합 비율 $\\kappa$",
+      "message": "CFG는 1-NFE에서도 FID를 크게 낮추고, 조건부 출력을 목표에 섞으면 조금 더 낮아진다.",
+      "cite": [
+        "Table 1f",
+        "Table 5",
+        "App. B.1",
+        "Eq. 21"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            9,
+            11
+          ],
+          "left": [
+            {
+              "type": "bars",
+              "title": "CFG scale $\\omega$별 1-NFE FID ↓",
+              "metric": "FID",
+              "better": "lower",
+              "width": 720,
+              "provenance": "verbatim: Table 1f(p. 8)",
+              "items": [
+                {
+                  "label": "ω = 3.0",
+                  "value": 15.53,
+                  "focus": true
+                },
+                {
+                  "label": "ω = 2.0",
+                  "value": 20.15
+                },
+                {
+                  "label": "ω = 5.0",
+                  "value": 20.75
+                },
+                {
+                  "label": "ω = 1.5",
+                  "value": 33.33
+                },
+                {
+                  "label": "ω = 1.0",
+                  "sub": "CFG 없음",
+                  "value": 61.06
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "equation",
+              "lines": [
+                "\\tilde v_t=\\omega\\,v_t+\\kappa\\,u_\\theta^{\\mathrm{cfg}}(\\cdot\\mid\\mathbf{c})",
+                "\\qquad\\ +\\,(1-\\omega-\\kappa)\\,u_\\theta^{\\mathrm{cfg}}(\\cdot)"
+              ],
+              "tags": [
+                null,
+                "21"
+              ]
+            },
+            {
+              "type": "table",
+              "provenance": "verbatim: Table 5(p. 15)",
+              "columns": [
+                {
+                  "label": "$\\kappa$ ($\\omega'=2.0$ 고정)"
+                },
+                {
+                  "label": "FID",
+                  "dir": "↓"
+                }
+              ],
+              "groups": [
+                {
+                  "label": "",
+                  "rows": [
+                    {
+                      "cells": [
+                        "0",
+                        "20.15"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0.5",
+                        "19.15"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "0.9",
+                        "**18.63**"
+                      ],
+                      "focus": true
+                    },
+                    {
+                      "cells": [
+                        "0.95",
+                        "19.17"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "**Table 1f·5** 일부 행. ImageNet 256×256, 1-NFE. Table 1f는 B/4, 80 epochs, $\\kappa=0$. 유효 scale $\\omega'=\\omega/(1-\\kappa)$. 네트워크의 입력은 $(z_t,t,t)$"
+        }
+      ],
+      "provenance": {
+        "막대": "verbatim: Table 1f(p. 8)",
+        "표": "verbatim: Table 5(p. 15) 일부",
+        "식": "verbatim: Eq. 21(p. 15)",
+        "큰 모델 설정": "verbatim: Table 4(p. 14)"
+      },
+      "notes": [
+        "CFG를 넣으면 같은 B/4 모델의 1-NFE FID가 61에서 오메가 3일 때 15.5까지 내려갑니다. 5로 더 키우면 다시 올라갑니다.",
+        "부록에서는 회귀 목표에 무조건부 출력과 함께 조건부 출력도 카파만큼 섞습니다. 유효 CFG scale인 오메가 프라임을 2로 고정하고 카파를 바꾸면 FID가 20.15에서 최저 18.63으로 내려갑니다. 뒤에 나올 큰 모델들은 이 방식을 씁니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "imagenet",
+      "section": "results",
+      "title": "ImageNet 1-step 비교",
+      "message": "MeanFlow-XL/2의 1-NFE FID는 3.43으로, 처음부터 학습한 기존 one-step diffusion·flow 모델보다 낮다.",
+      "cite": [
+        "Table 2",
+        "Fig. 4",
+        "Sec. 5.2"
+      ],
+      "time": 55,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            7,
+            10
+          ],
+          "left": [
+            {
+              "type": "bars",
+              "title": "1-step 생성 FID ↓",
+              "metric": "FID",
+              "better": "lower",
+              "width": 655,
+              "provenance": "verbatim: Table 2(p. 9)",
+              "items": [
+                {
+                  "label": "MeanFlow-XL/2",
+                  "sub": "1-NFE, 676M",
+                  "value": 3.43,
+                  "focus": true
+                },
+                {
+                  "label": "MeanFlow-B/2",
+                  "sub": "1-NFE, 131M",
+                  "value": 6.17,
+                  "focus": true
+                },
+                {
+                  "label": "IMM-XL/2",
+                  "sub": "2-NFE, 675M",
+                  "value": 7.77
+                },
+                {
+                  "label": "Shortcut-XL/2",
+                  "sub": "1-NFE, 675M",
+                  "value": 10.6
+                },
+                {
+                  "label": "iCT-XL/2†",
+                  "sub": "1-NFE, 675M",
+                  "value": 34.24
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "text": "**Table 2** ImageNet 256×256, CFG 사용. distillation 없이 사전 학습 VAE의 latent에서 학습. IMM은 CFG 때문에 2-NFE. † iCT는 IMM 논문의 보고값"
+            }
+          ],
+          "right": [
+            {
+              "type": "figure",
+              "src": "assets/fig/fig4.png",
+              "alt": "Fig. 4. 가로축은 학습 epoch 40–240, 세로축은 1-NFE FID. 네 모델 모두 epoch이 늘수록 낮아지고, 240 epochs에서 B/2 6.17, M/2 5.01, L/2 3.84, XL/2 3.43이다.",
+              "caption": "**Fig. 4** 모델 크기와 학습 epoch별 1-NFE FID"
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "막대": "verbatim: Table 2(p. 9)",
+        "감소율": "derived: 1−3.43/10.60 = 67.6%, 1−3.43/7.77 = 55.9%",
+        "Fig. 4": "verbatim: Fig. 4(p. 9)",
+        "정오": "external: NeurIPS 2025 PDF Table 4 (308M, 80.9G)"
+      },
+      "notes": [
+        "ImageNet 256 비교입니다. XL 모델이 한 번의 호출로 3.43입니다. 같은 1-NFE인 Shortcut의 10.60보다 약 68%, one-step이지만 두 번 호출하는 IMM의 7.77보다 약 56% 낮습니다. 131M짜리 B 모델도 이 두 모델보다 낮습니다.",
+        "오른쪽은 모델이 크고 오래 학습할수록 FID가 내려간다는 그림입니다. 참고로 arXiv판 부록 표 4의 M/2 파라미터 수와 L/2 연산량은 잘못 적혀 있고 NeurIPS판에서 고쳐졌습니다.",
+        "처음부터 학습했다는 말은 생성 모델에 대한 것이고, 이미지를 latent로 바꾸는 VAE는 사전 학습된 것을 씁니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "twonfe",
+      "section": "results",
+      "title": "2-NFE와 다단계 모델",
+      "message": "두 번 호출하고 1,000 epochs 학습한 XL/2+의 FID는 2.20으로 다단계 DiT·SiT와 비슷하다.",
+      "cite": [
+        "Table 2",
+        "Table 4",
+        "Sec. 5.2"
+      ],
+      "time": 50,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            11,
+            9
+          ],
+          "left": [
+            {
+              "type": "table",
+              "provenance": "verbatim: Table 2(p. 9), Table 4(p. 14)",
+              "columns": [
+                {
+                  "label": "모델"
+                },
+                {
+                  "label": "NFE",
+                  "align": "right"
+                },
+                {
+                  "label": "FID",
+                  "dir": "↓"
+                }
+              ],
+              "groups": [
+                {
+                  "label": "MeanFlow",
+                  "rows": [
+                    {
+                      "cells": [
+                        "XL/2",
+                        "1",
+                        "3.43"
+                      ],
+                      "focus": true
+                    },
+                    {
+                      "cells": [
+                        "XL/2",
+                        "2",
+                        "2.93"
+                      ],
+                      "focus": true
+                    },
+                    {
+                      "cells": [
+                        "XL/2+",
+                        "2",
+                        "2.20"
+                      ],
+                      "focus": true
+                    }
+                  ]
+                },
+                {
+                  "label": "다단계 diffusion·flow",
+                  "rows": [
+                    {
+                      "cells": [
+                        "DiT-XL/2",
+                        "250×2",
+                        "2.27"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "SiT-XL/2",
+                        "250×2",
+                        "2.06"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "SiT-XL/2 + REPA",
+                        "250×2",
+                        "**1.42**"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "GAN",
+                  "rows": [
+                    {
+                      "cells": [
+                        "StyleGAN-XL",
+                        "1",
+                        "2.30"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "table",
+              "provenance": "verbatim: Table 4(p. 14); derived: κ = 1 − ω/ω′",
+              "columns": [
+                {
+                  "label": "MeanFlow 설정"
+                },
+                {
+                  "label": "XL/2"
+                },
+                {
+                  "label": "XL/2+"
+                }
+              ],
+              "groups": [
+                {
+                  "label": "",
+                  "rows": [
+                    {
+                      "cells": [
+                        "epochs",
+                        "240",
+                        "1,000"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "유효 CFG scale $\\omega'$",
+                        "2.5",
+                        "2.0"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "혼합 비율 $\\kappa$",
+                        "0.92",
+                        "0.50"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "CFG 적용 $t$ 구간",
+                        "0–0.75",
+                        "0.3–0.8"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "XL/2+는 학습 기간과 CFG 설정이 함께 다르다",
+                "SiT는 본문에 2.15로 적혀 있다. SiT 논문에서 ODE sampler 2.15, SDE sampler 2.06"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "**Table 2·4** ImageNet 256×256, CFG 사용(StyleGAN-XL 제외), FID-50K"
+        }
+      ],
+      "provenance": {
+        "표": "verbatim: Table 2(p. 9), Table 4(p. 14)",
+        "κ": "derived",
+        "SiT sampler": "external: SiT 논문 Table 7 (arXiv 2401.08740)"
+      },
+      "notes": [
+        "두 번 호출하면 XL/2가 2.93입니다. 1,000 epochs 학습한 XL/2+는 2.20으로, 250 step에 CFG까지 500번 호출하는 DiT의 2.27, SiT의 2.06과 비슷합니다. REPA를 더한 SiT의 1.42와는 아직 차이가 있습니다.",
+        "오른쪽 표를 보시면 XL/2+는 epoch만 늘린 것이 아니라 CFG 설정도 모두 다릅니다. 2.93에서 2.20으로 내려간 것이 어느 쪽 덕분인지는 이 표로 알 수 없습니다.",
+        "SiT 수치가 본문에는 2.15, 표에는 2.06입니다. SiT 논문을 보면 각각 ODE와 SDE sampler의 값입니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "samples",
+      "section": "results",
+      "title": "1-NFE 생성 예시",
+      "message": "MeanFlow-XL/2가 한 번의 호출로 만든 이미지로, 저자가 고른 예시다.",
+      "cite": [
+        "Fig. 5"
+      ],
+      "time": 25,
+      "body": [
+        {
+          "type": "figure",
+          "src": "assets/fig/fig5.png",
+          "alt": "Fig. 5. MeanFlow-XL/2가 1-NFE로 생성한 ImageNet 256×256 이미지 24장: 유채꽃, 앵무새, 엉겅퀴, 설산, 카멜레온, 강아지, 다람쥐, 계곡 등",
+          "caption": "**Fig. 5** MeanFlow-XL/2, 1-NFE, FID 3.43 모델의 class 조건부 생성. 저자가 고른 예시(curated)"
+        }
+      ],
+      "provenance": {
+        "그림": "verbatim: Fig. 5(p. 16) \"curated examples\""
+      },
+      "notes": [
+        "실제 생성 결과입니다. 모두 네트워크를 한 번 호출해 만들었습니다. 저자들이 고른 예시라서 평균적인 품질은 앞의 FID로 판단해야 합니다."
+      ]
+    },
+    {
+      "id": "cifar",
+      "section": "results",
+      "title": "CIFAR-10 비교",
+      "message": "CIFAR-10에서 iCT의 FID가 더 낮지만 MeanFlow도 preconditioner 없이 비슷하다.",
+      "cite": [
+        "Table 3",
+        "Table 4",
+        "App. A",
+        "Sec. 5.2"
+      ],
+      "time": 40,
+      "body": [
+        {
+          "type": "split",
+          "cols": [
+            9,
+            11
+          ],
+          "left": [
+            {
+              "type": "bars",
+              "title": "무조건부 생성 1-NFE FID ↓",
+              "metric": "FID",
+              "better": "lower",
+              "width": 720,
+              "provenance": "verbatim: Table 3(p. 9)",
+              "items": [
+                {
+                  "label": "iCT",
+                  "sub": "EDM",
+                  "value": 2.83
+                },
+                {
+                  "label": "MeanFlow",
+                  "sub": "preconditioner 없음",
+                  "value": 2.92,
+                  "focus": true
+                },
+                {
+                  "label": "sCT",
+                  "sub": "EDM",
+                  "value": 2.97
+                },
+                {
+                  "label": "IMM",
+                  "sub": "EDM",
+                  "value": 3.2
+                },
+                {
+                  "label": "ECT",
+                  "sub": "EDM",
+                  "value": 3.6
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "table",
+              "provenance": "verbatim: App. A, Table 4(p. 14)",
+              "columns": [
+                {
+                  "label": "MeanFlow 설정"
+                },
+                {
+                  "label": "ImageNet",
+                  "align": "left"
+                },
+                {
+                  "label": "CIFAR-10",
+                  "align": "left"
+                }
+              ],
+              "groups": [
+                {
+                  "label": "",
+                  "rows": [
+                    {
+                      "cells": [
+                        "입력",
+                        "VAE latent",
+                        "pixel"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "네트워크",
+                        "DiT",
+                        "U-Net, 약 55M"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "$r\\neq t$ 비율",
+                        "25%",
+                        "75%"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "lognorm $(\\mu,\\sigma)$",
+                        "−0.4, 1.0",
+                        "−2.0, 2.0"
+                      ]
+                    },
+                    {
+                      "cells": [
+                        "가중치 지수 $p$",
+                        "1.0",
+                        "0.75"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "text": "**Table 3** CIFAR-10 32×32, FID-50K. EDM은 입출력 크기를 노이즈 수준에 맞춰 조정하는 preconditioner. 오른쪽 설정은 Table 4와 App. A"
+        }
+      ],
+      "provenance": {
+        "막대": "verbatim: Table 3(p. 9)",
+        "설정": "verbatim: App. A(p. 14), Table 4"
+      },
+      "notes": [
+        "CIFAR-10에서는 결과가 다릅니다. iCT가 2.83으로 가장 낮고 MeanFlow는 2.92입니다. 다른 방법은 모두 EDM preconditioner를 쓰고 MeanFlow만 쓰지 않았습니다.",
+        "오른쪽을 보시면 설정도 ImageNet과 많이 다릅니다. 두 시점이 다른 표본의 비율이 25%가 아니라 75%입니다. ImageNet에서 고른 25%를 그대로 쓰지 않았고, CIFAR-10에서 비율을 바꿔 본 표는 논문에 없습니다."
+      ],
+      "tone": "wash"
+    },
+    {
+      "id": "discussion",
+      "section": "closing",
+      "title": "정리와 토론",
+      "message": "평균 속도의 정의와 항등식은 네트워크와 무관하지만, 실제 학습 목표와 설정에는 확인할 점이 남아 있다.",
+      "cite": [
+        "Eq. 6",
+        "Eq. 11",
+        "Eq. 22",
+        "Table 4",
+        "Sec. 1"
+      ],
+      "time": 110,
+      "body": [
+        {
+          "type": "groups",
+          "columns": 2,
+          "divider": true,
+          "groups": [
+            {
+              "heading": "정리",
+              "items": [
+                "평균 속도의 정의를 미분하면 적분이 없는 항등식을 얻는다",
+                "시간 미분은 jvp 한 번으로 구한다",
+                "ImageNet 1-NFE FID 3.43, CIFAR-10은 iCT보다 0.09 높은 2.92"
+              ]
+            },
+            {
+              "heading": "토론",
+              "numbered": true,
+              "items": [
+                "**목표 안의 미분:** $u_\\theta$의 미분을 쓰는 목표가 학습 안정성에 영향을 줄까?",
+                "**XL/2+의 개선:** epoch과 CFG 설정 중 무엇이 FID를 낮췄을까?",
+                {
+                  "text": "**Loss 가중치:** $p=1$에서 가중치가 $v_t$에 따라 변해도 $v$를 $v_t$로 바꿔도 될까?",
+                  "note": true
+                },
+                {
+                  "text": "**고정된 CFG scale:** 생성할 때 바꾸려면 무엇이 필요할까?",
+                  "note": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "정리": "verbatim: Eq. 6, Table 1b, Table 2–3; derived: 2.92 − 2.83 = 0.09",
+        "토론 1": "verbatim: Sec. 1(p. 2), Eq. 11; external: arXiv 2512.02012",
+        "토론 2": "verbatim: Table 4, Table 1, Table 5",
+        "토론 3": "interpretation: Eq. 11, Eq. 22",
+        "토론 4": "interpretation: Eq. 19, Table 4; external: arXiv 2512.02012"
+      },
+      "notes": [
+        "정리하겠습니다. 평균 속도의 정의를 미분해 적분을 없앴고, 필요한 시간 미분은 jvp 한 번으로 구합니다. ImageNet에서는 처음부터 학습한 기존 one-step diffusion·flow 모델보다 크게 좋았고 CIFAR-10에서는 iCT보다 조금 높았습니다.",
+        "토론할 점은 네 가지입니다. 첫째, 저자들은 정답이 네트워크와 무관해서 학습이 안정적일 수 있다고 설명합니다. 하지만 실제 목표에는 네트워크 자신의 미분이 들어갑니다. 저자 일부가 참여한 후속 논문 Improved Mean Flows는 이 점을 문제로 들고 목표를 순간 속도에 대한 loss로 바꿨습니다.",
+        "둘째, XL/2+는 epoch과 CFG 설정이 함께 바뀌어서 어느 쪽 효과인지 분리되지 않습니다. 설정을 비교한 지표와 최종 성능의 지표가 모두 FID라는 점도 함께 볼 만합니다.",
+        "셋째는 제 해석입니다. v를 v_t로 바꿔도 된다는 설명은 보통의 제곱 오차에서 성립합니다. 가중치가 표본의 오차에 따라 달라지면 최적해가 조건부 평균과 달라질 수 있습니다. 그런데 실험에서는 p가 1일 때 가장 좋았습니다.",
+        "넷째, CFG scale이 학습할 때 고정됩니다. 이 논문의 방식으로는 scale을 바꾸려면 다시 학습해야 합니다. 후속 논문도 이 때문에 유연성이 떨어진다고 지적합니다."
+      ],
+      "layout": "statement"
+    },
+    {
+      "id": "ending",
+      "layout": "ending",
+      "title": "감사합니다",
+      "subtitle": "Q&A",
+      "links": [
+        "Mean Flows · arXiv:2505.13447 · NeurIPS 2025",
+        "코드 · github.com/Gsunshine/meanflow (JAX)",
+        "후속 · Improved Mean Flows, arXiv:2512.02012"
+      ],
+      "cite": [
+        "p. 1"
+      ],
+      "time": 10,
+      "provenance": {
+        "링크": "verbatim: p. 1; external: 저장소 README, arXiv 2512.02012"
+      },
+      "notes": [
+        "회귀 목표에 네트워크의 미분을 쓰는 점에 대해 의견을 듣고 싶습니다. 감사합니다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg class="diagram" viewBox="14 30 760 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="jvp-t jvp-d">
+<title id="jvp-t">Jacobian과 tangent (v, 0, 1)의 곱</title>
+<desc id="jvp-d">u를 z, r, t로 미분한 세 묶음의 Jacobian에 tangent (v, 0, 1)을 곱하면 전미분 du/dt가 된다. r 방향은 0이라 빠지고 t 방향은 1이다.</desc>
+<rect x="30" y="70" width="300" height="250" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3"/>
+<foreignObject x="20" y="174" width="320" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">$\partial_z u$</div></foreignObject>
+<rect x="340" y="70" width="70" height="250" rx="6" fill="var(--hs-grey-06)" stroke="var(--color-text-muted)" stroke-width="3" stroke-dasharray="8 6"/>
+<foreignObject x="330" y="174" width="90" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">$\partial_r u$</div></foreignObject>
+<rect x="420" y="70" width="70" height="250" rx="6" fill="var(--hs-blue-10)" stroke="var(--color-text-heading)" stroke-width="3"/>
+<foreignObject x="410" y="174" width="90" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">$\partial_t u$</div></foreignObject>
+<foreignObject x="500" y="172" width="40" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">×</div></foreignObject>
+<rect x="550" y="40" width="70" height="210" rx="6" fill="var(--hs-sky-blue-10)" stroke="var(--color-accent)" stroke-width="3"/>
+<foreignObject x="550" y="123" width="70" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">$v$</div></foreignObject>
+<rect x="550" y="260" width="70" height="52" rx="6" fill="var(--hs-grey-06)" stroke="var(--color-text-muted)" stroke-width="3" stroke-dasharray="8 6"/>
+<foreignObject x="550" y="264" width="70" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">0</div></foreignObject>
+<rect x="550" y="322" width="70" height="52" rx="6" fill="var(--hs-blue-10)" stroke="var(--color-text-heading)" stroke-width="3"/>
+<foreignObject x="550" y="326" width="70" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">1</div></foreignObject>
+<foreignObject x="626" y="172" width="40" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">=</div></foreignObject>
+<rect x="680" y="70" width="76" height="250" rx="6" fill="var(--color-bg)" stroke="var(--color-text-heading)" stroke-width="4"/>
+<foreignObject x="672" y="160" width="92" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-h">$\dfrac{du}{dt}$</div></foreignObject>
+<foreignObject x="30" y="326" width="470" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">Jacobian</div></foreignObject>
+<foreignObject x="485" y="380" width="200" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c fo-muted">tangent</div></foreignObject>
+</svg>

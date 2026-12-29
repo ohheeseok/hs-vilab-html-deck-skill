@@ -1,0 +1,21 @@
+<svg class="diagram" viewBox="10 26 760 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mean1d-t mean1d-d">
+<title id="mean1d-t">1차원 예에서 순간 속도와 평균 속도 (설명용)</title>
+<desc id="mean1d-d">순간 속도 v = 2τ의 그래프. r = 0.2에서 t = 0.8까지 아래 넓이는 0.6이고, 같은 폭에서 넓이가 같은 직사각형의 높이는 평균 속도 u = 1이다. 구간 끝의 순간 속도는 1.6이다.</desc>
+<path d="M210.0 420L210.0 348.0L570.0 132.0L570.0 420Z" fill="var(--hs-grey-15)"/>
+<path d="M90 240H210.0" stroke="var(--color-text-muted)" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<rect x="210.0" y="240" width="360.0" height="180" fill="var(--color-accent)" fill-opacity="0.16" stroke="var(--color-accent)" stroke-width="4"/>
+<path d="M90 420L690 60" stroke="var(--color-text-muted)" stroke-width="5" fill="none"/>
+<path d="M570.0 132.0V240" stroke="var(--color-text-muted)" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+<foreignObject x="300" y="324.4" width="180" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">넓이 0.6</div></foreignObject>
+<path d="M90 40V420H720" stroke="var(--color-text-heading)" stroke-width="3" fill="none"/>
+<foreignObject x="500" y="34" width="160" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">$v(\tau)=2\tau$</div></foreignObject>
+<foreignObject x="220" y="190" width="160" height="44"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-h">$u=1$</div></foreignObject>
+<foreignObject x="20" y="220" width="56" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted">1</div></foreignObject>
+<foreignObject x="20" y="40" width="56" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted">2</div></foreignObject>
+<foreignObject x="20" y="400" width="56" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r fo-muted">0</div></foreignObject>
+<foreignObject x="130" y="428" width="160" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">$r=0.2$</div></foreignObject>
+<foreignObject x="490" y="428" width="160" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-c">$t=0.8$</div></foreignObject>
+<foreignObject x="724" y="398" width="40" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo">$\tau$</div></foreignObject>
+<circle cx="570.0" cy="132.0" r="10" fill="var(--color-text-muted)"/>
+<foreignObject x="340" y="106" width="210" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo fo-r">$v(t)=1.6$</div></foreignObject>
+</svg>
